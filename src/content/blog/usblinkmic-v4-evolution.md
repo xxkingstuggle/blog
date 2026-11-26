@@ -1,9 +1,9 @@
 ---
-title: 为了开会不掉链子，我把手机当 Mac 麦克风的工具连改了 9 个版本
+title: 为了开会不掉链子，我把手机当 Mac 麦克风的工具连改了 10 个版本
 pubDate: 2026-11-09
-updatedDate: 2026-11-24
-description: 从 v4.0.8 到 v4.0.17，我被无线拾音断线重连和开 USB 共享时的 1 秒闪断折腾得够呛，干脆把重连状态机和五栏工作区彻底重做了一遍。
-kicker: MACOS × ANDROID · USBLINKMIC v4.0.17
+updatedDate: 2026-11-26
+description: 从 v4.0.8 到 v4.0.18，我被无线拾音断线重连和开 USB 共享时的 1 秒闪断折腾得够呛，干脆把重连状态机和五栏工作区彻底重做了一遍。
+kicker: MACOS × ANDROID · USBLINKMIC v4.0.18
 kind: update
 presentation: article
 tags:
@@ -29,7 +29,7 @@ cover: ../../assets/projects/usblinkmic-mac.png
 
 第二个毛病更诡异。当我插着 USB 数据线，想在手机上顺手打开「USB 网络共享」给电脑供网时，开关点下去的那一秒，原本连得好好的 ADB 通道啪一下就掉了。
 
-就为了把这两个卡脖子的体验彻底拔掉，我从 `v4.0.8` 一路连着改了 9 个小版本，一直迭代到了现在的 [**v4.0.17 Release**](https://github.com/xxkingstuggle/usblinkmic/releases/tag/v4.0.17)。
+就为了把这两个卡脖子的体验彻底拔掉，我从 `v4.0.8` 一路连着改了 10 个小版本，一直打磨到了现在的 [**v4.0.18 Release**](https://github.com/xxkingstuggle/usblinkmic/releases/tag/v4.0.18)。
 
 <figure class="case-study-figure">
   <img src="/media/usblinkmic/workspace-devices-dark.webp" alt="USBLinkMic v4.0.17 深色模式设备工作区界面" width="1600" height="1029" loading="lazy" decoding="async" />
@@ -77,7 +77,7 @@ Android 端收到这个迟到的 `onClose` 回调时，根本分不清它是旧�
 
 但你想想看，用户那时候明明是按照界面提示去开 USB 共享的，手根本没碰数据线。
 
-所以在 `v4.0.17` 里，我专门给模式切换留了一个短暂的等待窗口。在引导开启 USB 共享期间，如果检测到 ADB 闪断，后台不会马上报错停机，而是自动轮询等待 1 到 2 秒。等手机用新的 USB 描述符重新出现后，软件在后台悄悄把 `adb forward` 端口映射重新补建回来。
+所以在 `v4.0.17` 和 `v4.0.18` 里，我专门给模式切换留了一个短暂的等待窗口。在引导开启 USB 共享期间，如果检测到 ADB 闪断，后台不会马上报错停机，而是自动轮询等待 1 到 2 秒。等手机用新的 USB 描述符重新出现后，软件在后台悄悄把 `adb forward` 端口映射重新补建回来。
 
 顺手我还干了一件事。因为长时间插着线开网络共享和麦克风很耗电，有些扩展坞供电不足会导致手机越用越没电，我干脆在【设备】页把手机当前的电池电量、充电状态和 USB 供电握手信息全读了出来。手机到底有没有充进电，扫一眼面板就清清楚楚。
 
@@ -88,13 +88,13 @@ Android 端收到这个迟到的 `onClose` 回调时，根本分不清它是旧�
 
 底层链路稳了之后，回过头再看早期那个把所有按钮全塞在一个小窗口里的界面，实在太拥挤了。
 
-于是到了 `v4.0.17`，我把 Mac 客户端彻底拆成了左侧导航的五栏原生工作区，分别是设备、手机麦克风、手机网络给 Mac、Mac 网络给手机，以及专门独立的日志页。
+于是我顺势把 Mac 客户端彻底拆成了左侧导航的五栏原生工作区，分别是设备、手机麦克风、手机网络给 Mac、Mac 网络给手机，以及专门独立的日志页，并在 `v4.0.18` 把整套重连细节和资源打包流程一并收口。
 
 特别是新加的这个【日志】页，我按 ADB、Audio、Relay、Network 四个模块把握手和转发状态实时打印了出来。万一哪天在哪台电脑上卡住了，再也不用专门打开终端去敲命令行查原因。
 
 而且跨端工具发版最怕一件事，就是 Mac 应用包里内置的配套 APK 跟单独发在外面的 APK 版本对不上。
 
-为了不让自己手工打包犯低级错误，我写了个 `verify-release.py` 校验脚本。每次打 DMG 和 APK 的时候，脚本会自动比对 Mac 应用包里内置的 `companion.apk` 和单独发行的 `USBLinkMic-4.0.17.apk` 的 SHA-256 哈希是不是一模一样，同时逐一核对包内 54 个运行时资源文件有没有漏打，顺带检查有没有手滑把测试文件或者 `.jks` 签名密钥打进发布包里。
+为了不让自己手工打包犯低级错误，我写了个 `verify-release.py` 校验脚本。每次打 DMG 和 APK 的时候，脚本会自动比对 Mac 应用包里内置的 `companion.apk` 和单独发行的 `USBLinkMic-4.0.18.apk` 的 SHA-256 哈希是不是一模一样，同时逐一核对包内 54 个运行时资源文件有没有漏打，顺带检查有没有手滑把测试文件或者 `.jks` 签名密钥打进发布包里。
 
 <figure class="case-study-figure">
   <img src="/media/usblinkmic/workspace-logs-dark.webp" alt="USBLinkMic v4.0.17 诊断日志工作区" width="1600" height="1029" loading="lazy" decoding="async" />

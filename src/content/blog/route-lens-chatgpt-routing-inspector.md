@@ -1,8 +1,8 @@
 ---
 title: 总怀疑网页版 ChatGPT 偷偷给我降级模型，我干脆写了个扩展盯住它的返回流
 pubDate: 2026-11-03
-updatedDate: 2026-11-24
-description: 每次觉得 ChatGPT 变笨都要按 F12 翻半天 SSE 数据流太蠢了。我写了 Route Lens v1.3.1，在页面右侧挂一条隔离窄栏，把发出去的模型和实际回传的字段摊开来对账。
+updatedDate: 2026-11-26
+description: 每次觉得 ChatGPT 变笨都要按 F12 翻半天 SSE 数据流太蠢了。我写了 Route Lens v1.3.2，在页面右侧挂一条隔离窄栏，把发出去的模型和实际回传的字段摊开来对账。
 kicker: CHROME MV3 · AI ROUTING OBSERVABILITY
 kind: project
 presentation: article
@@ -25,11 +25,11 @@ cover: ../../assets/projects/route-lens-cover.png
 
 我就想，能不能在 ChatGPT 页面右手边直接挂一条干净的窄栏，我每发一轮对话，它就实时把「我请求里发的模型参数」和「服务端 SSE 流里实际回传的模型字段」并排摆在桌面上让我一眼看清？
 
-这就是我写 [**Route Lens (v1.3.1)**](/software/route-lens/) 这个 Chrome 扩展的起因。
+这就是我写 [**Route Lens (v1.3.2)**](/software/route-lens/) 这个 Chrome 扩展的起因。
 
 <figure class="case-study-figure">
-  <img src="/media/route-lens/rail-system-dark.webp" alt="Route Lens v1.3.1 深色模式右侧窄栏界面" width="1600" height="1040" loading="lazy" decoding="async" />
-  <figcaption>图 1 · Route Lens v1.3.1 深色模式右侧窄栏，通过 Shadow DOM 隔离注入，实时对照请求模型与响应流报告的模型路由字段。</figcaption>
+  <img src="/media/route-lens/rail-default-light.webp" alt="Route Lens v1.3.2 浅色模式右侧窄栏界面" width="1600" height="1040" loading="lazy" decoding="async" />
+  <figcaption>图 1 · Route Lens 浅色模式右侧窄栏，通过 Shadow DOM 隔离注入，实时对照请求模型与响应流报告的模型路由字段。</figcaption>
 </figure>
 
 听起来好像只是抓个 `fetch` 响应，但真在 Chrome Manifest V3 的架构下动手写起来，第一个拦路虎就挺有意思。
@@ -49,8 +49,8 @@ cover: ../../assets/projects/route-lens-cover.png
 而且当你在 ChatGPT 左侧边栏切换不同聊天窗口，或者点开新对话的时候，扩展也会自动清空上一场对话的 ID 和轮次计数，绝不让旧对话的模型标签串台到新对话里。
 
 <figure class="case-study-figure">
-  <img src="/media/route-lens/rail-default-light.webp" alt="Route Lens v1.3.1 浅色模式右侧窄栏界面" width="1600" height="1040" loading="lazy" decoding="async" />
-  <figcaption>图 2 · 浅色模式下的右侧观测栏，清晰展示请求模型、服务端报告字段一致性及 PoW 时间戳。</figcaption>
+  <img src="/media/route-lens/rail-system-dark.webp" alt="Route Lens v1.3.2 深色模式右侧窄栏界面" width="1600" height="1040" loading="lazy" decoding="async" />
+  <figcaption>图 2 · 深色模式下的右侧观测栏，自动跟随页面外观切换，清晰展示请求模型、服务端报告字段一致性及时间戳。</figcaption>
 </figure>
 
 握手解决了，接下来就是最核心的问题，拿到数据流之后怎么展示才不忽悠人？

@@ -52,12 +52,12 @@ const stageViews: SoftwareGalleryItem[] =
 					src: '/media/habitbloom/habitbloom-data-path.svg',
 					width: 1200,
 					height: 675,
-					alt: 'SwiftData 数据保存和 Widget 快照、App Group 及 Cloudflare 读取路径的示意图',
+					alt: 'SwiftData 数据保存和 Widget 快照、App Group 及 Cloudflare 同步路径示意图',
 					kicker: '04 · CROSS-PROCESS SNAPSHOT PATH',
-					title: '从主应用到桌面 Widget 的双通道状态回并',
+					title: '主应用与桌面小组件的双通道数据同步',
 					caption:
-						'标准环境下通过 App Group 共享容器读写 Widget 快照；针对免费个人证书侧载时 App Group 可能受限的场景，提供轻量 HTTP 远端快照回退路径，并在主应用唤醒时执行增量状态合并。',
-					mechanism: 'App Intents 交互打卡 · App Group 共享容器 · HTTP 快照回并',
+						'标准环境下通过 App Group 共享容器读写小组件快照；免费个人证书侧载遇到容器受限时，可退回轻量 HTTP 远端快照，并在打开主应用时合并打卡记录。',
+					mechanism: 'App Intents 交互打卡 · App Group 共享容器 · HTTP 快照同步',
 				},
 			]
 		: baseGallery;
@@ -307,10 +307,10 @@ const versionStatusText = product.statusBadge.includes(product.latestVersion) ||
 				<div class="launch-section-head" data-reveal>
 					<div class="section-kicker">
 						<span class="kicker-dot" aria-hidden="true"></span>
-						<span>CORE CAPABILITIES · 核心能力与机制</span>
+							<span>HIGHLIGHTS · 主要功能与细节</span>
 					</div>
 					<h2 id="capabilities-heading">{product.galleryHeading ?? product.tagline}</h2>
-					<p>{product.tagline}。围绕真实日常高频动作收敛功能边界，拒绝无效堆砌。</p>
+						<p>{product.tagline}</p>
 				</div>
 
 				<div class="launch-bento-grid">
@@ -333,10 +333,10 @@ const versionStatusText = product.statusBadge.includes(product.latestVersion) ||
 				<div class="launch-section-head" data-reveal>
 					<div class="section-kicker">
 						<span class="kicker-dot" aria-hidden="true"></span>
-						<span>REAL-WORLD SCENARIOS · 典型使用场景</span>
+							<span>SCENARIOS · 平时怎么用</span>
 					</div>
-					<h2 id="scenarios-heading">解决具体工作流里的真实摩擦</h2>
-					<p>将原本繁琐的命令行拼装、多窗口切换或黑盒排查收敛为确定性的可视化操作。</p>
+						<h2 id="scenarios-heading">这几个场景就是我最初动手写它的原因</h2>
+						<p>把平时老得手动折腾的几步操作收进顺手的面板或快捷键里。</p>
 				</div>
 
 				<div class="launch-tri-grid">

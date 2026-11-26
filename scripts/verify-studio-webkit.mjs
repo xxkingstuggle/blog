@@ -183,27 +183,54 @@ async function run(){
   );
   await desktop.goto(origin + '/', { waitUntil: 'networkidle' });
 
-  // Verify Bento image cards & editorial cards
-  const mediaGeometry=await desktop.locator('.gallery-card--image').evaluateAll(cards =>
+  // Verify Native App Icon Showcase Stages & Pure Paper Editorial Cards
+  assert.equal(await desktop.locator('.gallery-card-image').count(), 0,
+    'home page must not embed shrunk full-window screenshots inside small cards');
+  const iconStageGeometry = await desktop.locator('.gallery-card--icon').evaluateAll(cards =>
     cards.map(card => {
-      const frame=card.querySelector('.gallery-card-visual');
-      const img=card.querySelector('.gallery-card-image');
-      const inner=getComputedStyle(frame);
-      const pixels=getComputedStyle(img);
+      const frame = card.querySelector('.gallery-card-visual--icon-stage');
+      const pedestal = card.querySelector('.gallery-icon-pedestal');
+      const icon = card.querySelector('.gallery-card-app-icon');
+      const dupSmallIcon = card.querySelector('.gallery-card-title-group img');
+      const frameRect = frame.getBoundingClientRect();
+      const iconRect = icon.getBoundingClientRect();
+      const inner = getComputedStyle(frame);
       return {
-        innerRadius:parseFloat(inner.borderTopLeftRadius),
-        padding:parseFloat(inner.paddingLeft),
-        fit:pixels.objectFit
+        innerRadius: parseFloat(inner.borderTopLeftRadius),
+        padding: parseFloat(inner.paddingLeft),
+        ratio: frameRect.width / frameRect.height,
+        iconW: iconRect.width,
+        iconH: iconRect.height,
+        hasPedestal: Boolean(pedestal),
+        hasDupSmallIcon: Boolean(dupSmallIcon),
+        bgImage: inner.backgroundImage
       };
     })
   );
-  assert.ok(mediaGeometry.length >= 8, 'all 8 software cards must use optical stage frames');
-  for (const media of mediaGeometry) {
-    assert.ok(media.innerRadius >= 14 && media.padding >= 14 && media.fit === 'contain',
-      'card media must sit uncropped (object-fit: contain) inside a padded optical stage');
+  assert.equal(iconStageGeometry.length, 8, 'all 8 software cards must use native app icon showcase stages');
+  for (const stage of iconStageGeometry) {
+    assert.ok(stage.innerRadius >= 14 && stage.padding >= 14,
+      'icon showcase stage must preserve rounded padded optical frame');
+    assert.ok(stage.ratio > 2.02 && stage.ratio < 2.28,
+      'icon showcase stage must maintain ~2.15:1 aspect ratio: ' + stage.ratio);
+    assert.ok(stage.iconW >= 72 && stage.iconW <= 80 && Math.abs(stage.iconW - stage.iconH) <= 1,
+      'central app icon must render around 76x76: ' + stage.iconW + 'x' + stage.iconH);
+    assert.equal(stage.hasPedestal, true, 'app icon must rest on glass pedestal');
+    assert.equal(stage.hasDupSmallIcon, false, 'title row must not repeat a duplicate 22x22 icon');
   }
+  const darkStageBg = await desktop.evaluate(() => {
+    const root = document.documentElement;
+    const prev = root.getAttribute('data-color-mode');
+    root.setAttribute('data-color-mode', 'dark');
+    const bg = getComputedStyle(document.querySelector('.gallery-card-visual--icon-stage')).backgroundImage;
+    if (prev) root.setAttribute('data-color-mode', prev);
+    else root.removeAttribute('data-color-mode');
+    return bg;
+  });
+  assert.match(darkStageBg, /rgb\(23,\s*26,\s*33\)|#171a21/i,
+    'icon showcase stage must switch to matte dark slate surface in dark mode: ' + darkStageBg);
   const editorialCards = desktop.locator('.gallery-card--editorial');
-  assert.ok(await editorialCards.count() >= 2, 'text-only cards should use clean single-title editorial surfaces');
+  assert.ok(await editorialCards.count() >= 10, 'all post cards on home page must use clean paper editorial surfaces');
 
   // Verify Software Launch Page (/software/usblinkmic/) Multi-View Optical Stage
   await desktop.evaluate(()=>window.scrollTo(0,0));

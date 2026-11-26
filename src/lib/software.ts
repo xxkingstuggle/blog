@@ -58,9 +58,9 @@ const release = 'https://github.com/xxkingstuggle/usblinkmic/releases';
 export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
   {
     slug:'usblinkmic', name:'USBLinkMic', category:'跨设备音频与网络工具',
-    tagline:'让 Android 的麦克风和网络，接进 Mac 的工作流',
+    tagline:'把闲置 Android 手机当成 Mac 麦克风使，顺带把双向 USB 网络共享收进了同一个菜单栏。',
     headline:'一根线，接起手边的两个设备。',
-    summary:'USBLinkMic 把 Android 手机拾音、手机 USB 网络共享给 Mac、Mac 网络反向共享给手机整合进一个原生 macOS 面板与菜单栏入口。音频支持 USB ADB 与局域网自动发现重连，并对接 BlackHole 虚拟声卡供会议与录音软件直接选用。',
+    summary:'手边有台闲置 Android 手机，插根线或者连上同一个 Wi-Fi 就能给 Mac 当麦克风用，顺带还能让手机给电脑供网、或者把电脑网络反向转给手机。所有状态都收在一个原生 macOS 窗口和菜单栏图标里，接上 BlackHole 2ch 就能直接喂给会议或录音软件。',
     platforms:['macOS 26+ · Apple Silicon','Android 8.0+'], platformsLabel:'macOS · Android', statusBadge:'v4.0.18 公开发布', statusTone:'release',latestVersion:'v4.0.18',releaseDate:'2026-11-26',
     availabilitySummary:'公开提供 v4.0.18 macOS DMG / ZIP 与协议 v4 兼容版 Android APK（v4.0.17），配套 VALIDATION.md 与 SHA-256 校验清单。Mac 安装包内置配套 Android APK、ADB 与精简 OpenJDK 运行时。',
     availabilityNotice:'macOS 公开包尚未完成 Apple 公证。USB 功能需要调试授权；供其他 Mac 软件使用的音频输入需要 BlackHole 2ch。Android USB 网络共享依赖系统与机型支持，请先读安装说明。',
@@ -115,7 +115,7 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
     ],
     verifiedAt:'2026-11-26（v4.0.18 macOS 宿主侧 115/115 Swift 单测与动态验收通过并已公开发布）',developmentVersion:'v4.0.18（Wi-Fi 分代连接池、JSON 脱敏、日志工作区升级与关于品牌归属）',installedVersion:'公开包 Mac v4.0.18 + 兼容协议 v4 Android APK v4.0.17（115/115 单测全绿）',
     contribution:'我负责需求取舍、跨平台集成、维护与验收，Codex 等 AI 助手参与实现和审查。项目复用 Android platform-tools、Gnirehtet 的 Java relay，随包保留 OpenJDK 运行时与许可，并通过外部 BlackHole 虚拟声卡对接音频输入；这些第三方成果不属于个人从零实现。',
-    limitations:['跨机型、息屏、插拔与长时间运行的完整 T01–T24 设备矩阵仍在持续扩充；2026-11-26 主干加固为 macOS 宿主侧验证，尚未重跑实体 Android 物理链路。','收到 PCM 帧不等于会议软件已收到可听声音；音频路由与系统输入需配合 BlackHole 2ch 确认。','未承诺普遍的低延迟数值、功耗收益或所有 Android ROM 的网络兼容性。','无线麦克风链路未加密，只适合可信局域网。'],
+    limitations:['不同品牌机型在息屏、插拔与长时间运行下的实机测试还在陆陆续续补；v4.0.18 的连接池加固主要在 macOS 宿主侧跑完验证。','收到 PCM 帧不等于会议软件已收到可听声音；音频路由与系统输入需配合 BlackHole 2ch 确认。','未承诺普遍的低延迟数值、功耗收益或所有 Android ROM 的网络兼容性。','无线麦克风链路未加密，只适合可信局域网。'],
     sources:[{label:'v4.0.18 发行页与文件',url:`${release}/tag/v4.0.18`},{label:'宿主机验证记录',url:`${release}/download/v4.0.18/VALIDATION.md`},{label:'安装说明',url:'https://github.com/xxkingstuggle/usblinkmic/blob/main/docs/install.md'},{label:'依赖与来源',url:'https://github.com/xxkingstuggle/usblinkmic/blob/main/docs/dependencies.md'}],
     downloads:[
       {label:'下载 macOS DMG（推荐）',platform:'macOS 26+ · Apple Silicon',version:'v4.0.18',size:'34.8 MB',format:'DMG',url:`${release}/download/v4.0.18/USBLinkMic-4.0.18.dmg`,primary:true,note:'拖入应用程序即可；已内置协议 v4 兼容版 Android APK'},
@@ -125,7 +125,7 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
     highlights:[{title:'手机拾音，Mac 接收',body:'Android AudioRecord 采集音频，通过 USB ADB 转发或局域网直连传给 Mac。主干已将 Wi-Fi 控制通道升级为分代连接池与串行生命周期隔离，避免断连重连残留幽灵会话。'},
       {title:'网络有两个方向',body:'手机网络给 Mac 走 Android USB 网络共享；Mac 网络给手机走 Java relay 和 Android VPNService。两条网络路径互斥，并各有权限和系统条件。'},
       {title:'多设备工作区与脱敏日志',body:'主干支持多手机精准单选、5 类模块日志筛选胶囊、关键字检索与一键复制脱敏（自动遮蔽 JSON 凭据），并补齐 ⌘1–⌘4 / ⌘R 快捷键与无障碍降级。'},
-      {title:'复用成熟部件与可审计门禁',body:'复用 ADB、BlackHole 与 Gnirehtet，把工程精力放在跨端生命周期收口、秘密扫描与 114 项 Swift 宿主自动化测试。'}],
+      {title:'复用成熟开源部件，不重复造轮子',body:'直接复用 ADB、BlackHole 与 Gnirehtet，把精力放在重连状态机、连接断开清理和 115 项 Swift 宿主单测上。'}],
     scenarios:[{scenario:'会议与录音的输入选择',pain:'想用手边的 Android 拾音，又不想每次手动配置转发和音频路由。',outcome:'通过面板连接手机，再在 Mac 软件中选择虚拟声卡。实际可听与音质由使用环境验证。',mechanism:'AudioRecord → ADB / 局域网 → Mac → BlackHole。'},
       {scenario:'Mac 临时使用手机网络',pain:'需要通过数据线接入手机当前可共享的网络。',outcome:'使用 Android USB 网络共享，Mac 识别对应网络接口；是否可用受系统与设备支持影响。',mechanism:'Android Tethering / CDC-NCM 与 macOS 网络接口。'},
       {scenario:'把 Mac 网络送回手机',pain:'测试手机需要使用桌面侧网络，希望减少手工中继步骤。',outcome:'通过 USB 和 Android 本地 VPN 接口进行反向网络共享，无需 Root。',mechanism:'ADB reverse + Gnirehtet Java relay + VPNService。'}],
@@ -139,7 +139,7 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
   },
   {
     slug:'zjx-download',name:'zjx-download',category:'macOS 原生多线程下载器 · Chrome MV3 扩展',
-    tagline:'浏览器一键接管，macOS 原生分片并发与断点续传',
+    tagline:'接管浏览器下载的 Mac 原生多线程下载器，断点续传和带登录态拉大文件不掉链子。',
     headline:'把下载交回原生桌面，分片进度落盘可恢复。',
     summary:'zjx-download 是基于 Swift / SwiftUI 编写的 macOS 原生多线程下载器，配套 Chrome MV3 浏览器扩展、Native Messaging Host 与无头 CLI。支持 HTTP Range 多连接并发分片、跨会话断点续传状态落盘、未知长度流回退续传以及定时队列调度。',
     platforms:['macOS 14+ · Universal (arm64 / x86_64)','Chrome MV3 扩展','macOS CLI'],platformsLabel:'macOS · Chrome MV3 · CLI',
@@ -155,7 +155,7 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
     screenshotCaption:'zjx-download v2.0.6 macOS 原生主界面真实运行截图，支持按分类筛选、并发队列调度、分片级断点续传与 SHA-256 校验。',
     interfaceHeading:'分片进度与队列状态，一目了然。',
     galleryKicker:'NATIVE WORKFLOW · 原生交互细节',
-    galleryHeading:'从浏览器捕获到原生分片落盘的完整闭环。',
+    galleryHeading:'浏览器一点下载，桌面端自动接管并分片落盘。',
     gallery:[
       {
         src:'/media/zjx-download/main-window.webp',
@@ -226,7 +226,7 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
   },
   {
     slug:'route-lens',name:'Route Lens',category:'Chrome MV3 扩展 · AI 模型路由观测',
-    tagline:'在 ChatGPT 页面右侧窄栏，实时对照请求与响应的真实模型路由字段',
+    tagline:'挂在 ChatGPT 页面侧边的路由检查器，当场看清每次回复到底落到了哪个真实模型上。',
     headline:'请求了什么模型，实际返回了什么路由，当场对照。',
     summary:'Route Lens 是一款面向 ChatGPT Web 端的 Chrome Manifest V3 扩展。它在页面 Main World 拦截会话请求与 SSE 响应流，提取请求参数与服务端响应中的模型与路由字段，在 Shadow DOM 隔离的右侧窄栏与弹窗中实时对照展示，帮助开发者识别模型静默降级、路由转发或字段冲突。',
     platforms:['Chrome / Chromium 114+ (Manifest V3)','ChatGPT Web (chatgpt.com)'],platformsLabel:'Chrome MV3 · Web',
@@ -245,24 +245,24 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
     galleryHeading:'不打断对话流，在窄栏与弹窗中掌控全部路由细节。',
     gallery:[
       {
-        src:'/media/route-lens/rail-system-dark.webp',
-        width:1600,
-        height:1040,
-        alt:'Route Lens 深色模式右侧窄栏与 SSE 路由字段实时对照',
-        kicker:'01 · LIVE SSE ROUTING RAIL (DARK)',
-        title:'深色工作区下的实时请求/响应模型对照窄栏',
-        caption:'通过 Shadow DOM 在页面右侧挂载零样式污染的悬浮窄栏，实时展示当前会话的请求模型、SSE 响应模型、路由状态（显式降级或字段一致）与 PoW 时间戳。',
-        mechanism:'Main World Fetch / SSE 钩子 · Isolated World 握手闸门 · Shadow DOM 隔离'
-      },
-      {
         src:'/media/route-lens/rail-default-light.webp',
         width:1600,
         height:1040,
         alt:'Route Lens 浅色模式右侧窄栏与多字段视图',
-        kicker:'02 · DETERMINISTIC ROUTING VERDICT (LIGHT)',
-        title:'四态路由一致性判定，拒绝盲猜模型',
-        caption:'将请求体中的 target model 与 SSE 响应流中的 model_slug、server_model 等字段逐一比对，严格区分「字段一致」「显式路由转换」「服务端字段冲突」与「未报告字段」，绝不虚构未下发的模型名称。',
+        kicker:'01 · LIGHT WORKSPACE & ROUTING VERDICT',
+        title:'浅色页面右侧窄栏：发了什么请求、回了什么字段直接摊开比对',
+        caption:'把请求体里的 target model 和 SSE 响应流里的 model_slug、server_model 逐项对账，清楚标出「字段一致」「显式路由转换」「服务端字段冲突」或「未报告字段」，没下发的字段绝不瞎猜。',
         mechanism:'Main World Fetch / SSE 钩子 · 四态一致性状态机 · Shadow DOM 样式隔离'
+      },
+      {
+        src:'/media/route-lens/rail-system-dark.webp',
+        width:1600,
+        height:1040,
+        alt:'Route Lens 深色模式右侧窄栏与 SSE 路由字段实时对照',
+        kicker:'02 · DARK MODE SSE RAIL',
+        title:'深色模式下的悬浮窄栏与流式响应对照',
+        caption:'窄栏封在独立 Shadow DOM 里，不跟宿主网页样式打架；跟随页面切到深色后照样能实时看清请求模型、响应模型和路由状态。',
+        mechanism:'Main World Fetch / SSE 钩子 · Isolated World 握手闸门 · Shadow DOM 隔离'
       },
       {
         src:'/media/route-lens/popup-zh-light.webp',
@@ -287,7 +287,7 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
     developmentVersion:'v1.3.2（6 端零 innerHTML 统一、流缓冲释放、Abort 证据保留、导出脱敏与双品牌归属）',
     installedVersion:'Chrome MV3 v1.3.2 公开发行版（32/32 单测与 6 端渲染验收全绿）',
     contribution:'我独立完成了 Main World 握手与流解析钩子、模型路由一致性判定状态机、Shadow DOM 窄栏与中英双语 Popup 控制面板的架构、实现与测试。',
-    limitations:['当服务端 SSE 响应未携带某项内部路由字段时，严格标记为“未报告/无法确认”，绝不猜测或虚构模型名称。','受 ChatGPT 前端接口结构演进影响，如上游更改 JSON/SSE 字段路径需同步更新解析器。'],
+    limitations:['当服务端 SSE 响应未携带某项内部路由字段时，严格标记为「未报告/无法确认」，绝不猜测或虚构模型名称。','受 ChatGPT 前端接口结构演进影响，如上游更改 JSON/SSE 字段路径需同步更新解析器。'],
     sources:[
       {label:'v1.3.2 发行页与扩展包',url:'https://github.com/xxkingstuggle/route-lens/releases/tag/v1.3.2'},
       {label:'安装说明',url:'https://github.com/xxkingstuggle/route-lens/releases/download/v1.3.2/INSTALL.md'},
@@ -300,7 +300,7 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
     ],
     highlights:[
       {title:'零残留流式钩子与后台零唤醒',body:'Main World 钩子握手前零采集、隐藏标签页彻底停轮询；SSE 流解析在 finally 中强制释放克隆流缓冲，并在 Abort 中断时保留已到达的路由证据。'},
-      {title:'严格的四态路由一致性判定',body:'将请求模型与响应中的多处模型字段逐一比对，精确区分“一致”“显式路由”“服务端字段冲突”与“字段缺失”，导出记录默认自动脱敏。'},
+      {title:'严格的四态路由一致性判定',body:'将请求模型与响应中的多处模型字段逐一比对，精确区分「一致」「显式路由」「服务端字段冲突」与「字段缺失」，导出记录默认自动脱敏。'},
       {title:'6 端零 innerHTML 视觉统一与实时预览',body:'增量更新 Shadow DOM 窄栏与 popup / dashboard / options / appearance / onboarding / announcement 6 个界面全面禁用 innerHTML，外观页支持交互式迷你侧栏实时预览。'},
       {title:'32 项自动化单测与静态安全门禁',body:'7 套零依赖 node:test 套件覆盖流解析、Service Worker 并发与脱敏、侧栏生命周期，check.mjs 强校验零危险 DOM 注入与 10 语种字典完整性。'}
     ],
@@ -324,15 +324,15 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
     ],
     faq:[
       {question:'Route Lens 会修改发往 ChatGPT 的请求内容吗？',answer:'不会。它只对响应流和请求参数做只读旁路克隆解析，不篡改任何请求体、Header 或鉴权凭据。'},
-      {question:'当服务端返回多个模型字段且不一致时怎么显示？',answer:'状态机不会强行猜一个模型，而是明确标记为“字段冲突”并列出各原始字段值供开发者自行核对。'},
+      {question:'当服务端返回多个模型字段且不一致时怎么显示？',answer:'状态机不会强行猜一个模型，而是明确标记为「字段冲突」并列出各原始字段值供开发者自行核对。'},
       {question:'关闭采集开关后，页面钩子还会在后台运行吗？',answer:'不会。首次握手确认关闭或运行中切换关闭时，钩子会立即停止实时采集与 DOM 兜底扫描。'}
     ]
   },
   {
     slug:'tintpane',name:'Tintpane',category:'Chrome MV3 扩展 · Chromium PWA 窗口主题引擎',
-    tagline:'让 Chromium PWA 窗口标题栏动态跟随网页配色，支持域名树继承与焦点感知',
-    headline:'每个独立窗口，都拥有贴合页面的呼吸感标题栏。',
-    summary:'Tintpane（原代号 Colorful）是一款专为 Chromium 桌面 PWA 窗口设计的 Manifest V3 扩展。它采用“默认关闭、按需动态注册脚本”的轻量架构，通过 display-mode: standalone 精确识别独立应用窗口，实时采样页面顶栏或背景色注入 meta[name="theme-color"]，并支持域名树层级继承、双向别名同步与窗口焦点/失焦双态配色。',
+    tagline:'不少网页存成桌面 PWA 后顶着一条刺眼白边，这个扩展负责把标题栏染成跟页面一体的颜色。',
+    headline:'消掉独立 PWA 窗口脑门上那条突兀的白标题栏。',
+    summary:'把常用网页存成桌面独立 PWA 窗口后，如果原网站没写 theme-color，深色模式下最顶上总会留一条刺眼白边。Tintpane 默认对普通标签页完全静默，只对勾选开启的独立窗口按需注册脚本，自动采样页面顶栏颜色写进 meta[name="theme-color"]，并支持子域名继承、跨主域名同步和窗口失焦变暗。',
     platforms:['Chrome / Edge / Brave Desktop (Manifest V3)','macOS / Windows / Linux Chromium PWA'],platformsLabel:'Chrome MV3 · Desktop PWA',
     statusBadge:'v2.5.0 公开发布',statusTone:'release',latestVersion:'v2.5.0',releaseDate:'2026-11-26',
     availabilitySummary:'公开提供 v2.5.0 Chrome MV3 扩展安装包（ZIP）与 SHA-256 校验清单；完整上线拟真 macOS 标题栏预览弹窗、抗 SPA 死循环引擎与 21 项零依赖单测套件。',
@@ -346,27 +346,27 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
     screenshotCaption:'Tintpane v2.5.0 真实运行预览：独立 Chromium PWA 窗口顶栏自动同步网页深色背景，右侧扩展 Popup 支持拟真标题栏预览、四路调色盘与站点预设。',
     interfaceHeading:'默认安静，启用即贴合。',
     galleryKicker:'EXTENSION & PWA WORKSPACE · 真实运行界面',
-    galleryHeading:'按需动态注入，让每个独立 PWA 窗口拥有呼吸感标题栏。',
+    galleryHeading:'只管你点名开启的独立窗口，不往普通网页里塞脚本。',
     gallery:[
-      {
-        src:'/media/tintpane/pwa-popup-workspace.webp',
-        width:1600,
-        height:1000,
-        alt:'Tintpane v2.4.0 Chromium PWA 窗口与扩展 Popup 控制面板',
-        kicker:'01 · STANDALONE PWA & POPUP ENGINE',
-        title:'独立 PWA 窗口标题栏实时同步与域名树控制面板',
-        caption:'仅在 display-mode: standalone 独立窗口或显式授权站点激活，实时采样页面顶栏计算色并注入 meta[name="theme-color"]；Popup 面板支持焦点/失焦双态配色与根域名层级继承。',
-        mechanism:'chrome.scripting 动态注册 · 域名树向上回溯 · 焦点/失焦双态平滑过渡'
-      },
       {
         src:'/media/tintpane/pwa-light-fixed.webp',
         width:1600,
         height:1000,
         alt:'Tintpane v2.4.0 浅色外观与固定颜色模式下的独立 PWA 窗口控制界面',
-        kicker:'02 · FIXED PALETTE & LIGHT APPEARANCE',
+        kicker:'01 · LIGHT APPEARANCE & FIXED PALETTE',
         title:'浅色与固定颜色模式下的无白条沉浸式顶栏',
         caption:'支持「跟随系统」与「固定颜色」双模式切换；在浅色文档或知识库 PWA 中将标题栏锁定为暖白底色，彻底消除默认 Chromium 刺眼顶栏色差。',
         mechanism:'MutationObserver 节点守护 · 固定色值锁定 · 关闭开关即刻还原'
+      },
+      {
+        src:'/media/tintpane/pwa-popup-workspace.webp',
+        width:1600,
+        height:1000,
+        alt:'Tintpane Chromium PWA 深色窗口与扩展 Popup 控制面板',
+        kicker:'02 · DARK STANDALONE PWA & POPUP',
+        title:'深色独立窗口自动取色与域名继承弹窗',
+        caption:'仅在 display-mode: standalone 独立窗口或显式授权站点激活，读取页面顶栏背景色同步给系统标题栏；弹窗里可以调聚焦/失焦颜色和子域名继承。',
+        mechanism:'chrome.scripting 动态注册 · 域名树向上回溯 · 焦点/失焦双态配色'
       }
     ],
     verifiedAt:'2026-11-26（v2.5.0 21/21 node:test 单测与静态检查全部通过并已公开发布）',
@@ -407,26 +407,26 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
     ],
     faq:[
       {question:'Tintpane 和以前文章里提到的 Colorful 是什么关系？',answer:'Colorful 是早期私有原型的内部代号；在完成按需动态脚本注册、域名树继承与双向别名同步重构后，项目以 Tintpane 正式开源并持续迭代至 v2.5.0。'},
-      {question:'为什么坚持“默认关闭”而不是全局自动注入所有网页？',answer:'全局注入不仅浪费后台内存，还会在用户未预期的站点覆盖原生主题色。按需动态注册能做到只管用户点名的 PWA，且随时可逆。'},
+      {question:'为什么坚持「默认关闭」而不是全局自动注入所有网页？',answer:'全局注入不仅浪费后台内存，还会在用户未预期的站点覆盖原生主题色。按需动态注册能做到只管用户点名的 PWA，且随时可逆。'},
       {question:'页面切换深色模式时标题栏会自动跟着变吗？',answer:'会。扩展通过 MutationObserver 与 prefers-color-scheme 监听页面主题变更，在毫秒级重新计算并更新标题栏色值。'}
     ]
   },
   {
     slug:'thought-navigator',name:'思路导航 V3',category:'AI Agent Skill · Codex 思考模型路由插件',
-    tagline:'把 25 个思考模型收进可安装的 Codex 插件，让 AI 按任务自主发现或跳过',
+    tagline:'给 Codex 用的思考辅助插件，先判断问题值不值得上框架，简单事绝不硬套方法论。',
     headline:'你只管说清问题，用不用框架由 Agent 按需路由。',
-    summary:'思路导航 V3（Thought Navigator）是一个面向 Codex 与 Agent Skills 生态的思考方法路由插件。它将第一性原理、双向钢人、事前验尸、苏格拉底提问等 25 个思考模型整理为标准化单文件 SKILL.md，设计了“模型自主按需发现”与“用户显式点名导航”双路径编排，并内置严格的停止条件，防止在简单事实或直接执行任务上过度套用框架。',
+    summary:'攒了一堆第一性原理、事前验尸、双向钢人之类的提示词之后，每次提问前还得自己挑半天用哪个太累了。思路导航 V3 把 25 个常用思考方法整理成单文件 SKILL.md，让 Codex 根据你聊的问题自己决定要不要调某一个方法；遇到直接改代码或查事实的活儿就干脆跳过，不硬凑长篇大论。',
     platforms:['Codex CLI / Desktop Plugin','Claude Code / Agent Skills'],platformsLabel:'Codex · Agent Skills',
     statusBadge:'v3.0.1 公开发布',statusTone:'release',latestVersion:'v3.0.1',releaseDate:'2026-11-24',
     availabilitySummary:'公开提供 v3.0.1 Codex 插件安装包（ZIP）与 MIT 开源仓库，包含 1 个总控导航 Skill 与 24 个专项思考方法 Skill。',
-    availabilityNotice:'思考模型不是万能公式。插件内置了明确的“跳过边界”：当任务只是写代码、查事实或缺外部证据时，会直接执行或先补证据，不强行套用思考框架。',
+    availabilityNotice:'思考模型不是万能公式。插件内置了明确的「跳过边界」：当任务只是写代码、查事实或缺外部证据时，会直接执行或先补证据，不强行套用思考框架。',
     repoUrl:'https://github.com/xxkingstuggle/thought-navigator-v3',repoVisibility:'public',
     releasesUrl:'https://github.com/xxkingstuggle/thought-navigator-v3/releases/tag/v3.0.1',
     checksumsUrl:'https://github.com/xxkingstuggle/thought-navigator-v3/releases/download/v3.0.1/SHA256SUMS.txt',
     articleSlug:'thought-navigator-v3',articleTitle:'思路导航 V3：把 25 个思考方法做成可按需调用的 Codex 插件',
     icon:thoughtNavigatorIcon,screenshot:thoughtNavigatorShot,
     screenshotAlt:'思路导航 V3 的双路径 Skill 路由架构图',
-    screenshotCaption:'思路导航 V3 核心设计：将“人先替 AI 选方法”反转为“人描述真实卡点，模型在 25 个 Skill 入口中按需发现、组合或跳过”。',
+    screenshotCaption:'思路导航 V3 核心设计：将「人先替 AI 选方法」反转为「人描述真实卡点，模型在 25 个 Skill 入口中按需发现、组合或跳过」。',
     interfaceHeading:'选方法的负担，交给路由层。',
     galleryKicker:'ROUTING ARCHITECTURE · 路由机制图解',
     galleryHeading:'从方法过载到按需发现的三层演进。',
@@ -447,8 +447,8 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
         height:720,
         alt:'思考方法过载示意图',
         kicker:'02 · COGNITIVE FRICTION',
-        title:'消除“先替 AI 选框架”的启动阻力',
-        caption:'传统提示词库要求用户在提问前先从几十种思维模型中手工挑一个，把“解决具体问题”变成了“先研究工具分类”。思路导航将选方法的负担下沉到 Skill 路由层。',
+        title:'消除「先替 AI 选框架」的启动阻力',
+        caption:'传统提示词库要求用户在提问前先从几十种思维模型中手工挑一个，把「解决具体问题」变成了「先研究工具分类」。思路导航将选方法的负担下沉到 Skill 路由层。',
         mechanism:'25 个结构化思考模型 · 任务信号触发 · 零前置记忆负担'
       },
       {
@@ -458,7 +458,7 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
         alt:'双路径路由决策示意图',
         kicker:'03 · DUAL-PATH ROUTING & STOP RULES',
         title:'双路径按需发现与防空转停止边界',
-        caption:'支持“模型按任务信号自主匹配专项 Skill”与“用户显式点名 @思路导航”两条路径。遇到写代码、查事实或缺乏外部证据的任务时直接执行，绝不强行套用思考框架。',
+        caption:'支持「模型按任务信号自主匹配专项 Skill」与「用户显式点名 @思路导航」两条路径。遇到写代码、查事实或缺乏外部证据的任务时直接执行，绝不强行套用思考框架。',
         mechanism:'正负向触发边界 · 1 主方法 + 可选 1 辅助方法上限 · 防空转停止条件'
       },
       {
@@ -485,19 +485,19 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
       {label:'Thought Navigator v3.0.1 插件包',platform:'Codex / Agent Skills',version:'v3.0.1',size:'52 KB',format:'ZIP',url:'https://github.com/xxkingstuggle/thought-navigator-v3/releases/download/v3.0.1/thought-navigator-v3.0.1-plugin.zip',primary:true,note:'含 plugin/ 清单与全部 25 个思考方法 SKILL.md'}
     ],
     highlights:[
-      {title:'从“人选工具”反转为“任务驱动发现”',body:'把每个思考方法的适用信号与反例写进 YAML frontmatter 的 description，让 Agent 在理解用户问题后自动决定是否加载对应 Skill。'},
+      {title:'从「人选工具」反转为「任务驱动发现」',body:'把每个思考方法的适用信号与反例写进 YAML frontmatter 的 description，让 Agent 在理解用户问题后自动决定是否加载对应 Skill。'},
       {title:'双入口协同：1 个总控 + 24 个专项方法',body:'问题清晰时直接命中专项方法（如 pre-mortem、steelman）；问题混沌时可点名调用 thought-navigator 先做诊断分流。'},
-      {title:'显式定义“何时停止与跳过”',body:'明确规定事实查询、确定性代码实现或缺少基础证据时直接跳过思考框架，杜绝用长篇方法论包装空洞结论。'},
+      {title:'显式定义「何时停止与跳过」',body:'明确规定事实查询、确定性代码实现或缺少基础证据时直接跳过思考框架，杜绝用长篇方法论包装空洞结论。'},
       {title:'零嵌套单文件 SKILL.md 架构',body:'将早期分散的多层参考文档收敛为高信息密度的单文件 SKILL.md，减少 Agent 二次读取延迟与上下文膨胀。'}
     ],
     scenarios:[
-      {scenario:'方案上线前排查隐蔽风险',pain:'团队对新方案盲目乐观，常规检查清单容易漏掉非技术耦合风险。',outcome:'Agent 自动触发或由导航推荐「事前验尸（Pre-mortem）」，倒推“假设三个月后彻底失败”的具体死因。',mechanism:'任务意图匹配 -> 加载 pre-mortem/SKILL.md -> 输出风险与预案。'},
+      {scenario:'方案上线前排查隐蔽风险',pain:'团队对新方案盲目乐观，常规检查清单容易漏掉非技术耦合风险。',outcome:'Agent 自动触发或由导航推荐「事前验尸（Pre-mortem）」，倒推「假设三个月后彻底失败」的具体死因。',mechanism:'任务意图匹配 -> 加载 pre-mortem/SKILL.md -> 输出风险与预案。'},
       {scenario:'两个技术或产品路线争执不下',pain:'各自只挑对方弱点攻击，讨论陷入立场之争。',outcome:'调用「双向钢人（Steelmanning）」，先帮双方各把最强成立条件补齐，再比较核心取舍。',mechanism:'冲突信号识别 -> 加载 steelman/SKILL.md -> 对称强化论证。'},
       {scenario:'目标模糊、不知道从何下手',pain:'想法很多但纠缠在一起，既像资源不够又像方向不对。',outcome:'显式调用「思路导航」先拆出当前真正卡住的那一个子问题，再推荐 1–2 个最匹配的切入方法。',mechanism:'thought-navigator 诊断分流 -> 最小可执行下一步。'}
     ],
     workflow:[
       {step:'01',title:'安装插件或技能目录',description:'将 plugin/skills 安装到 ~/.codex/skills 或通过插件市场挂载。',detail:'开箱即用，无需额外配置外部 API。'},
-      {step:'02',title:'直接描述你的真实问题',description:'像平时一样提问，Agent 会在后台评估是否需要加载某个思考方法。',detail:'也可显式输入“用思路导航帮我拆一下”。'},
+      {step:'02',title:'直接描述你的真实问题',description:'像平时一样提问，Agent 会在后台评估是否需要加载某个思考方法。',detail:'也可显式输入「用思路导航帮我拆一下」。'},
       {step:'03',title:'获得聚焦结论与下一步',description:'所有 Skill 均约束为直接输出针对当前问题的分析结论，不背诵方法论教材。',detail:'达到理解最小充分程度后立即停止。'}
     ],
     specs:[
@@ -516,9 +516,9 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
   },
   {
     slug:'habitbloom',name:'HabitBloom',category:'习惯记录 · iOS / Mac / WidgetKit',
-    tagline:'从一张习惯卡片，到真正能使用的系统小组件',
-    headline:'让今天的目标，变成愿意点开的卡片。',
-    summary:'HabitBloom 是一个以本地数据为核心的 SwiftUI 习惯打卡应用，包含习惯卡片、提醒、统计、交互式 Widget 与可选的 Cloudflare 快照备份。重点不在把功能堆满，而是把记录、小组件和数据回并组成完整的使用路径。',
+    tagline:'不用注册登录的本地习惯打卡工具，桌面小组件随手点一下就行，换机也能连自己的云端备份。',
+    headline:'不用先注册账号，点一下桌面小组件就能把今天打上卡。',
+    summary:'HabitBloom 是用 SwiftUI 和 SwiftData 写的本地习惯打卡应用，支持 iPhone、iPad、Mac Catalyst 和桌面交互小组件。平时所有记录直接落在本地数据库里，断网也能秒开秒记；如果担心侧载证书限制或者换设备丢数据，也可以接上自己部署的 Cloudflare Worker 快照备份。',
     platforms:['iPhone / iPad（SwiftUI）','Mac Catalyst','WidgetKit'],platformsLabel:'iOS · iPadOS · Mac',
     statusBadge:'v1.1.0 源码公开',statusTone:'source',
     latestVersion:'v1.1.0（开源源码版）',releaseDate:'2026-11-26',
@@ -532,7 +532,7 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
     screenshotCaption:'HabitBloom v1.1.0 原生运行界面：左侧为 SwiftData 习惯分类与 Cloudflare 快照同步状态，右侧为今日习惯打卡卡片、7 日火花线与完成率面板。',
     interfaceHeading:'从一张卡片开始。',
     galleryKicker:'NATIVE SWIFTUI & WIDGETKIT · 真实界面预览',
-    galleryHeading:'本地 SwiftData 秒级打卡，跨进程快照实时同步。',
+    galleryHeading:'本地 SwiftData 直接落盘，小组件和主应用随时对上账。',
     gallery:[
       {
         src:'/media/habitbloom/today-habits.webp',
@@ -552,8 +552,8 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
         narrow:true,
         alt:'HabitBloom 月度热力日历与 WidgetKit / Cloudflare 双通道快照面板',
         kicker:'02 · MONTH CALENDAR & DUAL-PATH SNAPSHOT',
-        title:'月度打卡日历补记与 App Group / Cloudflare 双通道回并',
-        caption:'支持按月回溯历史打卡网格与一键补记；右侧面板实时展示 iOS 17 AppIntent 交互小组件与 Cloudflare Durable Objects 远端快照的增量回并状态。',
+        title:'月度打卡日历补记与 App Group / Cloudflare 双通道同步',
+        caption:'支持按月回看历史打卡网格与一键补记；右侧面板展示桌面小组件队列和 Cloudflare Durable Objects 远端快照的同步状态。',
         mechanism:'MonthCalendarView 历史补记 · App Group 共享容器 · Cloudflare DO 远端快照降级'
       }
     ],
@@ -564,7 +564,7 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
     limitations:[
       '当前以 Xcode 源码工程与 GitHub Release 源码包形式分发，暂未上架 App Store。',
       '采用本地 SwiftData 优先 + 远端轻量快照合并架构，不包含重型多端 CRDT 实时冲突解决界面。',
-      'Widget 刷新频率遵循 iOS WidgetKit 系统时间线预算，在应用启动与小组件交互时触发增量回并。'
+      'Widget 刷新频率遵循 iOS WidgetKit 系统时间线预算，在应用启动与小组件点击时合并最新打卡记录。'
     ],
     sources:[
       {label:'v1.1.0 源码 Release',url:'https://github.com/xxkingstuggle/HabitBloom/releases/tag/v1.1.0'},
@@ -574,13 +574,13 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
     downloads:[],
     highlights:[
       {title:'卡片式日常打卡与 Mac Catalyst 桌面化',body:'提供实时所见即所得卡片编辑、零习惯快捷模板、有界 NSCache 贴纸解码缓存与完整无障碍降级；Mac Catalyst 支持 1080pt 居中双栏网格、右键菜单及 ⌘N / ⌘1–⌘3 快捷键。'},
-      {title:'交互式 Widget 与跨午夜双通道仲裁',body:'WidgetKit 覆盖单习惯/多习惯/摘要三种尺寸并支持跨午夜翻篇；主应用按单习惯 updatedAt 仲裁本地队列与远端快照，SwiftData 落盘成功后再清理队列，杜绝打卡丢失。'},
+      {title:'桌面小组件直接打卡，跨午夜不乱账',body:'WidgetKit 提供单习惯、多习惯与摘要三种尺寸；小组件点下的打卡按 updatedAt 时间戳跟主应用合并，确认写进 SwiftData 后才清队列，不怕丢记录。'},
       {title:'加固版 Cloudflare Worker 与备份差异预览',body:'Worker 强制常量时间 Bearer 鉴权、剥离伪造内部头、校验 JPEG 魔数并清理孤儿图片；本地与云端共享同日 (habitID, normalizedDay) 去重模型，导入前提供可视化差异与冲突预览面板。'},
-      {title:'全栈自动化测试与免费签名最小权限',body:'严守免费个人证书最小权限（零 CloudKit/Push entitlement）；覆盖 HabitCore Smoke/Stress、Worker 5 组安全并发单测及 iOS / Mac Catalyst 双平台编译。'}
+      {title:'免费个人证书也能直接编出来用',body:'不依赖付费开发者账号专属的 CloudKit 或 Push 权限，App Group 受限时自动退回本地目录与远端快照；覆盖 HabitCore 冒烟与压测、Worker 5 组单测及双平台编译。'}
     ],
     scenarios:[
       {scenario:'每天只想快速完成打卡',pain:'不希望一个轻量记录工具被复杂的账户流程和云依赖拖住。',outcome:'本地优先的习惯卡片、提醒和连续天数统计；无需部署远程服务器也能作为本地应用使用。',mechanism:'SwiftUI · SwiftData · UserNotifications'},
-      {scenario:'在桌面小组件里直接操作',pain:'Widget 需要独立展示数据，交互结果也要回到主 App。',outcome:'通过快照提供小组件展示状态，通过 App Intent 与后续回并同步用户的打卡操作。',mechanism:'WidgetKit · App Intents · App Group'},
+      {scenario:'在桌面小组件里随手打个勾',pain:'每次喝完水或背完单词还得解锁找主应用太麻烦，又怕小组件点了没记上。',outcome:'直接在桌面小组件点一下完成打卡，下次打开主应用时自动把小组件里的操作合并进数据库。',mechanism:'WidgetKit · App Intents · App Group'},
       {scenario:'侧载时共享能力不稳定',pain:'免费签名或重签名可能造成 App Group 读写不稳定。',outcome:'增加可选 HTTP 远端快照路径，减少对单一共享机制的依赖；网络和刷新限制依旧存在。',mechanism:'Cloudflare Workers · Durable Objects · HTTP'}
     ],
     workflow:[
@@ -604,63 +604,83 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
   },
   {
     slug:'dim-wallpaper',name:'DimWallpaper',category:'macOS 原生菜单栏工具 · 壁纸压暗与专注遮罩',
-    tagline:'不改壁纸与硬件参数，提供壁纸压暗与顶边余弦羽化专注遮罩，支持 3 套过渡动画与菜单栏/Dock 分条压暗',
+    tagline:'嫌壁纸晃眼或后台窗口太乱时一键压暗背景，手头窗口与菜单栏文字图标照常清亮。',
     headline:'压暗刺眼壁纸，也把视线聚焦回当前窗口。',
-    summary:'DimWallpaper 是用纯 Swift + AppKit + SwiftUI 编写的零依赖 macOS 原生菜单栏工具。既能在 CGWindowLevelForKey(.desktopWindow) + 1 夹缝为每块显示器挂载全穿透壁纸压暗层（保留桌面图标 100% 原亮，5%–80% 无级调节与色温滤镜），也内置独立「专注遮罩模式（Focus Mode）」：保留当前前台应用或最前单窗高亮，通过 CAGradientLayer 6 点余弦平滑曲线消除菜单栏下沿硬边，提供 3 档顶边羽化与 3 套过渡动画预设，并支持菜单栏/Dock 零重叠分条压暗与双全局热键，全程无需录屏或辅助功能权限。',
+    summary:'DimWallpaper 是用纯 Swift、AppKit 和 SwiftUI 写的零依赖 macOS 菜单栏小工具。平时挂在右上角，既能在壁纸和桌面图标之间的夹缝（.desktopWindow + 1）单独压暗晃眼壁纸，也能一键开启「专注遮罩」把当前窗口背后的杂乱窗口和桌面一起柔暗下去。主遮罩直接铺到屏幕顶端垫在系统菜单栏正下方，菜单栏背景跟着桌面无缝变暗，上面的白色文字和图标却依然清亮；还内置了 0.08s–2.00s 时长滑杆和海浪漫延、水墨晕染等 6 种过渡动效，全程不要录屏或辅助功能权限。',
     platforms:['macOS 13.0+ · Apple Silicon'],platformsLabel:'macOS · AppKit',
-    statusBadge:'v2.1.0 公开发布',statusTone:'release',latestVersion:'v2.1.0',releaseDate:'2026-11-26',
-    availabilitySummary:'公开提供 v2.1.0 macOS 应用压缩包（ZIP）、SHA-256 校验清单与 MIT 开源仓库；完整内置壁纸压暗、顶边余弦平滑羽化专注遮罩（柔和晕影 38pt / 细腻羽化 18pt / 清晰硬边 0pt）、3 套过渡动画预设、3 档多屏策略与菜单栏/Dock 零重叠分条压暗。',
+    statusBadge:'v2.2.0 公开发布',statusTone:'release',latestVersion:'v2.2.0',releaseDate:'2026-11-26',
+    availabilitySummary:'公开提供 v2.2.0 macOS 应用压缩包（ZIP）、SHA-256 校验清单与 MIT 开源仓库；包含菜单栏原生一体压暗、372pt 重排毛玻璃控制中心、0.08s–2.00s 连续过渡时长与 6 种 Core Animation 动效。',
     availabilityNotice:'应用采用本地 ad-hoc 签名（未公证），首次打开如遇系统拦截可在「系统设置 → 隐私与安全性」中点击仍要打开。',
     repoUrl:'https://github.com/xxkingstuggle/dim-wallpaper',repoVisibility:'public',
-    releasesUrl:'https://github.com/xxkingstuggle/dim-wallpaper/releases/tag/v2.1.0',
-    checksumsUrl:'https://github.com/xxkingstuggle/dim-wallpaper/releases/download/v2.1.0/SHA256SUMS.txt',
-    articleSlug:'dim-wallpaper-macos-desktop-overlay',articleTitle:'DimWallpaper：从桌面壁纸黑纱到类 HazeOver 专注遮罩与菜单栏/Dock 零重叠压暗',
+    releasesUrl:'https://github.com/xxkingstuggle/dim-wallpaper/releases/tag/v2.2.0',
+    checksumsUrl:'https://github.com/xxkingstuggle/dim-wallpaper/releases/download/v2.2.0/SHA256SUMS.txt',
+    articleSlug:'dim-wallpaper-macos-desktop-overlay',articleTitle:'DimWallpaper：从壁纸黑纱到后台专注遮罩与菜单栏原生一体压暗',
     icon:dimWallpaperIcon,screenshot:dimWallpaperShot,
-    screenshotAlt:'DimWallpaper v2.1.0 macOS 菜单栏控制面板与壁纸压暗/专注遮罩实景对比',
-    screenshotCaption:'DimWallpaper v2.1.0 真实运行预览：支持壁纸压暗与顶边余弦羽化专注遮罩双引擎、3 套过渡动画预设、每屏保留最前窗口双屏策略与桌面图标 100% 原亮保留。',
-    interfaceHeading:'只压暗壁纸，不遮挡桌面图标。',
+    screenshotAlt:'DimWallpaper v2.2.0 浅色毛玻璃控制中心与 6 种过渡动效调节面板',
+    screenshotCaption:'DimWallpaper v2.2.0 控制中心实拍：左侧调节后台压暗强度与菜单栏/Dock 保留策略，右侧调节 0.08s–2.00s 过渡时长并预览 6 种动效。',
+    interfaceHeading:'压暗背景杂音，手头窗口和菜单栏文字清清爽爽。',
     galleryKicker:'MENUBAR & CGWINDOWLEVEL · 原生图层控制',
-    galleryHeading:'卡在壁纸与桌面图标之间的 68 KB 原生薄纱。',
+    galleryHeading:'靠窗口层级排布干活，不碰壁纸原文件也不申请敏感权限。',
     gallery:[
       {
-        src:'/media/dim-wallpaper/menubar-overlay-split.webp',
+        src:'/media/dim-wallpaper/control-center-v22-light.webp',
         width:1600,
         height:1000,
-        alt:'DimWallpaper 深色模式下的 macOS 菜单栏状态面板与 40% 壁纸调暗效果',
-        kicker:'01 · DARK MODE MENUBAR & OVERLAY',
-        title:'深色模式自动生效：5%–80% 无级调暗与桌面图标原亮保留',
-        caption:'右上角菜单栏面板提供「启用壁纸调暗」「仅在深色模式下生效」与 5%–80% 连续滑块；遮罩精准压暗底层壁纸，Finder 桌面文件夹图标与标签依然保持 100% 原始清晰度。',
-        mechanism:'CGWindowLevelForKey(.desktopWindow) + 1 · NSApp.effectiveAppearance KVO · 0.18s 渐变'
+        alt:'DimWallpaper v2.2.0 浅色毛玻璃控制中心顶部压暗控制与底部 6 种过渡动效面板对比',
+        kicker:'01 · LIGHT FROSTED CONTROL CENTER (v2.2.0)',
+        title:'372pt 浅色毛玻璃控制中心：压暗控制、多屏策略与 6 种动效一眼调齐',
+        caption:'固定顶底栏与无白槽原生滚动视图：上半区调节压暗比例、色温与菜单栏/Dock 保留方式，下半区提供 0.08s–2.00s 连续时长滑杆及丝滑缓动、匀速线性、呼吸阻尼、海浪漫延、水墨晕染、天幕垂落 6 种动效实时预览。',
+        mechanism:'372pt NSPopover · 0.08s–2.00s 自定义时长 · 6 套 Core Animation 动效'
+      },
+      {
+        src:'/media/dim-wallpaper/menubar-native-v22.webp',
+        width:3440,
+        height:600,
+        alt:'DimWallpaper v2.2.0 菜单栏背景与桌面无缝一体变暗而白色菜单文字与图标保持原本亮度',
+        kicker:'02 · SEAMLESS NATIVE MENUBAR DIMMING',
+        title:'菜单栏原生一体压暗：背景与桌面无缝同暗，白字和图标照常清亮',
+        caption:'主专注遮罩直接铺满至屏幕顶端并垫在系统菜单栏（statusBar）正下方，消除菜单栏下沿生硬的横向分界线；底色与桌面浑然一体变暗，顶上的菜单文字和状态栏图标保持 100% 原始亮度。',
+        mechanism:'Full-frame Layer 0 垫底 · 系统菜单栏原生透叠 · 零横向接缝'
       },
       {
         src:'/media/dim-wallpaper/menubar-light-mode.webp',
         width:1600,
         height:1000,
         alt:'DimWallpaper 浅色模式下的 macOS 菜单栏控制面板与全天候手动调暗视图',
-        kicker:'02 · LIGHT APPEARANCE & ALWAYS-ON DIMMING',
+        kicker:'03 · LIGHT APPEARANCE & WALLPAPER-ONLY LAYER',
         title:'浅色与全天候模式：跨空间常驻与多显示器同步',
         caption:'取消勾选「仅在深色模式下生效」即可在浅色外观下独立压暗高对比壁纸；监听显示器热插拔与系统休眠唤醒通知，自动对齐每块屏幕的物理边界。',
         mechanism:'ignoresMouseEvents = true · .canJoinAllSpaces · didChangeScreenParameters 热插拔重建'
+      },
+      {
+        src:'/media/dim-wallpaper/menubar-overlay-split.webp',
+        width:1600,
+        height:1000,
+        alt:'DimWallpaper 深色模式下的壁纸压暗与 Finder 桌面图标原亮保留效果',
+        kicker:'04 · DESKTOP ICON PRESERVATION (.desktopWindow + 1)',
+        title:'只压暗底层壁纸，桌面文件夹图标与文字 100% 原亮',
+        caption:'壁纸压暗层精确卡在 .desktopWindow 与 .desktopIconWindow 之间，夜间切入深色模式自动柔和压暗亮色壁纸，桌面上摆的文件图标完全不发灰。',
+        mechanism:'CGWindowLevelForKey(.desktopWindow) + 1 · NSApp.effectiveAppearance KVO'
       }
     ],
-    verifiedAt:'2026-11-26（v2.1.0 Swift 核心单测与双屏 WindowServer 动态实测通过并公开发布：CAGradientLayer 顶边余弦羽化、3 套过渡动画无硬切切换、全屏视频豁免与空闲 CPU 0.0%）',
-    developmentVersion:'v2.1.0（壁纸调暗 + 顶边余弦平滑羽化 FocusEdgeFeather + 3 套过渡动画预设 FocusTransitionSpeed + 3 档多屏策略 + 菜单栏/Dock 零重叠压暗）',
-    installedVersion:'macOS arm64 v2.1.0 常驻验证通过（空闲 CPU 0.0%）',
-    contribution:'我独立完成了 CGWindowLevel 桌面图层方案、CAGradientLayer 6 点余弦顶边羽化与 3 套过渡动画曲线、专注遮罩精确 Z 序锚定与菜单栏/Dock 零重叠几何分割、SwiftUI/AppKit 毛玻璃控制中心及双 Carbon 全局热键。',
+    verifiedAt:'2026-11-26（v2.2.0 Swift 核心单测与双屏 WindowServer 实测通过并公开发布：菜单栏原生一体压暗、372pt 无白槽滚动面板、6 种过渡动效与空闲 CPU 0.0%）',
+    developmentVersion:'v2.2.0（菜单栏原生一体压暗 + 0.08s–2.00s 时长滑杆与 6 种过渡动效 + 372pt 控制中心重排 + 全屏视频豁免）',
+    installedVersion:'macOS arm64 v2.2.0 常驻验证通过（空闲 CPU 0.0%）',
+    contribution:'我独立完成了 CGWindowLevel 壁纸与专注双层窗口排布、菜单栏与 Dock 原生透叠压暗、6 种 Core Animation 空间/曲线过渡动效、SwiftUI/AppKit 毛玻璃控制中心及双 Carbon 全局热键。',
     limitations:[
       '对标准 .desktopWindow 层壁纸及常规应用窗口均可无损压暗，不调用硬件 Gamma/亮度 API 且无需录屏或辅助功能权限；高于 .desktopIconWindow 的自定义桌面挂件与系统通知中心保持可见不遮挡。'
     ],
     sources:[
-      {label:'v2.1.0 发行页与安装包',url:'https://github.com/xxkingstuggle/dim-wallpaper/releases/tag/v2.1.0'},
+      {label:'v2.2.0 发行页与安装包',url:'https://github.com/xxkingstuggle/dim-wallpaper/releases/tag/v2.2.0'},
       {label:'GitHub 开源仓库',url:'https://github.com/xxkingstuggle/dim-wallpaper'}
     ],
     downloads:[
-      {label:'DimWallpaper macOS 应用包',platform:'macOS 13+ · Apple Silicon',version:'v2.1.0',size:'638 KB',format:'ZIP',url:'https://github.com/xxkingstuggle/dim-wallpaper/releases/download/v2.1.0/DimWallpaper-2.1.0-macOS.zip',primary:true,note:'解压后将 DimWallpaper.app 拖入应用程序即可'}
+      {label:'DimWallpaper macOS 应用包',platform:'macOS 13+ · Apple Silicon',version:'v2.2.0',size:'692 KB',format:'ZIP',url:'https://github.com/xxkingstuggle/dim-wallpaper/releases/download/v2.2.0/DimWallpaper-2.2.0-macOS.zip',primary:true,note:'解压后将 DimWallpaper.app 拖入应用程序即可'}
     ],
     highlights:[
-      {title:'壁纸压暗 + 后台专注遮罩双层沉浸',body:'壁纸层固定在 .desktopWindow + 1 保留桌面图标原亮；主干新增专注遮罩层（Focus Mode），按只读窗口栈精确锚定当前前台应用窗口组或最前单窗下方，两者可独立或叠加使用。'},
-      {title:'顶边余弦平滑羽化与零重叠分条压暗',body:'保留菜单栏时采用零 CPU 开销 CAGradientLayer 6 点余弦平滑曲线消除菜单栏下沿生硬黑边与马赫带（支持柔和晕影 38pt / 细腻羽化 18pt / 清晰硬边 0pt）；压暗系统栏时按几何边界零重叠分割菜单栏与 Dock。'},
-      {title:'3 套过渡动画预设与双全局热键',body:'提供柔化呼吸（0.52s/0.40s）、缓慢线性（0.80s/0.62s）、轻快流畅（0.24s/0.18s）三套质感曲线，彻底消除台前调度与切桌面的 0ms 硬切；左键弹出三标签毛玻璃控制中心实时预览，内置 Carbon 双热键（⌃⌥⌘D / ⌃⌥⌘F）。'},
+      {title:'壁纸压暗 + 后台专注遮罩两套开关',body:'壁纸层插在 .desktopWindow + 1 只暗壁纸不暗桌面图标；专注遮罩按只读窗口栈垫在当前前台窗口正下方，把背后乱七八糟的旧窗口柔暗下去，两层可以单独开也能叠着用。'},
+      {title:'菜单栏与 Dock 原生一体压暗，没有接缝黑条',body:'默认把主遮罩直接铺到屏幕最顶端并垫在系统菜单栏和 Dock 下方，菜单栏底色跟桌面无缝一起变暗，上面的白字和图标却依然清清楚楚；想连图标一起压暗也能手动勾选。'},
+      {title:'0.08s–2.00s 时长滑杆与 6 种过渡动效',body:'内置丝滑缓动、匀速线性、呼吸阻尼、海浪漫延、水墨晕染、天幕垂落 6 种动效并支持一键预览；左键点开 372pt 毛玻璃面板调参数，或用 ⌃⌥⌘D / ⌃⌥⌘F 全局热键随时开关。'},
       {title:'零显存常驻与多屏拓扑自愈',body:'暂停、浅色待命或命中豁免应用时自动 orderOut 释放 WindowServer 合成缓冲；响应热插拔、休眠唤醒与空间切换，双屏常驻实测空闲 CPU 0.0%。'}
     ],
     scenarios:[
@@ -674,82 +694,82 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
       {step:'03',title:'开机自启与零空转待命',description:'开启「登录时启动」由 macOS 原生 SMAppService.mainApp 托管；暂停或浅色待命时自动卸载遮罩释放显存。',detail:'不改壁纸源文件，也不修改硬件显示 Gamma。'}
     ],
     specs:[
-      {label:'公开版本',value:'v2.1.0 / 2026-11-26'},
-      {label:'技术栈',value:'Swift 6 · AppKit · SwiftUI · CoreGraphics · QuartzCore (CAGradientLayer) · Carbon'},
-      {label:'窗口层级',value:'壁纸 desktopWindow+1 · 专注精确 Z 序 · 菜单栏 statusBar+1 / Dock dock+1'},
+      {label:'公开版本',value:'v2.2.0 / 2026-11-26'},
+      {label:'技术栈',value:'Swift 6 · AppKit · SwiftUI · CoreGraphics · Core Animation · Carbon'},
+      {label:'窗口层级',value:'壁纸 desktopWindow+1 · 专注全幅垫底精确 Z 序 · 可选菜单栏/Dock 覆盖条'},
       {label:'权限与硬件边界',value:'零录屏权限 · 零辅助功能权限 · 零硬件 Gamma/色表修改'},
-      {label:'边缘与过渡质感',value:'6 点余弦顶边羽化（38pt / 18pt / 0pt）· 3 套无打断过渡动画曲线 · 空闲 CPU 0.0%'},
+      {label:'过渡动效与功耗',value:'0.08s–2.00s 连续时长 · 6 种曲线与空间动效 · 空闲 CPU 0.0%'},
       {label:'系统要求与许可',value:'macOS 13.0+ (Ventura 及以上) · MIT License'}
     ],
     faq:[
       {question:'开启压暗后，会影响我在桌面上拖拽框选文件或右键新建文件夹吗？',answer:'完全不会。壁纸遮罩与专注遮罩窗口全部开启 ignoresMouseEvents = true 且不抢占键盘焦点，所有点击、框选、滚动和系统下拉菜单都会原样穿透。'},
-      {question:'专注遮罩（Focus Mode）是如何做到不盖住前台窗口、也不需要录屏或辅助功能权限的？',answer:'通过只读 CGWindowListCopyWindowInfo 识别标准前台窗口栈并用 NSWindow.order(.below, relativeTo:) 把专注遮罩精准插到前台窗口正下方；菜单栏与 Dock 采用基于 screen.frame 与 visibleFrame 的零重叠分条压暗（statusBar+1 / dock+1），全程不采集屏幕像素也不拦截输入事件。'},
+      {question:'专注遮罩是怎么做到让菜单栏底色变暗、上面的白字和图标却依然发亮的？',answer:'macOS 的系统菜单栏本身在更高的窗口层（statusBar 层），而且自带半透明背景。v2.2.0 直接把普通窗口层的主遮罩铺满整块屏幕垫在菜单栏和 Dock 下方，底色自然跟着桌面无缝变暗，菜单文字和状态栏图标则原样浮在上面，全程不需要录屏或辅助功能权限。'},
       {question:'为什么桌面图标没有一起变暗？暂停或外接屏热插拔后会留残影或占显存吗？',answer:'桌面背景（.desktopWindow）与桌面图标（.desktopIconWindow）位于相邻但独立的窗口层级，壁纸遮罩精准插在两者之间；暂停、浅色待命或命中豁免应用时会自动 orderOut 释放 WindowServer 缓冲，拔插显示器也会按最新屏幕拓扑自动对齐。'}
     ]
   },
   {
     slug:'framelit',name:'FrameLit',category:'macOS 原生窗口管理器 · 坐标网格与诊断架构',
-    tagline:'基于 Swift 与 Accessibility API 的 macOS 窗口布局引擎，支持 6×3 至 48×24 网格编排',
+    tagline:'按快捷键或拖网格摆布 Mac 窗口位置，刚用 macOS 原生液态玻璃把设置面板重做了一遍。',
     headline:'用精确的坐标网格与快捷键，重排桌面上的每一扇窗。',
-    summary:'FrameLit 是一个用纯 Swift 与 AppKit / Accessibility API 实现的 macOS 窗口管理器工程。它支持半屏、三分屏、四分屏、中心聚焦及跨显示器投送等丰富布局指令，内置可调节精度的 Custom Layout Canvas（6×3 至 48×24 坐标网格编辑器），并配备了 10MiB 自动轮转、零主线程阻塞且自动剥离敏感路径的异步诊断日志系统。',
-    platforms:['macOS 14+ · Apple Silicon & Intel','Swift · AppKit · AXUIElement'],platformsLabel:'macOS · Swift · Accessibility',
-    statusBadge:'v0.2.0 私有工程案例',statusTone:'source',latestVersion:'v0.2.0（本地工程版）',releaseDate:'2026-11-26',
-    availabilitySummary:'当前作为 macOS 窗口布局算法、自定义网格编辑器与原生 UI 重构的工程案例展示。因早期兼容性研究涉及第三方二进制资源比对，按开源合规原则（PROVENANCE.md）保持仓库私有，不分发二进制安装包。',
+    summary:'FrameLit 是我写来自己摆 Mac 窗口的工具，底层靠 Accessibility API 的「位置 → 尺寸 → 位置」三步写入解决跨显示器缩放跑偏，支持二分屏、三分屏和 6×3 到 48×24 的自定义网格拖拽。v0.3.0 刚把早先手绘的旧设置框全拆了，换成了 macOS 原生 SwiftUI 与 Liquid Glass 液态玻璃侧栏和工具栏，浅色和深色下看着都清爽顺眼。',
+    platforms:['macOS 26+ · Apple Silicon & Intel','SwiftUI · Liquid Glass · AXUIElement'],platformsLabel:'macOS · SwiftUI · Liquid Glass',
+    statusBadge:'v0.3.0 本地自用版',statusTone:'source',latestVersion:'v0.3.0',releaseDate:'2026-11-26',
+    availabilitySummary:'作为 macOS 窗口坐标算法、自定义网格画布与原生 Liquid Glass 界面重构案例展示。因早期研究阶段参考过第三方命令布局表，在完成全部非图像配置重写前保持仓库私有，不对外放安装包。',
     availabilityNotice:'本项目全部 77 项图标与视觉资产已由原创生成式图稿替换，Swift 源码为独立实现；但在彻底完成历史非图像资源（如本地化词条与命令表）的 clean-room 替换前，仅展示架构设计与界面重构成果。',
     repoUrl:'https://myzjx.com/software/framelit/',repoVisibility:'private',
     articleSlug:'framelit-macos-window-manager',articleTitle:'FrameLit：macOS 原生窗口管理器的坐标网格编辑器与无阻塞诊断日志设计',
     icon:framelitIcon,screenshot:framelitShot,
-    screenshotAlt:'FrameLit 深色模式下的窗口布局指令与自定义坐标网格编辑器界面',
-    screenshotCaption:'FrameLit v1.3 窗口指令面板与 Custom Layout Canvas（6×3 至 48×24 坐标网格编辑器）深色模式界面。',
+    screenshotAlt:'FrameLit v0.3.0 浅色模式 macOS 原生液态玻璃主界面与自定义坐标网格编辑器',
+    screenshotCaption:'FrameLit v0.3.0 浅色液态玻璃主界面：左侧原生侧栏检索分屏命令与快捷键，右侧在 6×3 至 48×24 网格画布上拖拽目标区域。',
     interfaceHeading:'从预设分屏到自由网格，像素级对齐。',
-    galleryKicker:'INTERFACE & GRID ENGINE · 原生网格工作台',
-    galleryHeading:'把复杂的窗口坐标计算，收进直观的原生面板。',
+    galleryKicker:'LIQUID GLASS & GRID ENGINE · 原生液态玻璃工作台',
+    galleryHeading:'拆掉手绘旧框，换上干净的 macOS 原生液态玻璃面板。',
     gallery:[
       {
-        src:'/media/framelit/commands-dark.webp',
-        width:1760,
-        height:1400,
-        alt:'FrameLit 深色模式下的窗口布局命令列表与 6x3 至 48x24 坐标网格编辑器',
-        kicker:'01 · COMMANDS & GRID WORKSPACE',
-        title:'窗口布局命令列表与 6×3 至 48×24 坐标网格编辑器',
-        caption:'左侧集中管理横向与纵向分屏命令、快捷键绑定与菜单栏显示开关，右侧内嵌可实时拖拽缩放的目标区域网格画布，支持 6×3 至 48×24 五档网格密度切换。',
-        mechanism:'Normalized Grid Rect · 6 档刻度吸附反馈 · 实时百分比与网格坐标读数'
+        src:'/media/framelit/commands-light.webp',
+        width:1932,
+        height:1412,
+        alt:'FrameLit v0.3.0 浅色模式液态玻璃命令列表与 6x3 至 48x24 坐标网格画布',
+        kicker:'01 · LIQUID GLASS COMMANDS & GRID (LIGHT)',
+        title:'浅色液态玻璃主界面：命令分类搜索与 5 档网格画布',
+        caption:'v0.3.0 采用 macOS 原生 SwiftUI NavigationSplitView 与 Liquid Glass 工具栏重构；左侧按布局方向检索命令与快捷键胶囊，右侧直接框选或缩放目标窗口比例，支持 6×3、12×6、24×12、36×18、48×24 五档网格切换。',
+        mechanism:'SwiftUI Liquid Glass · Normalized Grid Rect · 实时百分比与起点坐标读数'
       },
       {
-        src:'/media/framelit/prefs-dark.webp',
-        width:1760,
-        height:1400,
-        alt:'FrameLit 深色模式偏好设置面板',
-        kicker:'02 · PREFERENCES, GAPS & SAFE AREAS',
+        src:'/media/framelit/enlarged-light.webp',
+        width:2172,
+        height:1572,
+        alt:'FrameLit v0.3.0 浅色模式 48x24 放大网格编辑画布',
+        kicker:'02 · ENLARGED 48×24 GRID CANVAS',
+        title:'48×24 放大编辑画布与命令页实时双向同步',
+        caption:'点开右上角放大按钮即可展开全幅 48×24 精细坐标网格，支持拖拽平移、四边缩放与空白处重新拉框，松手即刻同步回当前布局命令。',
+        mechanism:'48×24 高密度网格吸附 · 归一化分数坐标 · 即时持久化'
+      },
+      {
+        src:'/media/framelit/prefs-light.webp',
+        width:1932,
+        height:1412,
+        alt:'FrameLit v0.3.0 浅色模式偏好设置与窗口留白安全区面板',
+        kicker:'03 · PREFERENCES, GAPS & SAFE AREAS',
         title:'窗口边距、Dock / 菜单栏安全区与偏好同步控制',
-        caption:'在原生设置面板中集中配置菜单栏/Dock 图标显隐、开机自启、窗口点距（pt）留白、避开 Dock 与菜单栏安全区以及 iCloud 配置同步，并完整适配浅/深色与 Reduce Transparency。',
+        caption:'在原生分组表单中设置菜单栏/Dock 图标显隐、开机自启、窗口留白点距（pt）、避开菜单栏与 Dock 安全区以及 iCloud 配置同步，并适配系统降低透明度设置。',
         mechanism:'NSScreen.visibleFrame 安全区扣除 · AX 超时护栏 · 零空转事件驱动'
       },
       {
-        src:'/media/framelit/commands-light.webp',
-        width:1760,
-        height:1400,
-        alt:'FrameLit 浅色模式指令面板与网格画布',
-        kicker:'03 · SEMANTIC LIGHT & DARK TOKENS',
-        title:'语义化深浅双主题与 77 项重绘矢量图标',
-        caption:'基于统一的色彩与表面语义 Token 构建浅色与深色双套原生外观，配合自动化图稿管线生成的 77 项 1x/2x 布局指令图标，确保网格标尺与快捷键徽章在任意光照下清晰锐利。',
-        mechanism:'AppKit Semantic Appearance · prepare_artwork.swift 资产管线 · 1x/2x Template Glyphs'
-      },
-      {
-        src:'/media/framelit/states-dark.webp',
-        width:1600,
-        height:1183,
-        alt:'FrameLit 48x24 放大网格编辑器独立视图',
-        kicker:'04 · ENLARGED 48×24 GRID EDITOR',
-        title:'48×24 放大编辑画布与命令页实时双向同步',
-        caption:'点击「放大编辑」即可展开高密度 48×24 全幅坐标网格，支持拖动移动、边缘吸附缩放与空白处重新框选绘制，所有修改即时同步回命令列表。',
-        mechanism:'48×24 高精度网格吸附 · 归一化分数坐标 · 即时持久化'
+        src:'/media/framelit/commands-dark.webp',
+        width:1932,
+        height:1412,
+        alt:'FrameLit v0.3.0 深色模式液态玻璃指令面板与网格画布',
+        kicker:'04 · NATIVE DARK LIQUID GLASS',
+        title:'深色模式原生液态玻璃与 77 枚原创模板图标',
+        caption:'切到深色外观时自动转为通透深灰玻璃材质，配合脚本生成的 77 枚 1x/2x 布局图标，标尺刻度和键帽胶囊依然干净好读。',
+        mechanism:'SwiftUI Semantic Material · prepare_artwork.swift 图稿管线 · 1x/2x Template Glyphs'
       }
     ],
-    verifiedAt:'2026-11-26（v0.2.0 880×700 顶栏重塑、13 组回归套件全绿、AX 超时与零空转加固、浅/深色 AppKit 视觉快照验收通过；遵守 PROVENANCE 保持私有）',
-    developmentVersion:'v0.2.0 · Swift 原生实现 + 880×700 顶栏导航重塑 + 13 组回归套件 + 77 项重绘视觉资产',
+    verifiedAt:'2026-11-26（v0.3.0 完成 macOS 原生 SwiftUI + Liquid Glass 界面重做、13 组回归单测全绿、浅/深色实机截图验收通过；遵守 PROVENANCE 保持私有）',
+    developmentVersion:'v0.3.0 · SwiftUI 原生 Liquid Glass 界面重做 + 5 档自定义坐标网格 + 13 组回归单测 + 77 项原创图标',
     installedVersion:'本地验证通过（空闲 CPU 0.0%）；遵守 PROVENANCE 合规边界暂不公开分发',
-    contribution:'我完成了 Swift 窗口几何计算引擎、Custom Layout Canvas 网格编辑器、深浅色 UI 系统重构、77 项原创图标资产管线（prepare_artwork.swift）以及异步轮转脱敏诊断日志模块的设计与实现。',
+    contribution:'我完成了 Swift 窗口几何计算引擎、Custom Layout Canvas 网格画布、v0.3.0 原生 SwiftUI 液态玻璃界面重做、77 项原创图标生成脚本（prepare_artwork.swift）以及后台异步脱敏诊断日志。',
     limitations:['依据仓库 docs/PROVENANCE.md 的合规门禁，在完成全部历史 plist / 本地化资源清理与 Git 历史剥离前，不对外开放仓库或提供 DMG 下载。','部分拒绝响应标准 AXUIElement Size/Position 写操作的非标全屏游戏窗口不支持强制缩放。'],
     sources:[
       {label:'架构与工程复盘文章',url:'/posts/framelit-macos-window-manager/'},
@@ -757,13 +777,13 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
     ],
     downloads:[],
     highlights:[
-      {title:'6×3 至 48×24 自定义坐标网格画布',body:'突破固定二分/三分屏限制，允许用户在可视化网格画布上框选任意比例矩形，并映射为归一化浮点坐标（Normalized Rect）绑定全局快捷键。'},
+      {title:'6×3 至 48×24 五档自定义网格画布',body:'嫌固定二分屏、三分屏不够顺手时，可以直接在网格画布上拉出任意比例的矩形，存成归一化坐标绑到全局快捷键上。'},
       {title:'AX 超时护栏、零空转与跨屏安全区避让',body:'精确扣除 Menu Bar、Dock 与刘海安全区，统一设置 AXUIElement 通信超时防卡死，彻底消除后台定时空转（实测空闲 CPU 0.0%），且快捷键布局后手动拖动窗口绝不回弹。'},
       {title:'零主线程阻塞的 10MiB 轮转脱敏日志',body:'诊断日志在独立后台串行队列落盘，单文件上限 5MiB（双文件 10MiB 自动轮转），写入前自动遮盖用户主目录与窗口私密标题。'},
-      {title:'原生 AppKit 无障碍精修与 13 组回归门禁',body:'自研浅/深色自适应导航胶囊、全键帽冲突保护快捷键录制器与 77 项原创 1x/2x 图稿管线，由 13 组 Swift 回归套件与中英双语键门禁持续守护。'}
+      {title:'macOS 原生 SwiftUI 液态玻璃界面与 13 组回归单测',body:'v0.3.0 拆掉早先手搓的生硬面板，改用原生 NavigationSplitView 与 Liquid Glass 工具栏，搭配全键帽冲突检测录制器、77 项原创图标和 13 组 Swift 测试。'}
     ],
     scenarios:[
-      {scenario:'超宽带鱼屏的非对称工作区划分',pain:'标准左半屏/右半屏在 34 寸超宽屏上过宽，而固定三分屏又不够放主编辑器。',outcome:'在 24×12 网格上自定义“中置 55% 主编辑器 + 两侧各 22.5% 终端与文档”，一键对齐。',mechanism:'Normalized Grid Rect -> NSScreen.visibleFrame 仿射映射 -> AXUIElementSetAttributeValue。'},
+      {scenario:'超宽带鱼屏的非对称工作区划分',pain:'标准左半屏/右半屏在 34 寸超宽屏上过宽，而固定三分屏又不够放主编辑器。',outcome:'在 24×12 网格上自定义「中置 55% 主编辑器 + 两侧各 22.5% 终端与文档」，一键对齐。',mechanism:'Normalized Grid Rect -> NSScreen.visibleFrame 仿射映射 -> AXUIElementSetAttributeValue。'},
       {scenario:'排查特定第三方应用窗口无法吸附',pain:'部分 Electron 或自定义标题栏窗口在缩放后位置偏移，但同步打日志会拖慢拖拽帧率。',outcome:'开启异步诊断日志记录 AX Position -> Size -> Position 三步补偿前后坐标，不掉帧且不泄露隐私标题。',mechanism:'DispatchQueue.utility 异步追加 + 5MiB×2 轮转 + 路径脱敏。'},
       {scenario:'双显示器快捷键瞬移窗口',pain:'用鼠标把窗口从笔记本内屏拖到外接 4K 显示器再对齐非常费时。',outcome:'按下跨屏投送快捷键，窗口自动投送到下一块显示器并按目标屏幕比例保持相对布局。',mechanism:'NSScreen 拓扑环路查找与比例重映射。'}
     ],
@@ -773,26 +793,26 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
       {step:'03',title:'执行三步坐标补偿对齐',description:'触发快捷键或菜单栏命令时，按 Position → Size → Position 顺序写入 AX 属性，消除跨屏缩放偏差。',detail:'对被排除应用名单自动跳过干预，布局后手动拖动不回弹。'}
     ],
     specs:[
-      {label:'工程版本',value:'v0.2.0 (build 12 · 本地验证构建 · 空闲 CPU 0.0%)'},
-      {label:'核心技术',value:'Swift · AppKit · ApplicationServices (AXUIElement)'},
-      {label:'网格精度',value:'支持 6×3、12×6、24×12、48×24 四档归一化网格'},
+      {label:'工程版本',value:'v0.3.0（本地自用验证构建 · 空闲 CPU 0.0%）'},
+      {label:'核心技术',value:'Swift · SwiftUI (Liquid Glass) · AppKit · AXUIElement'},
+      {label:'网格精度',value:'支持 6×3、12×6、24×12、36×18、48×24 五档归一化网格'},
       {label:'日志配额',value:'2 × 5 MiB（总上限 10 MiB 后台异步轮转 + 隐私脱敏）'},
       {label:'回归与资产',value:'13 组 Swift 回归套件全绿 · 77 项原创 1x/2x 图稿与双语校验'},
       {label:'发布边界',value:'架构与设计案例展示（遵循 PROVENANCE 合规要求暂不公开源码）'}
     ],
     faq:[
       {question:'为什么 FrameLit 写得这么完整，却不放公开下载链接？',answer:'因为该项目最初是通过研究本地已安装商业软件的行为起步的。虽然 Swift 代码和全部 77 张图标均已重新实现和替换，但仓库历史和非图像资源（如部分命令定义 plist）尚未完成彻底的 clean-room 剥离。把知识产权边界守住，比多放一个下载按钮更重要。'},
-      {question:'为什么移动窗口要按“位置 → 尺寸 → 位置”写三次 AXUIElement 属性？',answer:'当窗口从一块小屏幕移到大屏幕并放大时，如果先改尺寸，macOS 可能会因为旧屏幕放不下而自动截断（clamp）宽高；如果先改位置再改尺寸，某些应用又会在尺寸变化时重置锚点。三步写入能稳定兼容绝大多数原生与跨平台窗口。'},
+      {question:'为什么移动窗口要按「位置 → 尺寸 → 位置」写三次 AXUIElement 属性？',answer:'当窗口从一块小屏幕移到大屏幕并放大时，如果先改尺寸，macOS 可能会因为旧屏幕放不下而自动截断（clamp）宽高；如果先改位置再改尺寸，某些应用又会在尺寸变化时重置锚点。三步写入能稳定兼容绝大多数原生与跨平台窗口。'},
       {question:'诊断日志会记录我屏幕上打开的文档标题或文件路径吗？',answer:'不会。日志模块默认关闭，且即使开启，也会通过正则清洗将用户主目录替换为 ~ 并隐去窗口具体标题文本，只保留 Bundle ID 与几何坐标数值。'}
     ]
   }];
 export const WORKBENCH_PROJECTS = [
-  {name:'CPA Plugin (WorkBuddy / QoderWork)',status:'开源源码 · Go/CGO 网关插件',summary:'基于 Go c-shared 与 C ABI 扩展 CLIProxyAPI 多模型网关，处理 OAuth/PAT 鉴权、动态模型枚举与协议兼容清洗。',href:'/posts/cpa-go-abi-provider-plugins/'},
-  {name:'Local Governance Skill',status:'v1.0.0 公开发布 · Agent 治理协议',summary:'通过工作区落位不变式、PROGRESS/BLOCKED/DECISIONS 三层生命周期账本与证据驱动门禁，治理本地多项目漂移。',href:'/posts/local-governance-agent-workspace/'},
-  {name:'ChatGPT Supervisor',status:'v0.1.0 公开发布 · 跨会话状态机',summary:'用不可变 Markdown 请求包、state_version 乐观锁与单执行器互斥锁，解耦高层架构决策与终端代码执行。',href:'/posts/chatgpt-supervisor-state-machine/'},
-  {name:'BossHunter 求职 Agent',status:'开源源码 · 自动化投递引擎',summary:'结合多简历画像 YAML 规则评分、反自动化节流控制与本地 SQLite 幂等账本的智能求职助手。',href:'/posts/bosshunter-job-agent-pipeline/'},
-  {name:'Xiaomi App Launcher',status:'v1.0.0 公开发布 · Android 启动器',summary:'基于 Kotlin 与 Jetpack Compose 的极简 Android 应用启动器，纯本地毫秒级检索逻辑 100% JVM 单测覆盖。',href:'/posts/xiaomi-app-launcher-compose/'},
-  {name:'Three-Layer Site Block',status:'工程实践 · macOS 三层网络分流',summary:'联动 /etc/hosts、Little Snitch 与 FlClash 扩展脚本，通过 Dry-run 预检实现可审计的本机域名封禁与直连治理。',href:'/posts/macos-three-layer-network-governance/'}
+  {name:'CPA Plugin (WorkBuddy / QoderWork)',status:'开源源码 · Go 动态库插件',summary:'不想每次上游发版都解冲突，我用 Go c-shared 动态库和 C ABI 把私有渠道剥成了独立热挂载插件。',href:'/posts/cpa-go-abi-provider-plugins/'},
+  {name:'Local Governance Skill',status:'v1.0.0 公开发布 · 目录与交接规约',summary:'防多开 AI 窗口乱放文件或新会话失忆的本地目录规约，靠三个纯文本状态文件把改动进度接上。',href:'/posts/local-governance-agent-workspace/'},
+  {name:'ChatGPT Supervisor',status:'v0.1.0 公开发布 · 跨窗口状态机',summary:'网页版 ChatGPT 出主意、终端 Codex 改代码时老贴串轮次，写了个带版本号锁的 Python 状态机替我传话。',href:'/posts/chatgpt-supervisor-state-machine/'},
+  {name:'BossHunter 求职筛查脚本',status:'开源源码 · Python + SQLite',summary:'刷招聘列表挑外包和电销太费眼，用 Playwright 加 YAML 评分规则和本地 SQLite 记账做了套初筛脚本。',href:'/posts/bosshunter-job-agent-pipeline/'},
+  {name:'Xiaomi App Launcher',status:'v1.0.0 公开发布 · Android 启动器',summary:'测试机自带桌面广告多又难找刚装的调试包，用 Kotlin 和 Compose 写了个零联网权限、敲包名秒开的启动器。',href:'/posts/xiaomi-app-launcher-compose/'},
+  {name:'macOS 三层网络封禁脚本',status:'日常脚本 · hosts + 防火墙 + 代理',summary:'光改 hosts 拦不住走代理或 DoH 的摸鱼网站，写了个脚本一口气同步 hosts、Little Snitch 和 FlClash 规则。',href:'/posts/macos-three-layer-network-governance/'}
 ];
 export function getSoftwareBySlug(slug:string) { return SOFTWARE_PRODUCTS.find(p=>p.slug===slug); }
 export function getSoftwareByArticleSlug(slug:string) { return SOFTWARE_PRODUCTS.find(p=>p.articleSlug===slug); }

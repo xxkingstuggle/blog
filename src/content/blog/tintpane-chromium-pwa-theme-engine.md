@@ -1,8 +1,8 @@
 ---
 title: 受不了深色 PWA 窗口顶着一条刺眼白边，我写了个扩展把标题栏染过来了
 pubDate: 2026-10-30
-updatedDate: 2026-11-24
-description: 很多网页装成桌面独立窗口后因为没写 theme-color，深色模式下最上面永远顶着一条白边。我把早期的染色脚本重做成 Tintpane v2.4.0，按需给指定站点同步标题栏颜色。
+updatedDate: 2026-11-26
+description: 很多网页装成桌面独立窗口后因为没写 theme-color，深色模式下最上面永远顶着一条白边。我把早期的染色脚本重做成 Tintpane v2.5.0，按需给指定站点同步标题栏颜色。
 kicker: CHROME MV3 · DESKTOP PWA THEME ENGINE
 kind: project
 presentation: article
@@ -21,15 +21,15 @@ cover: ../../assets/projects/tintpane-cover.png
 
 但这里头有一个极其破坏心情的视觉死角。
 
-很多网站的前端开发根本没往 `<head>` 里写 `<meta name="theme-color">` 这个标签。到了晚上，网页正文明明已经切到了深邃的暗黑模式，结果窗口最脑门顶上，还顶着一条明晃晃、刺眼的纯白色系统标题栏。
+很多网站的前端开发根本没往 `<head>` 里写 `theme-color` 这个 `<meta>` 标签。到了晚上，网页正文明明已经切到了深邃的暗黑模式，结果窗口最脑门顶上，还顶着一条明晃晃、刺眼的纯白色系统标题栏。
 
 盯着屏幕看久了，那条白边就像夜里没拉严实的窗帘缝一样扎眼。
 
-为了消掉这条白边，我最早随手写过一个内部叫 `Colorful` 的小脚本。后来用着发现值得深挖的细节太多了，干脆把它推倒重做，改名为 [**Tintpane**](/software/tintpane/)，一路迭代到了现在的 [**v2.4.0 Release**](https://github.com/xxkingstuggle/tintpane/releases/tag/v2.4.0)。
+为了消掉这条白边，我最早随手写过一个内部叫 `Colorful` 的小脚本。后来用着发现值得深挖的细节太多了，干脆把它推倒重做，改名为 [**Tintpane**](/software/tintpane/)，一路迭代到了现在的 [**v2.5.0 Release**](https://github.com/xxkingstuggle/tintpane/releases/tag/v2.5.0)。
 
 <figure class="case-study-figure">
-  <img src="/media/tintpane/pwa-popup-workspace.webp" alt="Tintpane v2.4.0 Chromium PWA 窗口动态标题栏与扩展 Popup 控制面板" width="1600" height="1000" loading="lazy" decoding="async" />
-  <figcaption>图 1 · Tintpane v2.4.0 真实运行工作台：左侧独立 Chromium PWA 窗口顶栏自动同步深色背景，右侧 Popup 面板提供域名开关、焦点/失焦双态四路调色盘与预设规则。</figcaption>
+  <img src="/media/tintpane/pwa-light-fixed.webp" alt="Tintpane v2.5.0 浅色模式 PWA 窗口标题栏与设置面板" width="1600" height="1000" loading="lazy" decoding="async" />
+  <figcaption>图 1 · Tintpane v2.5.0 运行界面：浅色与深色独立 Chromium PWA 窗口均可自动同步顶栏色值，右侧面板提供域名开关、焦点与失焦双态调色盘及预设规则。</figcaption>
 </figure>
 
 重做的时候，我先拿自己早期最偷懒的一处设计开了刀。
@@ -70,6 +70,6 @@ cover: ../../assets/projects/tintpane-cover.png
 
 于是我给 Tintpane 加上了「激活（Focus）与失焦（Blur）双态配色」。你可以给窗口失去焦点时单独设一个稍微灰暗一点的颜色。鼠标点中哪个窗口，哪个窗口的标题栏就亮起主题色，没点中的自动退回暗调，当前焦点在哪一目了然。
 
-而且我给这套脚本留了一个特别干净的退场机制。脚本第一次修改页面的 `<meta name="theme-color">` 之前，会先把网页原有的全部 `theme-color` 节点和属性原样备份下来。只要你在弹窗里关掉这个站点的开关，连网页都不用刷新，原本的 DOM 节点就会立刻原封不动地塞回去。
+而且我给这套脚本留了一个特别干净的退场机制。脚本第一次接管页面顶栏之前，会先把网页原有的全部 `theme-color` 元标签节点和属性原样备份下来。只要你在弹窗里关掉这个站点的开关，连网页都不用刷新，原本的 DOM 节点就会立刻原封不动地塞回去。
 
 如果你也是桌面 PWA 窗口的重度用户，受够了深色模式下那条刺眼的白标题栏，可以直接去 [Tintpane 作品页](/software/tintpane/) 或最新的 [GitHub Release v2.5.0](https://github.com/xxkingstuggle/tintpane/releases/tag/v2.5.0) 把它装上。

@@ -4,24 +4,17 @@ import GalleryCard from '../../components/GalleryCard.astro';
 import { getListedPosts, KIND_LABELS, formatDate, getReadingTime } from '../../lib/posts';
 
 const posts = await getListedPosts();
-const usedCoverSources = new Set<string>();
-function previewForPost(post: (typeof posts)[number]) {
-  const cover = post.data.cover;
-  if (!cover || usedCoverSources.has(cover.src)) return undefined;
-  usedCoverSources.add(cover.src);
-  return cover;
-}
 const filters = ['all', 'project', 'thought', 'update'] as const;
 ---
 
-<BaseLayout title="文章与手记" description="Xin 的工程复盘、软件开发手记与日常思考，按时间排列。">
+<BaseLayout title="开发手记" description="Xin 写软件时撞上的真问题、绕过的弯路，以及日常折腾工具的记录。">
 	<header class="shell page-heading gallery-journal-heading" data-reveal>
 		<div class="section-kicker">
 			<span class="kicker-dot" aria-hidden="true"></span>
-			<span>JOURNAL & ENGINEERING NOTES / 文章与手记</span>
+			<span>NOTES &amp; JOURNAL / 开发手记</span>
 		</div>
-		<h1>文章与手记</h1>
-		<p>记录个人软件的架构取舍、真实开发里的踩坑排查，以及工作之外的自省与观察。</p>
+		<h1>开发手记与踩坑记录</h1>
+		<p>记一下写软件时撞上的真问题、绕过的弯路，还有平时和 AI 搭档干活的一点体会。</p>
 	</header>
 
 	<section class="shell posts-section" aria-label="文章索引">
@@ -78,9 +71,6 @@ const filters = ['all', 'project', 'thought', 'update'] as const;
 						title={post.data.title}
 						description={post.data.description}
 						category={KIND_LABELS[post.data.kind]}
-						image={previewForPost(post)}
-						video={post.data.video}
-						videoPoster={post.data.videoPoster}
 						tone={post.data.kind === 'thought' ? 'thinking' : post.data.kind}
 						meta={formatDate(post.data.pubDate) + ' · ' + getReadingTime(post.body)}
 						index={index}

@@ -274,6 +274,163 @@
 	transition: transform 420ms var(--ease-out);
 }
 
+/* Native App Icon Showcase Stage (2.15:1 Linen / Matte Slate Pedestal) */
+.gallery-card-visual--icon-stage {
+	--icon-glow: radial-gradient(62% 78% at 50% 48%, rgb(96 125 168 / 0.09), transparent 72%);
+	aspect-ratio: 2.15 / 1;
+	padding: 18px 20px;
+	background: linear-gradient(180deg, #fcfbf8 0%, #f1ede4 100%);
+	border: 1px solid color-mix(in srgb, var(--line) 86%, #d2ccbe);
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.94),
+		inset 0 0 0 1px rgb(255 255 255 / 0.56),
+		var(--shadow-subtle);
+}
+
+.gallery-card-visual--icon-stage::before {
+	background: var(--icon-glow);
+}
+
+.gallery-card-visual--icon-stage::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background-image:
+		radial-gradient(circle at 1px 1px, currentColor 1px, transparent 0),
+		linear-gradient(90deg, transparent calc(50% - 0.5px), currentColor calc(50% - 0.5px), currentColor calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+		linear-gradient(180deg, transparent calc(50% - 0.5px), currentColor calc(50% - 0.5px), currentColor calc(50% + 0.5px), transparent calc(50% + 0.5px));
+	background-size: 18px 18px, 100% 100%, 100% 100%;
+	color: #141413;
+	opacity: 0.038;
+	pointer-events: none;
+	z-index: 0;
+}
+
+.gallery-card-visual--icon-stage[data-app-slug='usblinkmic'] {
+	--icon-glow: radial-gradient(60% 78% at 50% 48%, rgb(14 132 255 / 0.10), transparent 72%);
+}
+.gallery-card-visual--icon-stage[data-app-slug='zjx-download'] {
+	--icon-glow: radial-gradient(60% 78% at 50% 48%, rgb(96 102 112 / 0.09), transparent 72%);
+}
+.gallery-card-visual--icon-stage[data-app-slug='route-lens'] {
+	--icon-glow: radial-gradient(60% 78% at 50% 48%, rgb(28 82 224 / 0.10), transparent 72%);
+}
+.gallery-card-visual--icon-stage[data-app-slug='tintpane'] {
+	--icon-glow: radial-gradient(60% 78% at 50% 48%, rgb(56 122 142 / 0.09), transparent 72%);
+}
+.gallery-card-visual--icon-stage[data-app-slug='thought-navigator'] {
+	--icon-glow: radial-gradient(60% 78% at 50% 48%, rgb(20 132 174 / 0.10), transparent 72%);
+}
+.gallery-card-visual--icon-stage[data-app-slug='habitbloom'] {
+	--icon-glow: radial-gradient(60% 78% at 50% 48%, rgb(38 172 128 / 0.10), transparent 72%);
+}
+.gallery-card-visual--icon-stage[data-app-slug='dim-wallpaper'] {
+	--icon-glow: radial-gradient(60% 78% at 50% 48%, rgb(92 88 198 / 0.10), transparent 72%);
+}
+.gallery-card-visual--icon-stage[data-app-slug='framelit'] {
+	--icon-glow:
+		radial-gradient(52% 72% at 42% 48%, rgb(46 164 148 / 0.09), transparent 72%),
+		radial-gradient(52% 72% at 60% 52%, rgb(242 142 62 / 0.10), transparent 72%);
+}
+
+:root[data-color-mode='dark'] .gallery-card-visual--icon-stage {
+	background: linear-gradient(180deg, #171a21 0%, #111318 100%);
+	border-color: #252a36;
+	box-shadow:
+		inset 0 1px 0 rgb(255 255 255 / 0.09),
+		inset 0 0 0 1px rgb(255 255 255 / 0.03),
+		var(--shadow-subtle);
+}
+:root[data-color-mode='dark'] .gallery-card-visual--icon-stage::after {
+	color: #f3f4f6;
+	opacity: 0.04;
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-color-mode]) .gallery-card-visual--icon-stage,
+	:root[data-color-mode='system'] .gallery-card-visual--icon-stage {
+		background: linear-gradient(180deg, #171a21 0%, #111318 100%);
+		border-color: #252a36;
+		box-shadow:
+			inset 0 1px 0 rgb(255 255 255 / 0.09),
+			inset 0 0 0 1px rgb(255 255 255 / 0.03),
+			var(--shadow-subtle);
+	}
+	:root:not([data-color-mode]) .gallery-card-visual--icon-stage::after,
+	:root[data-color-mode='system'] .gallery-card-visual--icon-stage::after {
+		color: #f3f4f6;
+		opacity: 0.04;
+	}
+}
+
+.gallery-icon-pedestal {
+	position: relative;
+	z-index: 2;
+	width: 92px;
+	height: 92px;
+	border-radius: 23px;
+	display: grid;
+	place-items: center;
+	background: linear-gradient(180deg, rgb(255 255 255 / 0.72) 0%, rgb(255 255 255 / 0.34) 100%);
+	border: 1px solid rgb(255 255 255 / 0.86);
+	box-shadow:
+		0 10px 24px -8px rgb(20 20 19 / 0.08),
+		0 2px 6px rgb(20 20 19 / 0.04),
+		inset 0 1px 0 rgb(255 255 255 / 0.96);
+	transition: transform 260ms var(--ease-out), box-shadow 260ms ease;
+}
+
+:root[data-color-mode='dark'] .gallery-icon-pedestal {
+	background: linear-gradient(180deg, rgb(255 255 255 / 0.06) 0%, rgb(255 255 255 / 0.02) 100%);
+	border-color: rgb(255 255 255 / 0.10);
+	box-shadow:
+		0 14px 28px -8px rgb(0 0 0 / 0.52),
+		0 2px 6px rgb(0 0 0 / 0.32),
+		inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-color-mode]) .gallery-icon-pedestal,
+	:root[data-color-mode='system'] .gallery-icon-pedestal {
+		background: linear-gradient(180deg, rgb(255 255 255 / 0.06) 0%, rgb(255 255 255 / 0.02) 100%);
+		border-color: rgb(255 255 255 / 0.10);
+		box-shadow:
+			0 14px 28px -8px rgb(0 0 0 / 0.52),
+			0 2px 6px rgb(0 0 0 / 0.32),
+			inset 0 1px 0 rgb(255 255 255 / 0.12);
+	}
+}
+
+.gallery-card-visual--icon-stage .gallery-card-app-icon {
+	width: 76px;
+	height: 76px;
+	border-radius: 17px;
+	object-fit: contain;
+	box-shadow: none;
+	filter:
+		drop-shadow(0 10px 18px rgb(20 20 19 / 0.14))
+		drop-shadow(0 2px 5px rgb(20 20 19 / 0.08));
+	transition: transform 260ms var(--ease-out);
+}
+
+.gallery-icon-stage-tag {
+	position: absolute;
+	right: 12px;
+	bottom: 10px;
+	z-index: 2;
+	padding: 2px 8px;
+	border-radius: var(--radius-pill);
+	font-family: var(--font-mono);
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	color: var(--text-muted);
+	background: color-mix(in srgb, var(--surface) 74%, transparent);
+	border: 1px solid color-mix(in srgb, var(--line) 78%, transparent);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+}
+
 .gallery-card-info {
 	display: flex;
 	flex-direction: column;
@@ -442,6 +599,10 @@
 
 	.gallery-card:hover .gallery-card-image {
 		transform: scale(1.03);
+	}
+
+	.gallery-card--icon:hover .gallery-icon-pedestal {
+		transform: translateY(-3px) scale(1.03);
 	}
 
 	.gallery-card:hover .gallery-card-arrow {

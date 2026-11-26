@@ -1,8 +1,8 @@
 ---
 title: 在 Mac 上跨屏幕挪个窗口，为什么非得按「位置、尺寸、位置」连写三次？
 pubDate: 2026-11-13
-updatedDate: 2026-11-24
-description: 用 Swift 和 Accessibility API 写窗口布局工具 FrameLit 时，我被 macOS 跨显示器移动窗口的尺寸截断和坐标漂移折腾得够呛，最后用三步写入法和归一化网格彻底治好了它。
+updatedDate: 2026-11-26
+description: 用 Swift 和 Accessibility API 写窗口布局工具 FrameLit 时，我先用三步写入法和归一化网格治好了跨屏漂移，又在 v0.3.0 拆掉手绘旧框换上了 macOS 原生液态玻璃界面。
 kicker: MACOS WINDOW MANAGER · SWIFT & ACCESSIBILITY
 kind: project
 presentation: article
@@ -30,8 +30,8 @@ cover: ../../assets/projects/framelit-cover.png
 这下尺寸倒是拉大了，可窗口停下来的位置却莫名其妙往旁边歪了好几个像素，没能严丝合缝地贴齐屏幕边缘。
 
 <figure class="case-study-figure">
-  <img src="/media/framelit/commands-dark.webp" alt="FrameLit 深色模式下的窗口布局指令与自定义网格画布" width="1600" height="1164" loading="lazy" decoding="async" />
-  <figcaption>图 1 · FrameLit 深色模式主界面，左侧管理分屏指令与全局快捷键，右侧在 Custom Layout Canvas 上拖拽定义任意网格比例。</figcaption>
+  <img src="/media/framelit/commands-light.webp" alt="FrameLit v0.3.0 浅色模式液态玻璃命令列表与自定义坐标网格画布" width="1932" height="1412" loading="lazy" decoding="async" />
+  <figcaption>图 1 · FrameLit v0.3.0 浅色液态玻璃主界面，左侧原生侧栏检索分屏指令与全局快捷键，右侧在网格画布上拖拽定义任意窗口比例。</figcaption>
 </figure>
 
 为啥先改尺寸不对，先改位置也不对呢？
@@ -60,7 +60,7 @@ cover: ../../assets/projects/framelit-cover.png
 
 每次手拖三个窗口去对这个 `20% / 60% / 20%` 的比例太蠢了。于是我在 FrameLit 主界面右手边专门做了一个叫 Custom Layout Canvas 的自定义网格画布。
 
-这个画布可以在 `6×3`、`12×6`、`24×12` 和 `48×24` 四档网格密度之间自由切换。你只需要拿鼠标在网格上像画框一样拖拽圈出一块区域 $(c_1, r_1) \to (c_2, r_2)$，再给它绑个顺手的快捷键就行。
+这个画布可以在 `6×3`、`12×6`、`24×12`、`36×18` 和 `48×24` 五档网格密度之间自由切换，点一下右上角的放大按钮还能展开全幅高密度画布精细拉框。你只需要拿鼠标在网格上拖拽圈出一块区域 $(c_1, r_1) \to (c_2, r_2)$，松手就会同步回当前命令，绑个顺手的快捷键就能随时调出。
 
 这里头有个很关键的设计，我存进配置文件里的并不是死板的像素坐标，而是 0 到 1 之间的归一化比例。
 
@@ -68,16 +68,20 @@ $$x = \frac{c_1}{W_{\text{grid}}}, \quad y = \frac{r_1}{H_{\text{grid}}}, \quad 
 
 这样做的好处是，不管我当前窗口是在 13 寸的笔记本内屏，还是在 27 寸的 4K 外接大屏上，按下同一个快捷键的瞬间，引擎直接拿这套归一化比例乘上当前屏幕的 `visibleFrame`，就能在任何分辨率的显示器上分毫不差地复刻出同一套版式。
 
+底层的坐标引擎跑稳之后，我最近在 `v0.3.0` 里还干了一件特别解气的事，把早期自己手绘的那套深色旧设置框彻底拆掉了。
+
+最早写第一版界面的时候，我图快自己画了一堆深色卡片框和自定义侧栏，结果放在新系统的桌面上怎么看怎么笨重。到了 `v0.3.0`，我干脆推倒重来，直接用 macOS 原生 SwiftUI 的 `NavigationSplitView` 和 Liquid Glass 液态玻璃工具栏把整个设置工作台重做了一遍。不管系统切在浅色还是深色模式，侧边栏和顶栏都会透出干净温润的原生玻璃质感，看着顺眼多了。
+
 <figure class="case-study-figure">
-  <img src="/media/framelit/prefs-dark.webp" alt="FrameLit 偏好设置与安全区边界控制面板" width="1600" height="1164" loading="lazy" decoding="async" />
-  <figcaption>图 2 · FrameLit 偏好设置面板，管理边缘拖拽触发区、多屏投送策略、排除应用列表与异步诊断日志。</figcaption>
+  <img src="/media/framelit/prefs-light.webp" alt="FrameLit v0.3.0 浅色模式偏好设置与窗口留白安全区面板" width="1932" height="1412" loading="lazy" decoding="async" />
+  <figcaption>图 2 · FrameLit v0.3.0 浅色模式原生偏好设置面板，统一管理窗口留白边距、菜单栏与 Dock 安全区、iCloud 同步及异步诊断日志。</figcaption>
 </figure>
 
 做窗口管理器还有一个必须小心的性能红线，那就是日志千万不能卡主线程，也不能在后台偷偷把用户的硬盘塞满。
 
 因为窗口管理器平时一直挂着全局快捷键和鼠标拖拽监听（Event Tap）。如果在鼠标拖拽窗口的回调路径上同步写磁盘日志，只要磁盘 I/O 稍微顿一下，你拖窗口的时候就会明显感觉到鼠标发涩、掉帧。
 
-为此我专门写了一个异步轮转的后台诊断日志模块。主线程在触发窗口动作时，只负责把事件组装成一个极轻量的内存结构体，随手丢进后台的串行队列 `DispatchQueue(label: "com.framelit.diagnostics", qos: .utility)` 里就立刻返回，UI 线程连半毫秒的落盘都不等。
+为此我专门写了一个异步轮转的后台诊断日志模块。主线程在触发窗口动作时，只负责把事件组装成一个极轻量的内存结构体，随手丢进名为 `com.framelit.diagnostics` 的 `.utility` 后台串行队列里就立刻返回，UI 线程连半毫秒的落盘都不等。
 
 而且我给日志文件设了硬性的体积铁索。单个日志文件只要写满 `5 MiB`，立刻自动重命名为 `.1.log` 并新建主日志，磁盘上最多只保留两份文件，把日志能占用的最大空间死死焊在 10 MiB 以内。写盘之前还会自动脱敏，只记录目标应用的 `bundleIdentifier`、屏幕编号和 `AX` 写入前后的坐标数值，把用户主目录路径统一替换成 `~`，绝不记录任何窗口标题文字或键盘输入。
 

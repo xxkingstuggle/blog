@@ -2,7 +2,7 @@
 title: 嫌深色模式下亮色壁纸太晃眼，我用 200 行 Swift 在壁纸和桌面图标之间塞了一层黑纱
 pubDate: 2026-11-11
 updatedDate: 2026-11-26
-description: 从桌面壁纸与图标之间的 CGWindowLevel 黑纱，到类 HazeOver 后台专注遮罩与菜单栏/Dock 零重叠分条压暗：零权限、零硬件 Gamma 改动构建轻量 macOS 原生菜单栏工具 DimWallpaper。
+description: 晚上切进深色模式后亮色壁纸和后台亮窗口太刺眼。我用 Swift 和 CoreGraphics 窗口层级写了 DimWallpaper，把黑纱垫在壁纸、后台窗口和顶部菜单栏正下方，文字图标照常清亮。
 kicker: MACOS APPKIT · COREGRAPHICS WINDOW LEVEL
 kind: project
 presentation: article
@@ -27,7 +27,7 @@ cover: ../../assets/projects/dim-wallpaper-cover.png
 
 我就想，明明只要在壁纸上面盖一层半透明的黑色薄纱就能解决的事，干嘛要搞得那么重？
 
-于是我打开编辑器，用大约 200 行 Swift 和 AppKit 代码写了个叫 [**DimWallpaper (v1.0.0)**](/software/dim-wallpaper/) 的菜单栏小工具。编译出来整个二进制可执行文件只有 68 KB，安静地待在屏幕右上角。
+于是我打开编辑器，最早用大约 200 行 Swift 和 AppKit 代码写了个叫 [**DimWallpaper**](/software/dim-wallpaper/) 的菜单栏小工具。第一版编译出来整个二进制可执行文件只有 68 KB，安静地待在屏幕右上角。
 
 <figure class="case-study-figure">
   <img src="/media/dim-wallpaper/menubar-overlay-split.webp" alt="DimWallpaper v1.0.0 深色模式下的 macOS 菜单栏状态面板与 40% 壁纸调暗效果" width="1600" height="1000" loading="lazy" decoding="async" />
@@ -42,16 +42,9 @@ cover: ../../assets/projects/dim-wallpaper-cover.png
 
 秘诀全藏在 macOS 底层的 CoreGraphics 窗口层级（`CGWindowLevel`）定义里。
 
-很多人不知道，在 macOS 的图形合成器里，「桌面壁纸背景」和「Finder 桌面文件图标」根本不是画在同一层上的。我当时去翻了 `CGWindowLevel` 的枚举表，把它们的层级关系排了一下。
+很多人不知道，在 macOS 的图形合成器里，「桌面壁纸背景」和「Finder 桌面文件图标」根本不是画在同一层上的。我当时去翻了 CoreGraphics 的窗口层级定义，发现最底下画系统壁纸或第三方动态壁纸的那一层叫 `.desktopWindow`，上面摆桌面文件夹和白色文字标签的那一层叫 `.desktopIconWindow`，再往上才是平时打开各类软件的 `.normalWindow` 普通窗口层。
 
-| 图层位置 | CoreGraphics Key | 实际渲染内容 |
-|---|---|---|
-| 壁纸层 | `CGWindowLevelForKey(.desktopWindow)` | 系统壁纸或第三方视频壁纸 |
-| DimWallpaper 遮罩层 | `CGWindowLevelForKey(.desktopWindow) + 1` | 只盖住壁纸，位于图标正下方 |
-| 桌面图标层 | `CGWindowLevelForKey(.desktopIconWindow)` | Finder 桌面文件夹、文件图标与文字标签 |
-| 普通窗口层 | `CGWindowLevelForKey(.normalWindow)` | 正常打开的 App 窗口 |
-
-看到这张表里的夹缝了吗？壁纸层和桌面图标层之间，刚好留着可以插队的位置。
+妙就妙在这儿，壁纸层和桌面图标层之间，刚好留着可以插队的位置。
 
 <figure class="case-study-figure">
   <img src="/media/dim-wallpaper/menubar-light-mode.webp" alt="DimWallpaper v1.0.0 浅色模式下的 macOS 菜单栏控制面板与全天候手动调暗视图" width="1600" height="1000" loading="lazy" decoding="async" />
@@ -77,41 +70,40 @@ window.level = NSWindow.Level(rawValue: levelRaw)
 
 至于外接显示器插拔、改分辨率或者笔记本合盖休眠再唤醒的场景，程序也会实时监听 `didChangeScreenParametersNotification` 和 `didWakeNotification`，按照每块屏幕的 `CGDirectDisplayID` 自动重算并铺满遮罩尺寸，绝不会在副屏上留下一截尴尬的白边。
 
-## 后续演进：从壁纸压暗到专注遮罩（Focus Mode）
+不过把这第一版挂在电脑上用了一阵子，我发现只压暗壁纸其实只解决了一半问题。
 
-用了一段时间后我发现，只压暗壁纸解决了一半问题：真正多窗口、双屏干活时，桌面经常早就被铺满了，真正抢走视线的是旁边亮晃晃的聊天窗口、浏览器和副屏应用。但市面上不少同类专注工具要么收费重，要么依赖辅助功能权限或全局整屏覆盖，一不小心就把顶部下拉菜单、Dock 甚至屏幕色温一锅端了。
+平时接上外接大显示器多窗口干活，桌面早就被铺得严严实实，晚上真正晃眼睛的，反而是主编辑器背后那堆亮白底色的浏览器页面、参考文档和聊天窗口。
 
-于是我沿着同一条设计底线——**零第三方依赖、零录屏权限、零辅助功能权限、绝不调用硬件 Gamma/色表修改 API**——把 DimWallpaper 升级成了「壁纸调暗 + 后台专注遮罩（类 HazeOver）」双层原生架构，两者可以各自开关，也可以叠加进入「双重沉浸」模式。
+市面上倒是有像 HazeOver 那样的窗口聚光灯工具，但我不想为了这点需求去向系统申请录屏权限或者辅助功能权限，更不想去改显示器的硬件 Gamma 色表把整块屏幕的颜色搞偏。我就琢磨，能不能顺着同一套窗口层级的路子，再加一层「专注遮罩」，把当前窗口背后的杂乱窗口也一块柔暗下去？
 
-### 1. 只读窗口栈 + 精确 Z 序锚定
+动手试了一下还真跑通了。程序只用系统公开只读的 `CGWindowListCopyWindowInfo` 读取当前在屏窗口顺序，过滤掉体积很小的悬浮条和非标准层，再把一张 `layer 0` 的半透明黑纱用 `order(.below, relativeTo:)` 稳稳垫在当前活动窗口的正下方。我还给它留了两种跟焦习惯，既可以只留眼前最前面这一扇窗原亮，也可以把当前前台软件连在一起的几扇分屏窗口一块留亮。遇到系统右上角弹出 `UserNotificationCenter` 通知横幅这类非 `.regular` 临时进程时，遮罩会稳稳锁住原来的锚点不乱闪，看全屏视频时也会识趣地自动退开。
 
-专注遮罩的核心难点是把半透明黑纱精准插到**当前前台窗口的正下方**，而不是粗暴盖在最顶层。
+本来以为到这就大功告成了，结果屏幕最顶上那条只有二十多像素高的系统菜单栏，结结实实给我上了一课。
 
-我通过只读的 `CGWindowListCopyWindowInfo` 读取当前在屏窗口列表，过滤掉自进程窗口、非标准层和微小辅助窗，并按主显示器高度把 CoreGraphics 的左上角坐标系翻回 AppKit 的左下角坐标系；随后再借助 `NSWindow.order(.below, relativeTo:)` 把每块屏幕的主专注遮罩精准锚定到目标窗口下方：
+一开始我的想法特别直白，既然不想把右上角的时间、电量和状态栏图标给盖灰了，那我把专注遮罩从菜单栏底沿往下铺，把顶上那条菜单栏空出来不就行了吗？结果代码一跑起来，屏幕正上方当场留出了一条明晃晃的亮带。底下桌面和后台窗口全暗下去了，唯独脑门顶上横着一条刺眼的白边，看着比不压暗还难受。
 
-- **当前前台应用模式**：锚定该应用最前一组连续窗口的底部，切分屏或多文档编辑时同一应用的关联窗口保持同步高亮，同时避免被夹在中间的第三方后台窗口误亮。
-- **仅最前单窗模式**：锚定最前单张标准窗口正下方，只留眼前这一扇窗原亮。
-- **非 `.regular` 瞬态进程免疫与自进程保活**：macOS 的系统通知框（`UserNotificationCenter`）或菜单栏辅助工具偶尔会短暂成为前台进程却没有 `layer=0` 标准窗，锚定逻辑会自动穿透回退到顶层标准应用窗；点开 DimWallpaper 自己的控制中心或 Spotlight 调参时，也会维持上一外部前台应用高亮，方便一边拖滑杆一边实时看效果。
+为了消掉那条亮边，我那两天钻进牛角尖里绕了一大圈远路。我先试着单独切了一条窄遮罩压到菜单栏顶上去，结果底色是暗了，上面的白色菜单字和图标也跟着变得灰扑扑的，而且上下两张遮罩在交界处哪怕叠上一像素，当场就会印出一道黑线。后来我又折腾顶边余弦羽化，甚至试过像水彩画一样做柔边渐变，想把那条分界线糊弄过去，结果越描越黑，怎么看都像屏幕顶上沾了一圈脏阴影，丑得我自己都看不下去。
 
-### 2. 菜单栏与 Dock 的零重叠分条压暗
+就在我盯着屏幕发愁的时候，余光瞥了一眼屏幕底下的程序坞 Dock，突然一下子醒过味来了。
 
-默认情况下，专注遮罩保留顶部菜单栏和程序坞（Dock）原色；但如果深夜写作想要彻底沉浸，也可以独立开启「压暗顶部菜单栏」或「压暗程序坞 Dock」。
+你想想看，为什么底下的 Dock 根本不用我单独写分条逻辑，它的毛玻璃底板自己就会跟着桌面变暗，而上面的应用图标却一点都没发灰？因为 Dock 本来就浮在 `layer 20` 上，比 `layer 0` 的专注遮罩高啊。那顶上的系统菜单栏呢？它在 `CGWindowLevel` 里排在更高的 24 和 25 层，本身就是一层带半透明合成材质的系统栏。
 
-这里最容易踩的坑是直接拉高一整张遮罩的窗口层级——一旦和主遮罩发生垂直重叠，交界处立刻出现一道刺眼的双重压暗黑带，而且还会把点击菜单栏弹出的下拉菜单一起盖暗。为此我按每块显示器的 `screen.frame` 与 `visibleFrame` 做**无重叠几何分条分割**：
+我之前搞的那些留白、切条、羽化渐变，全是在自己吓自己绕远路。想通这一层之后，我干脆把那些花里胡哨的修补代码全删了，直接让 `layer 0` 的主专注遮罩一路铺到屏幕最顶端，原原本本地垫在系统菜单栏的正下方。
 
-| 遮罩分区 | CoreGraphics 层级 | 覆盖区域与避让规则 |
-|---|---|---|
-| 桌面壁纸遮罩 | `CGWindowLevelForKey(.desktopWindow) + 1` | 全屏压暗壁纸，严格低于桌面图标 |
-| 专注主遮罩 | `layer = 0`（`order(.below, relativeTo:)`） | 仅覆盖扣除菜单栏与 Dock 后的 `visibleFrame` 内容区 |
-| 顶部菜单栏遮罩条 | `max(.statusWindow, .mainMenuWindow) + 1` | 仅覆盖实际可见顶部菜单栏带，严格低于 `.popUpMenuWindow`，下拉菜单保持原亮 |
-| 程序坞 Dock 遮罩条 | `CGWindowLevelForKey(.dock) + 1` | 自动适配底/左/右 Dock 方位，低于 `.mainMenu`，并自动扣减伸入 Dock 区的前台窗轮廓 |
+重新编译跑起来的那一秒，我盯着屏幕顶上看了好半天。菜单栏的半透明底色顺着底下的黑纱自然暗了下去，跟桌面背景无缝融成了一片，连半条横向接缝都找不着，而浮在 24 层上面的白色菜单文字和状态栏图标依然亮得清清楚楚。
 
-在 `1920×1080` 外接屏 + `1470×956` 内建视网膜屏的双显示器 WindowServer 动态实测中，同时开启壁纸压暗、专注遮罩、双屏菜单栏条与主屏底部 Dock 条时，全部专注遮罩窗口在系统合成器中的两两交集面积精确为 `0`，彻底消除接缝重叠与黑带。
+<figure class="case-study-figure">
+  <img src="/media/dim-wallpaper/menubar-native-v22.webp" alt="DimWallpaper v2.2.0 菜单栏背景与桌面无缝一体变暗而白色菜单文字与图标保持原本亮度" width="3440" height="600" loading="lazy" decoding="async" />
+  <figcaption>图 3 · DimWallpaper v2.2.0 顶部实拍：主遮罩直接铺至屏幕顶端垫在系统菜单栏正下方，菜单栏底色与桌面无缝同暗，白色文字与图标保持 100% 原亮。</figcaption>
+</figure>
 
-### 3. 顶边余弦平滑羽化、3 套过渡曲线与零空转收口
+把最磨人的菜单栏啃下来之后，我在 `v2.2.0` 里顺手把交互面板也重排了一遍，做成了固定 `372pt` 宽的浅色毛玻璃 `NSPopover` 控制中心，顶栏和底栏固定，中间的滚动区去掉了生硬的白色滚动槽。除了调压暗比例和冷暖色温，我还加了一根 `0.08s` 到 `2.00s` 的连续过渡时长滑杆，配上了丝滑缓动、匀速线性、呼吸阻尼、海浪漫延、水墨晕染和天幕垂落六种 Core Animation 过渡动效，随手按一下 `⌃⌥⌘D` 或 `⌃⌥⌘F` 全局快捷键就能丝滑切换。
 
-在 `v2.1.0` 中，针对开启「保留菜单栏」时主遮罩顶边紧贴系统菜单栏下沿容易显得生硬的问题，我将专注遮罩升级为零 CPU 开销的 `CAGradientLayer` 硬件合成渲染，采用 6 点余弦平滑曲线（Cosine Smoothstep）消除硬切黑线与马赫带折痕，提供**柔和晕影（38pt，默认）**、**细腻羽化（18pt）**与**清晰硬边（0pt）**三档调节；同时修复了台前调度与切桌面时的 `0ms` 瞬切和动画打断，内置**柔化呼吸（0.52s / 0.40s）**、**缓慢线性（0.80s / 0.62s）**与**轻快流畅（0.24s / 0.18s）**三套过渡曲线。交互上左键弹出三标签页毛玻璃 `NSPopover` 控制中心实时同步预览，右键保留极速菜单并接入 Carbon 双热键（`⌃⌥⌘D` / `⌃⌥⌘F`），完整适配系统「降低透明度」与「减弱动态效果」。
+<figure class="case-study-figure">
+  <img src="/media/dim-wallpaper/control-center-v22-light.webp" alt="DimWallpaper v2.2.0 浅色毛玻璃控制中心顶部压暗控制与底部 6 种过渡动效面板对比" width="1600" height="1000" loading="lazy" decoding="async" />
+  <figcaption>图 4 · DimWallpaper v2.2.0 浅色毛玻璃控制中心：左侧调节压暗强度与菜单栏保留方式，右侧拖动 0.08s–2.00s 连续时长滑杆并实时预览 6 种过渡动效。</figcaption>
+</figure>
 
-资源开销上，无论是壁纸调暗暂停、浅色待命，还是专注遮罩关闭、命中豁免应用，淡出结束后都会立即停止轮询并调用 `orderOut` 卸载遮罩窗口，不留无意义的 WindowServer 离屏合成缓冲。工程通过全部 `DimWallpaperCoreTests` 核心单测与双屏 WindowServer 动态验收，常驻实测空闲 CPU `0.0%`。
+平时切回浅色待命、命中豁免名单或者关掉遮罩的时候，淡出动画一播完，程序就会立刻停掉轮询并调用 `orderOut` 把遮罩窗口彻底移出屏幕，常驻在后台连一点离屏渲染都不占，实测空闲 CPU 稳稳停在 `0.0%`。
 
-目前 v2.1.0 公开包已携顶边余弦平滑羽化、3 套过渡动画预设、专注遮罩（Focus Mode）、全屏视频自动豁免、三档多屏策略与菜单栏/Dock 零重叠压暗正式发布在 [DimWallpaper 作品页](/software/dim-wallpaper/) 与 [DimWallpaper v2.1.0 Release](https://github.com/xxkingstuggle/dim-wallpaper/releases/tag/v2.1.0) 上。如果你既舍不得换掉心爱的亮色壁纸，又希望夜里写代码时周围的窗口安静下来，这层轻巧的黑纱刚好够用。
+目前最新的 `v2.2.0` 安装包和源码都已经发在了 [DimWallpaper 作品页](/software/dim-wallpaper/) 与 [DimWallpaper v2.2.0 Release](https://github.com/xxkingstuggle/dim-wallpaper/releases/tag/v2.2.0) 上。如果你晚上写代码也既舍不得换掉喜欢的亮色壁纸，又嫌后台白花花的窗口晃眼，这层轻巧的黑纱刚好够用。

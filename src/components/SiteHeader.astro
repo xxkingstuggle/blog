@@ -17,9 +17,9 @@ const softwareCount = SOFTWARE_PRODUCTS.length;
 const postCount = (await getListedPosts()).length;
 
 const items = [
-  { href: '/', label: '精选首页', icon: 'home', current: isHome, badge: undefined },
-  { href: '/software/', label: '软件与作品', icon: 'grid', current: isWork, badge: String(softwareCount) },
-  { href: '/posts/', label: '文章与手记', icon: 'journal', current: isPosts && !isArchive && !isTags, badge: String(postCount) },
+  { href: '/', label: '首页', icon: 'home', current: isHome, badge: undefined },
+  { href: '/software/', label: '软件作品', icon: 'grid', current: isWork, badge: String(softwareCount) },
+  { href: '/posts/', label: '开发手记', icon: 'journal', current: isPosts && !isArchive && !isTags, badge: String(postCount) },
   { href: '/about/', label: '关于 Xin', icon: 'person', current: isAbout, badge: undefined },
 ] as const;
 
@@ -37,7 +37,7 @@ const collections = [
         <span class="studio-brand-wordmark">MYZJX<span>.</span></span>
         <span class="studio-brand-status">
           <span class="studio-status-dot" aria-hidden="true"></span>
-          <span>软件与工程实验室</span>
+          <span>个人软件与手记</span>
         </span>
       </span>
     </a>

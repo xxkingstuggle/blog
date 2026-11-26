@@ -3,35 +3,35 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import GalleryCard from '../../components/GalleryCard.astro';
 import { SOFTWARE_PRODUCTS, WORKBENCH_PROJECTS } from '../../lib/software';
 ---
-<BaseLayout title="软件与作品" description="Xin 独立开发的原生软件、浏览器扩展、Codex 插件与工程架构实践。">
+<BaseLayout title="软件作品" description="Xin 平时写来自己用的 Mac 应用、跨端工具、浏览器扩展与命令行脚本。">
   <header class="shell gallery-hero">
-    <div class="gallery-hero-topline"><span>MYZJX / PRODUCTS &amp; ENGINEERING</span><span class="gallery-status-light">独立软件与开源工程</span></div>
-    <h1>软件与项目作品集</h1>
-    <p class="gallery-hero-description">从跨设备音频与多线程下载器，到 Chrome MV3 路由观测扩展与 Codex 思考模型插件。每款软件均提供独立产品主页、原生界面预览、公开源码或安装包及配套架构手记。</p>
-    <div class="gallery-hero-bottom"><div class="gallery-hero-links"><a href="#software-gallery">独立软件与插件 ({SOFTWARE_PRODUCTS.length}) ↘</a><a href="#workbench-gallery">工程架构实践 ({WORKBENCH_PROJECTS.length}) ↘</a><a href="/posts/">全部工程手记 ↗</a></div><span class="gallery-status-light">{SOFTWARE_PRODUCTS.length} 款独立软件 · {WORKBENCH_PROJECTS.length} 项架构实践</span></div>
+    <div class="gallery-hero-topline"><span>MYZJX / SOFTWARE</span><span class="gallery-status-light">独立开发 · 持续维护</span></div>
+    <h1>我平时自己在用的几款小软件</h1>
+    <p class="gallery-hero-description">有接管浏览器下载和摆窗口位置的 Mac 工具，也有挂在网页侧边的 Chrome 扩展。点进详情页能看界面截图、下安装包，或者翻翻当时是怎么做出来的。</p>
+    <div class="gallery-hero-bottom"><div class="gallery-hero-links"><a href="#software-gallery">桌面软件与扩展 ({SOFTWARE_PRODUCTS.length}) ↘</a><a href="#workbench-gallery">脚本与网关插件 ({WORKBENCH_PROJECTS.length}) ↘</a><a href="/posts/">全部开发手记 ↗</a></div><span class="gallery-status-light">{SOFTWARE_PRODUCTS.length} 款软件 · {WORKBENCH_PROJECTS.length} 个脚本与插件</span></div>
     <div class="gallery-index-rule"></div>
   </header>
   <section class="shell gallery-section" id="software-gallery">
-    <div class="gallery-section-heading"><h2>独立软件与插件</h2><small>macOS / iOS / Android 原生应用、浏览器扩展与 Agent 插件</small></div>
+    <div class="gallery-section-heading"><h2>桌面软件与扩展</h2><small>macOS / iOS / Android 应用、浏览器扩展与 Codex 插件</small></div>
     <div class="gallery-grid">
       {SOFTWARE_PRODUCTS.map((product,index)=>(
         <div class="gallery-item" data-reveal>
           <GalleryCard href={'/software/'+product.slug+'/'} title={product.name}
-            description={product.tagline + '。' + product.headline} category={product.platformsLabel}
-            meta={product.statusBadge} image={product.screenshot} tone="tool" index={index}
-            icon={product.icon} badge={product.latestVersion}
+            description={product.tagline} category={product.category}
+            meta={product.statusBadge} tone="tool" index={index}
+            icon={product.icon} appSlug={product.slug} platformTag={product.platformsLabel} badge={product.latestVersion}
             transitionKey={'work-'+product.slug} />
         </div>
       ))}
     </div>
   </section>
   <section class="shell gallery-section" id="workbench-gallery">
-    <div class="gallery-section-heading"><h2>工作台与工程架构实践</h2><small>多模型网关 ABI 插件、Agent 治理协议与系统级自动化工具</small></div>
+    <div class="gallery-section-heading"><h2>脚本、网关插件与工作流小工具</h2><small>平时为了省事写的命令行脚本、Go 动态库插件和本地自动化规则</small></div>
     <div class="gallery-grid">
       {WORKBENCH_PROJECTS.map((project,index)=>(
         <div class="gallery-item" data-reveal>
           <GalleryCard href={project.href} title={project.name} description={project.summary}
-            category="工作台 / 实践" meta={project.status} tone="project"
+            category="脚本与插件" meta={project.status} tone="project"
             index={index+SOFTWARE_PRODUCTS.length} />
         </div>
       ))}

@@ -10,6 +10,8 @@ interface Props {
   meta?: string;
   image?: ImageMetadata;
   icon?: ImageMetadata;
+  appSlug?: string;
+  platformTag?: string;
   badge?: string;
   video?: string;
   videoPoster?: string;
@@ -18,14 +20,17 @@ interface Props {
   transitionKey?: string;
 }
 
-const { href, title, description, category, meta, image, icon, badge, video, videoPoster, tone = 'project', index = 0, transitionKey } = Astro.props;
+const { href, title, description, category, meta, image, icon, appSlug, platformTag, badge, video, videoPoster, tone = 'project', index = 0, transitionKey } = Astro.props;
 const isMotion = Boolean(video && videoPoster);
-const hasVisual = Boolean(image) || isMotion;
+const isIconStage = Boolean(icon) && !image && !isMotion;
+const hasVisual = Boolean(image) || isMotion || isIconStage;
 const imageAspect = isMotion ? 16 / 10 : image?.width && image?.height ? image.width / image.height : null;
 const stageAspect = imageAspect ?? 16 / 10;
 const aspectStyle = '--visual-aspect: ' + stageAspect.toFixed(3);
 const sharedName = transitionKey ? 'view-transition-name: ' + transitionKey.replace(/[^a-zA-Z0-9_-]/g, '-') : '';
 const visualStyle = [aspectStyle, sharedName].filter(Boolean).join('; ');
+const iconStageStyle = sharedName || undefined;
+const resolvedAppSlug = appSlug ?? (href.startsWith('/software/') ? href.replace(/^\/software\/|\/$/g, '') : undefined);
 const isEager = index === 0;
 const indexBadge = String(index + 1).padStart(2, '0');
 const metaLine = [category, meta].filter(Boolean).join(' · ');
@@ -35,8 +40,9 @@ const metaLine = [category, meta].filter(Boolean).join(' · ');
   class:list={[
     'gallery-card',
     hasVisual ? 'gallery-card--image' : 'gallery-card--editorial',
+    isIconStage && 'gallery-card--icon',
     isMotion && 'gallery-card--motion',
-    image && tone === 'tool' && 'gallery-card--software',
+    (image || isIconStage) && tone === 'tool' && 'gallery-card--software',
     'gallery-card--tone-' + tone,
   ]}
   data-gallery-card
@@ -44,53 +50,77 @@ const metaLine = [category, meta].filter(Boolean).join(' · ');
 >
   {hasVisual ? (
     <>
-      <div
-        class:list={['gallery-card-visual', 'gallery-card-visual--' + tone, 'gallery-card-visual--has-image']}
-        style={visualStyle}
-        data-aspect={imageAspect && imageAspect > 1.2 ? 'landscape' : imageAspect && imageAspect < 0.88 ? 'portrait' : 'square'}
-      >
-        {isMotion ? (
-          <>
-            <img
-              src={videoPoster}
-              alt={title + ' 的视频封面'}
-              width="480"
-              height="270"
-              loading="lazy"
+      {isIconStage ? (
+        <div
+          class:list={['gallery-card-visual', 'gallery-card-visual--' + tone, 'gallery-card-visual--icon-stage']}
+          data-app-slug={resolvedAppSlug}
+          style={iconStageStyle}
+        >
+          <span class="gallery-icon-pedestal">
+            <Image
+              src={icon!}
+              alt={title + ' 应用图标'}
+              width={76}
+              height={76}
+              format="webp"
+              densities={[1, 2]}
+              class="gallery-card-app-icon"
+              loading={isEager ? 'eager' : 'lazy'}
+              fetchpriority={isEager ? 'high' : undefined}
               decoding="async"
-              class="gallery-card-image"
             />
-            <span class="gallery-motion-chip" aria-hidden="true">MOTION / 04 SEC</span>
-          </>
-        ) : image!.format === 'svg' ? (
-          <img
-            src={image!.src}
-            alt={title + ' 的作品预览'}
-            width={image!.width}
-            height={image!.height}
-            class="gallery-card-image"
-            loading={isEager ? 'eager' : 'lazy'}
-            fetchpriority={isEager ? 'high' : undefined}
-            decoding="async"
-          />
-        ) : (
-          <Image
-            src={image!}
-            alt={title + ' 的作品预览'}
-            widths={[440, 720, 1080]}
-            sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1280px) 45vw, 32vw"
-            format="webp"
-            class="gallery-card-image"
-            loading={isEager ? 'eager' : 'lazy'}
-            fetchpriority={isEager ? 'high' : undefined}
-            decoding="async"
-          />
-        )}
-      </div>
+          </span>
+          {platformTag && <span class="gallery-icon-stage-tag">{platformTag}</span>}
+        </div>
+      ) : (
+        <div
+          class:list={['gallery-card-visual', 'gallery-card-visual--' + tone, 'gallery-card-visual--has-image']}
+          style={visualStyle}
+          data-aspect={imageAspect && imageAspect > 1.2 ? 'landscape' : imageAspect && imageAspect < 0.88 ? 'portrait' : 'square'}
+        >
+          {isMotion ? (
+            <>
+              <img
+                src={videoPoster}
+                alt={title + ' 的视频封面'}
+                width="480"
+                height="270"
+                loading="lazy"
+                decoding="async"
+                class="gallery-card-image"
+              />
+              <span class="gallery-motion-chip" aria-hidden="true">MOTION / 04 SEC</span>
+            </>
+          ) : image!.format === 'svg' ? (
+            <img
+              src={image!.src}
+              alt={title + ' 的作品预览'}
+              width={image!.width}
+              height={image!.height}
+              class="gallery-card-image"
+              loading={isEager ? 'eager' : 'lazy'}
+              fetchpriority={isEager ? 'high' : undefined}
+              decoding="async"
+            />
+          ) : (
+            <Image
+              src={image!}
+              alt={title + ' 的作品预览'}
+              widths={[440, 720, 1080]}
+              sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1280px) 45vw, 32vw"
+              format="webp"
+              class="gallery-card-image"
+              loading={isEager ? 'eager' : 'lazy'}
+              fetchpriority={isEager ? 'high' : undefined}
+              decoding="async"
+            />
+          )}
+        </div>
+      )}
       <div class="gallery-card-info">
         <div class="gallery-card-caption">
           <div class="gallery-card-title-group">
-            {icon && (
+            {icon && !isIconStage && (
               <Image
                 src={icon}
                 alt=""
