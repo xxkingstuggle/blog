@@ -6,6 +6,7 @@ description: 装了 FlClash 代理或开了浏览器 DoH 之后，往 /etc/hosts
 kicker: MACOS NETWORKING · THREE-LAYER GOVERNANCE
 kind: thought
 presentation: article
+listed: false
 tags:
   - macOS
   - 网络工程

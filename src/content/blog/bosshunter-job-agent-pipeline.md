@@ -6,6 +6,7 @@ description: 同时看 AI 产品经理和 AI 应用开发两类机会时，每�
 kicker: AI AGENT APPLICATION · WORKFLOW AUTOMATION
 kind: project
 presentation: article
+listed: false
 tags:
   - Agent 应用
   - Python

@@ -43,6 +43,7 @@ export type SoftwareSlug =
 
 export interface SoftwareProduct {
   slug:SoftwareSlug; name:string; tagline:string; headline:string; summary:string; category:string;
+  listed?:boolean;
   platforms:string[]; platformsLabel:string; statusBadge:string; statusTone:'release'|'source'; latestVersion:string; releaseDate:string;
   availabilitySummary:string; availabilityNotice:string; repoUrl:string; repoVisibility:'public'|'private'; releasesUrl?:string; checksumsUrl?:string;
   articleSlug:string; articleTitle:string; icon:ImageMetadata; screenshot:ImageMetadata; screenshotAlt:string; screenshotCaption:string; secondaryScreenshot?:ImageMetadata;
@@ -225,7 +226,7 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
     ]
   },
   {
-    slug:'route-lens',name:'Route Lens',category:'Chrome MV3 扩展 · AI 模型路由观测',
+    slug:'route-lens',name:'Route Lens',category:'Chrome MV3 扩展 · AI 模型路由观测',listed:true,
     tagline:'挂在 ChatGPT 页面侧边的路由检查器，当场看清每次回复到底落到了哪个真实模型上。',
     headline:'请求了什么模型，实际返回了什么路由，当场对照。',
     summary:'Route Lens 是一款面向 ChatGPT Web 端的 Chrome Manifest V3 扩展。它在页面 Main World 拦截会话请求与 SSE 响应流，提取请求参数与服务端响应中的模型与路由字段，在 Shadow DOM 隔离的右侧窄栏与弹窗中实时对照展示，帮助开发者识别模型静默降级、路由转发或字段冲突。',
@@ -412,7 +413,7 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
     ]
   },
   {
-    slug:'thought-navigator',name:'思路导航 V3',category:'AI Agent Skill · Codex 思考模型路由插件',
+    slug:'thought-navigator',name:'思路导航 V3',category:'AI Agent Skill · Codex 思考模型路由插件',listed:true,
     tagline:'给 Codex 用的思考辅助插件，先判断问题值不值得上框架，简单事绝不硬套方法论。',
     headline:'你只管说清问题，用不用框架由 Agent 按需路由。',
     summary:'攒了一堆第一性原理、事前验尸、双向钢人之类的提示词之后，每次提问前还得自己挑半天用哪个太累了。思路导航 V3 把 25 个常用思考方法整理成单文件 SKILL.md，让 Codex 根据你聊的问题自己决定要不要调某一个方法；遇到直接改代码或查事实的活儿就干脆跳过，不硬凑长篇大论。',
@@ -806,13 +807,11 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
       {question:'诊断日志会记录我屏幕上打开的文档标题或文件路径吗？',answer:'不会。日志模块默认关闭，且即使开启，也会通过正则清洗将用户主目录替换为 ~ 并隐去窗口具体标题文本，只保留 Bundle ID 与几何坐标数值。'}
     ]
   }];
-export const WORKBENCH_PROJECTS = [
-  {name:'CPA Plugin (WorkBuddy / QoderWork)',status:'开源源码 · Go 动态库插件',summary:'不想每次上游发版都解冲突，我用 Go c-shared 动态库和 C ABI 把私有渠道剥成了独立热挂载插件。',href:'/posts/cpa-go-abi-provider-plugins/'},
-  {name:'Local Governance Skill',status:'v1.0.0 公开发布 · 目录与交接规约',summary:'防多开 AI 窗口乱放文件或新会话失忆的本地目录规约，靠三个纯文本状态文件把改动进度接上。',href:'/posts/local-governance-agent-workspace/'},
-  {name:'ChatGPT Supervisor',status:'v0.1.0 公开发布 · 跨窗口状态机',summary:'网页版 ChatGPT 出主意、终端 Codex 改代码时老贴串轮次，写了个带版本号锁的 Python 状态机替我传话。',href:'/posts/chatgpt-supervisor-state-machine/'},
-  {name:'BossHunter 求职筛查脚本',status:'开源源码 · Python + SQLite',summary:'刷招聘列表挑外包和电销太费眼，用 Playwright 加 YAML 评分规则和本地 SQLite 记账做了套初筛脚本。',href:'/posts/bosshunter-job-agent-pipeline/'},
-  {name:'Xiaomi App Launcher',status:'v1.0.0 公开发布 · Android 启动器',summary:'测试机自带桌面广告多又难找刚装的调试包，用 Kotlin 和 Compose 写了个零联网权限、敲包名秒开的启动器。',href:'/posts/xiaomi-app-launcher-compose/'},
-  {name:'macOS 三层网络封禁脚本',status:'日常脚本 · hosts + 防火墙 + 代理',summary:'光改 hosts 拦不住走代理或 DoH 的摸鱼网站，写了个脚本一口气同步 hosts、Little Snitch 和 FlClash 规则。',href:'/posts/macos-three-layer-network-governance/'}
+export const PUBLIC_SOFTWARE_PRODUCTS = SOFTWARE_PRODUCTS.filter((product) => product.listed === true);
+export const PUBLIC_WORKBENCH_PROJECTS = [
+  {name:'CPA Plugin (WorkBuddy / QoderWork)',status:'开源源码 · Go 动态库插件',summary:'用 Go c-shared 和 C ABI 把模型渠道拆成热挂载插件，减少网关升级时反复合并代码的成本。',href:'/posts/cpa-go-abi-provider-plugins/'},
+  {name:'Local Governance Skill',status:'v1.0.0 公开发布 · 目录与交接规约',summary:'约定 Agent 的目录和写入边界，用三个纯文本状态文件保留进度，供新会话接手。',href:'/posts/local-governance-agent-workspace/'},
+  {name:'ChatGPT Supervisor',status:'v0.1.0 公开发布 · 跨窗口状态机',summary:'用带乐观锁的 Python 状态机在 ChatGPT 和 Codex 之间交接任务，避免串轮次和覆盖状态。',href:'/posts/chatgpt-supervisor-state-machine/'}
 ];
 export function getSoftwareBySlug(slug:string) { return SOFTWARE_PRODUCTS.find(p=>p.slug===slug); }
 export function getSoftwareByArticleSlug(slug:string) { return SOFTWARE_PRODUCTS.find(p=>p.articleSlug===slug); }

@@ -6,6 +6,7 @@ description: 晚上切进深色模式后亮色壁纸和后台亮窗口太刺眼�
 kicker: MACOS APPKIT · COREGRAPHICS WINDOW LEVEL
 kind: project
 presentation: article
+listed: false
 tags:
   - macOS
   - Swift

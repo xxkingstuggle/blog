@@ -6,6 +6,7 @@ description: 早上还有 50 多 GB 可用空间的 Mac 到下午突然报警，
 kicker: MACOS SYSTEM DEBUGGING · ROOT CAUSE ANALYSIS
 kind: thought
 presentation: article
+listed: false
 tags:
   - macOS
   - 系统排障

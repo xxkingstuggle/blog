@@ -6,6 +6,7 @@ description: 用 Swift 和 Accessibility API 写窗口布局工具 FrameLit 时�
 kicker: MACOS WINDOW MANAGER · SWIFT & ACCESSIBILITY
 kind: project
 presentation: article
+listed: false
 tags:
   - macOS
   - Swift

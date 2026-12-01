@@ -107,6 +107,7 @@ const RESERVED_ALIAS_PATHS = new Set([
 	'/',
 	'/about',
 	'/software',
+	'/workbench',
 	'/posts',
 	'/archive',
 	'/tags',

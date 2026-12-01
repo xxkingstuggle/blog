@@ -1,17 +1,22 @@
 ---
-import { SOFTWARE_PRODUCTS } from '../lib/software';
+import { PUBLIC_SOFTWARE_PRODUCTS, PUBLIC_WORKBENCH_PROJECTS } from '../lib/software';
 import { siteConfig } from '../config';
 ---
 <footer class="site-footer studio-footer">
   <div class="shell studio-footer-top">
     <div class="studio-footer-intro">
       <span class="studio-footer-kicker">XIN · MYZJX.COM</span>
-      <h2>做点自己每天都会打开的小工具。</h2>
-      <p>源码、安装包和踩过的坑都记在这儿。用着顺手或者撞上了 Bug，随时去 GitHub 找我聊。</p>
+      <h2>从实际业务出发，把 AI 应用交付跑通。</h2>
+      <p>做过 B2B2C 教育产品交付，也写多模型网关和 Agent 工作流的工程笔记。</p>
       <a href="/about/#contact" class="studio-footer-contact">关于与联系 <span aria-hidden="true">↗</span></a>
     </div>
     <div class="studio-footer-link-groups">
-      <nav aria-label="作品导航"><h3>SOFTWARE</h3><a href="/">首页</a><a href="/software/">全部软件</a><a href="/software/dim-wallpaper/">DimWallpaper {SOFTWARE_PRODUCTS[6].latestVersion}</a><a href="/software/framelit/">FrameLit</a></nav>
+      <nav aria-label="作品导航">
+        <h3>PROJECTS</h3>
+        <a href="/software/">全部项目</a>
+        {PUBLIC_SOFTWARE_PRODUCTS.map((product) => <a href={`/software/${product.slug}/`}>{product.name}</a>)}
+        {PUBLIC_WORKBENCH_PROJECTS.map((project) => <a href={project.href}>{project.name}</a>)}
+      </nav>
       <nav aria-label="文章导航"><h3>NOTES</h3><a href="/posts/">全部手记</a><a href="/archive/">时间归档</a><a href="/tags/">文章标签</a><a href="/rss.xml">RSS</a></nav>
       <nav aria-label="网站导航"><h3>CONNECT</h3><a href="/about/">关于 Xin</a><a href="/links/">友链</a><a href={siteConfig.social.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="/login/">私人空间 ↗</a></nav>
     </div>

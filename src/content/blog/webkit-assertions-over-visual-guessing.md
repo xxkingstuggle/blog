@@ -5,7 +5,7 @@ updatedDate: 2026-11-24
 description: 让 AI 改前端样式，它跑通编译就会喜气洋洋地汇报视觉升级完成，但一进 Safari 暗色模式或 iPhone 窄屏就会露馅。我把对比度、同心圆角和弹层边界全写成了 WebKit 自动断言。
 kicker: "ENGINEERING QA · WEBKIT ASSERTIONS"
 draft: false
-listed: true
+listed: false
 kind: thought
 presentation: article
 tags:

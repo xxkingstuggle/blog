@@ -9,6 +9,12 @@ import { mkdirSync } from 'node:fs';
 import { webkit } from 'playwright';
 
 const origin='http://127.0.0.1:4373';
+const publicSoftwarePaths = ['/software/route-lens/', '/software/thought-navigator/'];
+const publicWorkbenchPaths = [
+  '/posts/cpa-go-abi-provider-plugins/',
+  '/posts/local-governance-agent-workspace/',
+  '/posts/chatgpt-supervisor-state-machine/'
+];
 const server=spawn('npm',['run','preview','--','--host','127.0.0.1','--port','4373'],
   {stdio:['ignore','pipe','pipe'],detached:true,env:{...process.env,ASTRO_PREVIEW_BACKGROUND:'1'}});
 let output='';
@@ -34,20 +40,26 @@ async function run(){
 
   const desktop=await browser.newPage({viewport:{width:1440,height:900}});
   await desktop.goto(origin+'/',{waitUntil:'networkidle'});
-  await desktop.locator('.gallery-card').first().waitFor();
-  assert.ok(await desktop.locator('.gallery-card').count()>=5,'home has gallery cards');
-  const totalItems = await desktop.locator('.gallery-item').count();
-  assert.ok(await desktop.locator('.gallery-card-visual').count() >= 8,
-    'all software product media must be rendered in optical stage frames');
-  assert.equal(await desktop.locator('.gallery-visual-category').count(), 0,
-    'top-left floating overlay pill must not cover macOS window traffic lights');
-  assert.ok(await desktop.locator('.gallery-card-app-icon').count() >= 8,
-    'software cards must display authentic 22x22 squircle app icons beside titles');
+  const gallery = desktop.locator('#home-gallery');
+  await gallery.locator('.gallery-card').first().waitFor();
+  const totalItems = await gallery.locator('[data-gallery-kind]').count();
+  const writingCards = gallery.locator('[data-gallery-kind="writing"] .gallery-card');
+  const writingCount = await writingCards.count();
+  assert.ok(writingCount >= 9, 'home lists at least nine engineering articles');
+  assert.deepEqual(await gallery.locator('[data-gallery-kind="work"] .gallery-card')
+    .evaluateAll(cards => cards.map(card => card.getAttribute('href'))),
+  [...publicSoftwarePaths, ...publicWorkbenchPaths], 'home shows only curated projects');
+  assert.equal(await gallery.locator('.gallery-card-visual--icon-stage').count(), publicSoftwarePaths.length,
+    'both listed products render in optical stage frames');
+  assert.equal(await gallery.locator('.gallery-visual-category').count(), 0,
+    'icon stages must not add a floating category pill');
+  assert.equal(await gallery.locator('.gallery-card-app-icon').count(), publicSoftwarePaths.length,
+    'each optical stage displays a product icon');
   await desktop.locator('[data-gallery-filter="writing"]').click();
-  const visibleWrites = await desktop.locator('.gallery-item:not([hidden])').count();
-  assert.ok(visibleWrites > 0 && visibleWrites < totalItems,'category filter narrows results');
+  assert.equal(await gallery.locator('[data-gallery-kind]:not([hidden])').count(), writingCount,
+    'writing filter shows only listed articles');
   await desktop.locator('[data-gallery-filter="all"]').click();
-  assert.equal(await desktop.locator('.gallery-item:not([hidden])').count(),totalItems);
+  assert.equal(await gallery.locator('[data-gallery-kind]:not([hidden])').count(),totalItems);
   assert.equal(await desktop.locator('.studio-side-rail').evaluate(el=>getComputedStyle(el).position),'fixed');
   assert.equal(await desktop.locator('.gallery-grid').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),3);
   await ensureWithinViewport(desktop,'desktop homepage');
@@ -181,6 +193,12 @@ async function run(){
     'navigating / -> /software/ must keep pill stably locked on /software/ without fallback or drop: ' +
       JSON.stringify(crossPageLanding)
   );
+  assert.deepEqual(await desktop.locator('#software-gallery .gallery-card')
+    .evaluateAll(cards => cards.map(card => card.getAttribute('href'))), publicSoftwarePaths);
+  assert.equal(await desktop.locator('#software-gallery .gallery-card-visual--icon-stage').count(),
+    publicSoftwarePaths.length);
+  assert.deepEqual(await desktop.locator('#workbench-gallery .gallery-card')
+    .evaluateAll(cards => cards.map(card => card.getAttribute('href'))), publicWorkbenchPaths);
   await desktop.goto(origin + '/', { waitUntil: 'networkidle' });
 
   // Verify Native App Icon Showcase Stages & Pure Paper Editorial Cards
@@ -207,7 +225,8 @@ async function run(){
       };
     })
   );
-  assert.equal(iconStageGeometry.length, 8, 'all 8 software cards must use native app icon showcase stages');
+  assert.equal(iconStageGeometry.length, publicSoftwarePaths.length,
+    'both software cards must use app icon showcase stages');
   for (const stage of iconStageGeometry) {
     assert.ok(stage.innerRadius >= 14 && stage.padding >= 14,
       'icon showcase stage must preserve rounded padded optical frame');
@@ -229,14 +248,14 @@ async function run(){
   });
   assert.match(darkStageBg, /rgb\(23,\s*26,\s*33\)|#171a21/i,
     'icon showcase stage must switch to matte dark slate surface in dark mode: ' + darkStageBg);
-  const editorialCards = desktop.locator('.gallery-card--editorial');
-  assert.ok(await editorialCards.count() >= 10, 'all post cards on home page must use clean paper editorial surfaces');
+  assert.equal(await gallery.locator('[data-gallery-kind="writing"] .gallery-card--editorial').count(), writingCount,
+    'all listed article cards use clean paper editorial surfaces');
 
-  // Verify Software Launch Page (/software/usblinkmic/) Multi-View Optical Stage
   await desktop.evaluate(()=>window.scrollTo(0,0));
-  await desktop.locator('.gallery-card[href="/software/usblinkmic/"]').first().click();
-  await desktop.waitForURL('**/software/usblinkmic/');
+  await desktop.locator('.gallery-card[href="/software/route-lens/"]').click();
+  await desktop.waitForURL('**/software/route-lens/');
   assert.ok(await desktop.locator('h1').first().isVisible());
+  assert.equal(await desktop.locator('meta[name="robots"][content*="noindex"]').count(), 0);
   const launchInfo = await desktop.evaluate(() => {
     const stage = document.querySelector('.launch-stage-frame');
     const subnav = document.querySelector('.launch-subnav');
@@ -252,14 +271,12 @@ async function run(){
   });
   assert.ok(launchInfo.stageRadius >= 20, 'software launch stage must use a 24px rounded optical frame');
   assert.match(launchInfo.subnavBlur, /blur\(/, 'software sub-topbar must use liquid glass blur');
-  assert.ok(launchInfo.tabs >= 2, 'software launch stage must provide multi-view stage tabs');
+  assert.equal(launchInfo.tabs, 3, 'Route Lens offers three gallery stages');
   assert.equal(launchInfo.legacyPanels, 0, 'legacy acceptance-checklist panels must remain removed');
   assert.ok(launchInfo.overflowX <= 1, 'software launch page must not overflow horizontally');
-  if (launchInfo.tabs >= 2) {
-    await desktop.locator('[data-stage-tab="1"]').click();
-    assert.equal(await desktop.locator('[data-stage-pane="1"]').getAttribute('hidden'), null,
-      'clicking second stage tab must reveal second stage pane');
-  }
+  await desktop.locator('[data-stage-tab="1"]').click();
+  assert.equal(await desktop.locator('[data-stage-pane="1"]').getAttribute('hidden'), null,
+    'clicking second stage tab must reveal second stage pane');
   const subnavCapLink = desktop.locator('.launch-subnav-links a[href="#capabilities"]');
   await subnavCapLink.click();
   await desktop.mouse.move(12, 12);
@@ -274,6 +291,11 @@ async function run(){
   });
   assert.equal(subnavAnchorLock.current, 'page', 'in-page hash link must acquire aria-current="page" on click');
   assert.ok(subnavAnchorLock.driftX <= 2, 'subnav pill must stay docked on clicked #capabilities section');
+
+  const unlistedSoftware = await desktop.goto(origin+'/software/usblinkmic/',{waitUntil:'networkidle'});
+  assert.equal(unlistedSoftware?.status(), 200, 'USBLinkMic deep link still resolves');
+  assert.equal(await desktop.locator('meta[name="robots"]').getAttribute('content'), 'noindex, follow');
+  assert.equal(await desktop.locator('[data-stage-tab]').count(), 4, 'USBLinkMic retains its gallery');
 
   await desktop.goto(origin+'/posts/',{waitUntil:'networkidle'});
   await desktop.locator('.gallery-card').first().click();
@@ -366,7 +388,10 @@ async function run(){
     'webkit-assertions-over-visual-guessing',
     'b2b2c-ai-edtech-product-practice'
   ]) {
-    await mobile.goto(`${origin}/posts/${slug}/`, { waitUntil: 'networkidle' });
+    const article = await mobile.goto(`${origin}/posts/${slug}/`, { waitUntil: 'networkidle' });
+    assert.equal(article?.status(), 200, `article deep link still resolves: ${slug}`);
+    assert.equal(await mobile.locator('meta[name="robots"][content*="noindex"]').count(),
+      slug === 'b2b2c-ai-edtech-product-practice' ? 0 : 1, `indexing matches article visibility: ${slug}`);
     await ensureWithinViewport(mobile, `mobile /posts/${slug}/`);
     const headingCount = await mobile.locator('.article-prose :is(h2, h3)').count();
     if (headingCount > 0) {

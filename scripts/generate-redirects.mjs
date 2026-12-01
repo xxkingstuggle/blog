@@ -5,7 +5,7 @@ import { parse } from 'yaml';
 const root = resolve(new URL('..', import.meta.url).pathname);
 const contentRoot = resolve(root, 'src/content/blog');
 const output = resolve(root, 'dist/_redirects');
-const reserved = new Set(['/', '/about', '/posts', '/archive', '/tags', '/links', '/admin', '/api', '/media', '/.well-known', '/robots.txt', '/rss.xml', '/sitemap.xml']);
+const reserved = new Set(['/', '/about', '/software', '/workbench', '/posts', '/archive', '/tags', '/links', '/login', '/admin', '/api', '/media', '/.well-known', '/robots.txt', '/rss.xml', '/sitemap.xml']);
 const aliasPattern = /^\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const files = (await readdir(contentRoot, { recursive: true, withFileTypes: true }))
 	.filter((entry) => entry.isFile() && /\.mdx?$/.test(entry.name))

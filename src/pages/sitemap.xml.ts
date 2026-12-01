@@ -1,5 +1,5 @@
 import { getAllTags, getListedPosts } from '../lib/posts';
-import { SOFTWARE_PRODUCTS } from '../lib/software';
+import { PUBLIC_SOFTWARE_PRODUCTS } from '../lib/software';
 import { siteConfig } from '../config';
 
 function escapeXml(value: string) {
@@ -33,7 +33,7 @@ export async function GET() {
 		{ path: '/archive/', lastmod: latestPostDate },
 		{ path: '/tags/', lastmod: latestPostDate },
 		{ path: '/links/', lastmod: latestPostDate },
-		...SOFTWARE_PRODUCTS.map((product) => ({
+		...PUBLIC_SOFTWARE_PRODUCTS.map((product) => ({
 			path: `/software/${product.slug}/`,
 			lastmod: extractIsoDate(product.verifiedAt || product.releaseDate, latestPostDate),
 		})),

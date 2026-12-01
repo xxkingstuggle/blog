@@ -2,51 +2,41 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig } from '../config';
-import { SOFTWARE_PRODUCTS } from '../lib/software';
+import { PUBLIC_SOFTWARE_PRODUCTS } from '../lib/software';
 ---
 
-<BaseLayout title="关于 Xin" description="我是 Xin，平时喜欢把日常用电脑遇到的别扭事写成小软件，顺手把踩坑过程记下来。">
+<BaseLayout title="关于 Xin" description="Xin 的 B2B2C AI 应用交付、多模型网关与 Agent 工程实践。">
 	<header class="shell page-heading" data-reveal>
 		<div class="section-kicker">
 			<span class="kicker-dot" aria-hidden="true"></span>
 			<span>ABOUT XIN / 关于我</span>
 		</div>
 		<h1>你好，我是 Xin</h1>
-		<p>做过面向 100 多家合作校区的 AI 教育平台产品与研发协作，平时喜欢自己动手写 Mac 应用、跨端小工具、浏览器扩展和本地 AI 工作流脚本。</p>
+		<p>做过面向多校区的 AI 教育平台产品与研发协作，也自己搭过多模型网关和 Agent 工作流。</p>
 	</header>
 
 	<section class="shell about-layout">
 		<div class="article-prose about-prose">
-			<h2>平时在做什么</h2>
+			<h2>B2B2C AI 应用交付</h2>
 			<p>
-				我之前在一家服务 100 多家校区、2000 多名学生的 AI 自习平台跟进过产品与研发协作，干过学币核账后台拆解、Figma 原型，也替研发排查过 300 多条一线问题（<a href="/posts/b2b2c-ai-edtech-product-practice/">当时留下的复盘记录</a>）。工作之外，我习惯把自己在电脑和手机上遇到的别扭事写成真能天天用的小软件。
+				我在一个服务 100 多家合作校区、约 2000 名学生的 AI 自习平台跟进过产品与研发协作：拆解学币核账后台、画 Figma 原型，并排查 300 多条一线反馈。<a href="/posts/b2b2c-ai-edtech-product-practice/">交付复盘</a>记录了怎么把反馈变成研发能复现、能处理的问题。
 			</p>
+			<h2>多模型网关与路由观测</h2>
 			<p>
-				两边都干过一点之后有个挺实在的好处，动手写代码之前会先想清楚谁在用、异常状态怎么兜底，真到了实现环节也能自己写 Swift、Kotlin、TypeScript、Go 或 Python，把测试跑通再打包发出来。
-			</p>
-
-			<h2>做出来的几样东西</h2>
-			<p>
-				桌面和移动端这块，我开源了 <a href="/software/usblinkmic/">USBLinkMic (v4.0.18)</a>（拿闲置 Android 手机当 Mac 麦克风，顺带打通双向 USB 网络共享）、<a href="/software/zjx-download/">zjx-download (v2.0.6)</a>（接管浏览器下载的 Mac 多线程断点续传下载器）、<a href="/software/habitbloom/">HabitBloom (v1.1.0)</a>（本地 SwiftData 习惯打卡与桌面小组件）和 <a href="/software/dim-wallpaper/">DimWallpaper (v2.2.0)</a>（压暗晃眼壁纸与后台窗口、保留当前窗口和菜单栏文字清亮的菜单栏小工具），另外还写了个本地自用的窗口布局工具 <a href="/software/framelit/">FrameLit (v0.3.0)</a>。
-			</p>
-			<p>
-				浏览器扩展这块，做了 <a href="/software/route-lens/">Route Lens (v1.3.2)</a>（挂在 ChatGPT 页面侧边核对每次回复到底落到了哪个真实模型上）和 <a href="/software/tintpane/">Tintpane (v2.5.0)</a>（把桌面 PWA 窗口顶上的刺眼白边染成跟网页一体的颜色）。
-			</p>
-			<p>
-				平时自己用 Codex 和 Claude Code 干活多，顺手也攒了几件工具，比如用 Go `c-shared` 动态库给 CLIProxyAPI 写的 <a href="/posts/cpa-go-abi-provider-plugins/">WorkBuddy 与 QoderWork 渠道插件</a>、带自动回滚的 <a href="/posts/multi-model-gateway-agent-ops/">本地多模型网关巡检脚本</a>，还有开源的 <a href="/software/thought-navigator/">思路导航 V3 (v3.0.1)</a>、<a href="/posts/local-governance-agent-workspace/">Local Governance Skill</a> 和 <a href="/posts/chatgpt-supervisor-state-machine/">ChatGPT Supervisor 状态机</a>。
+				我给 CLIProxyAPI 写过 <a href="/posts/cpa-go-abi-provider-plugins/">WorkBuddy 与 QoderWork 渠道插件</a>，把渠道接入和网关本体分开；也给<a href="/posts/multi-model-gateway-agent-ops/">本地多模型网关</a>加了升级探针和回滚。<a href="/software/route-lens/">Route Lens</a> 则把 ChatGPT 请求和响应里的模型字段摆到一起，方便核对路由。
 			</p>
 
-			<h2>我怎样与 AI 协作</h2>
+			<h2>Agent 工作流</h2>
 			<p>
-				我现在写代码基本都会拉上 Codex 或 Claude Code 一起干，但需求取舍、边界怎么划、最后好不好用还得自己拍板。遇到系统权限、窗口层级或者真机兼容性问题，光听 AI 口头保证没用，一律以编译器、自动化测试和亲手跑出来的结果为准。<a href="/posts/lightweight-multi-agent-coding-loop/">这篇多窗口协作记录</a>和<a href="/posts/local-governance-agent-workspace/">本地目录整理习惯</a>写的就是我平时怎么跟它们配合的。
+				<a href="/software/thought-navigator/">思路导航 V3</a> 先判断问题是否值得用框架；<a href="/posts/local-governance-agent-workspace/">Local Governance Skill</a> 约定 Agent 的写入边界；<a href="/posts/chatgpt-supervisor-state-machine/">ChatGPT Supervisor</a> 用状态机记录跨会话交接，避免改错轮次。
 			</p>
 			<p>
-				每个软件页面里我都会写清楚哪些是我自己做的、哪些复用了开源组件、还有哪些场景目前没覆盖到。个别还没把早期参考资源彻底清理干净的项目，也直接标明只做展示不放安装包，绝不挂个打不开的私有链接糊弄人。
+				我会把实现和验收分开，不让同一个 Agent 写完代码就宣布通过。<a href="/posts/lightweight-multi-agent-coding-loop/">多 Agent 编码记录</a>里写了角色怎么分、结果怎么核对。
 			</p>
 
 			<h2 id="contact">联系与订阅</h2>
 			<p>
-				如果你想讨论桌面与移动端集成、个人软件的工程取舍，或 AI 协作开发，可以从公开的 GitHub 页面联系我；RSS 可以订阅新文章。
+				想讨论 AI 应用交付、模型接入或 Agent 工程，可以在 GitHub 联系我；新文章也会发布到 RSS。
 			</p>
 			<div class="brand-hero-actions" style="margin-top: 20px;">
 				<a class="btn-primary" href={siteConfig.social.github} target="_blank" rel="noopener noreferrer">GitHub (@xxkingstuggle)</a>
@@ -54,14 +44,14 @@ import { SOFTWARE_PRODUCTS } from '../lib/software';
 			</div>
 		</div>
 
-		<aside class="about-sidebar" aria-label="在维护的软件与快捷导航">
+		<aside class="about-sidebar" aria-label="公开工具与快捷导航">
 			<div class="about-card">
 				<div class="section-kicker" style="margin-bottom: 10px;">
 					<span class="kicker-dot" aria-hidden="true"></span>
-					<span>当前维护的软件</span>
+					<span>公开工具</span>
 				</div>
 				<div style="display: grid; gap: 14px;">
-					{SOFTWARE_PRODUCTS.map((product) => (
+					{PUBLIC_SOFTWARE_PRODUCTS.map((product) => (
 						<a class="workbench-product-card" href={`/software/${product.slug}/`} style="padding: 12px;">
 							<div class="workbench-app-icon" style="width: 44px; height: 44px;">
 								<Image src={product.icon} alt={product.name} width={88} height={88} format="webp" loading="lazy" decoding="async" />
@@ -78,7 +68,7 @@ import { SOFTWARE_PRODUCTS } from '../lib/software';
 			<div class="about-card">
 				<strong style="display: block; font-size: 14px; margin-bottom: 10px;">站点栏目导航</strong>
 				<nav class="about-quick-links" aria-label="快捷入口">
-					<a href="/software/"><span>软件与工具总览</span><span>→</span></a>
+					<a href="/software/"><span>全部 AI 项目</span><span>→</span></a>
 					<a href="/posts/"><span>全部文章与手记</span><span>→</span></a>
 					<a href="/archive/"><span>时间归档</span><span>→</span></a>
 					<a href="/tags/"><span>标签索引</span><span>→</span></a>

@@ -6,6 +6,7 @@ description: 从 v4.0.8 到 v4.0.18，我被无线拾音断线重连和开 USB �
 kicker: MACOS × ANDROID · USBLINKMIC v4.0.18
 kind: update
 presentation: article
+listed: false
 tags:
   - macOS
   - Android

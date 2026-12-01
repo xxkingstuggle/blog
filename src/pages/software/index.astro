@@ -1,20 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import GalleryCard from '../../components/GalleryCard.astro';
-import { SOFTWARE_PRODUCTS, WORKBENCH_PROJECTS } from '../../lib/software';
+import { PUBLIC_SOFTWARE_PRODUCTS, PUBLIC_WORKBENCH_PROJECTS } from '../../lib/software';
 ---
-<BaseLayout title="软件作品" description="Xin 平时写来自己用的 Mac 应用、跨端工具、浏览器扩展与命令行脚本。">
+<BaseLayout title="AI 项目" description="Xin 的模型路由观测工具、网关插件和 Agent 工作流项目。">
   <header class="shell gallery-hero">
-    <div class="gallery-hero-topline"><span>MYZJX / SOFTWARE</span><span class="gallery-status-light">独立开发 · 持续维护</span></div>
-    <h1>我平时自己在用的几款小软件</h1>
-    <p class="gallery-hero-description">有接管浏览器下载和摆窗口位置的 Mac 工具，也有挂在网页侧边的 Chrome 扩展。点进详情页能看界面截图、下安装包，或者翻翻当时是怎么做出来的。</p>
-    <div class="gallery-hero-bottom"><div class="gallery-hero-links"><a href="#software-gallery">桌面软件与扩展 ({SOFTWARE_PRODUCTS.length}) ↘</a><a href="#workbench-gallery">脚本与网关插件 ({WORKBENCH_PROJECTS.length}) ↘</a><a href="/posts/">全部开发手记 ↗</a></div><span class="gallery-status-light">{SOFTWARE_PRODUCTS.length} 款软件 · {WORKBENCH_PROJECTS.length} 个脚本与插件</span></div>
+    <div class="gallery-hero-topline"><span>MYZJX / PROJECTS</span><span class="gallery-status-light">AI 应用 · 工程工具</span></div>
+    <h1>模型路由、网关与 Agent 工具</h1>
+    <p class="gallery-hero-description">这些项目解决的是几个具体问题：怎么核对实际模型、接入新的模型渠道，以及怎么让多个 Agent 按约定交接任务。</p>
+    <div class="gallery-hero-bottom"><div class="gallery-hero-links"><a href="#software-gallery">浏览器扩展与 Codex 插件 ({PUBLIC_SOFTWARE_PRODUCTS.length}) ↘</a><a href="#workbench-gallery">网关与 Agent 工程 ({PUBLIC_WORKBENCH_PROJECTS.length}) ↘</a><a href="/posts/">全部工程手记 ↗</a></div></div>
     <div class="gallery-index-rule"></div>
   </header>
   <section class="shell gallery-section" id="software-gallery">
-    <div class="gallery-section-heading"><h2>桌面软件与扩展</h2><small>macOS / iOS / Android 应用、浏览器扩展与 Codex 插件</small></div>
+    <div class="gallery-section-heading"><h2>浏览器扩展与 Codex 插件</h2><small>模型路由观测与思考方法选择</small></div>
     <div class="gallery-grid">
-      {SOFTWARE_PRODUCTS.map((product,index)=>(
+      {PUBLIC_SOFTWARE_PRODUCTS.map((product,index)=>(
         <div class="gallery-item" data-reveal>
           <GalleryCard href={'/software/'+product.slug+'/'} title={product.name}
             description={product.tagline} category={product.category}
@@ -26,13 +26,13 @@ import { SOFTWARE_PRODUCTS, WORKBENCH_PROJECTS } from '../../lib/software';
     </div>
   </section>
   <section class="shell gallery-section" id="workbench-gallery">
-    <div class="gallery-section-heading"><h2>脚本、网关插件与工作流小工具</h2><small>平时为了省事写的命令行脚本、Go 动态库插件和本地自动化规则</small></div>
+    <div class="gallery-section-heading"><h2>网关与 Agent 工程</h2><small>模型渠道接入、本地工作区规约和跨会话交接</small></div>
     <div class="gallery-grid">
-      {WORKBENCH_PROJECTS.map((project,index)=>(
+      {PUBLIC_WORKBENCH_PROJECTS.map((project,index)=>(
         <div class="gallery-item" data-reveal>
           <GalleryCard href={project.href} title={project.name} description={project.summary}
-            category="脚本与插件" meta={project.status} tone="project"
-            index={index+SOFTWARE_PRODUCTS.length} />
+            category="网关与 Agent 工程" meta={project.status} tone="project"
+            index={index+PUBLIC_SOFTWARE_PRODUCTS.length} />
         </div>
       ))}
     </div>

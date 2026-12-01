@@ -1,25 +1,25 @@
 ---
 import ThemeSwitcher from './ThemeSwitcher.astro';
 import NavIcon from './NavIcon.astro';
-import { SOFTWARE_PRODUCTS } from '../lib/software';
+import { PUBLIC_SOFTWARE_PRODUCTS, PUBLIC_WORKBENCH_PROJECTS } from '../lib/software';
 import { getListedPosts } from '../lib/posts';
 
 const path = Astro.url.pathname;
 const isHome = path === '/';
-const isWork = path.startsWith('/software');
+const isWork = /^\/(software|workbench)(\/|$)/.test(path);
 const isPosts = path.startsWith('/posts') || path.startsWith('/tags') || path.startsWith('/archive');
 const isAbout = path.startsWith('/about') || path.startsWith('/now') || path.startsWith('/uses');
 const isArchive = path.startsWith('/archive');
 const isTags = path.startsWith('/tags');
 const isLinks = path.startsWith('/links');
 
-const softwareCount = SOFTWARE_PRODUCTS.length;
+const projectCount = PUBLIC_SOFTWARE_PRODUCTS.length + PUBLIC_WORKBENCH_PROJECTS.length;
 const postCount = (await getListedPosts()).length;
 
 const items = [
   { href: '/', label: '首页', icon: 'home', current: isHome, badge: undefined },
-  { href: '/software/', label: '软件作品', icon: 'grid', current: isWork, badge: String(softwareCount) },
-  { href: '/posts/', label: '开发手记', icon: 'journal', current: isPosts && !isArchive && !isTags, badge: String(postCount) },
+  { href: '/software/', label: 'AI 项目', icon: 'grid', current: isWork, badge: String(projectCount) },
+  { href: '/posts/', label: '工程手记', icon: 'journal', current: isPosts && !isArchive && !isTags, badge: String(postCount) },
   { href: '/about/', label: '关于 Xin', icon: 'person', current: isAbout, badge: undefined },
 ] as const;
 
@@ -37,7 +37,7 @@ const collections = [
         <span class="studio-brand-wordmark">MYZJX<span>.</span></span>
         <span class="studio-brand-status">
           <span class="studio-status-dot" aria-hidden="true"></span>
-          <span>个人软件与手记</span>
+          <span>AI 应用交付与工作流</span>
         </span>
       </span>
     </a>

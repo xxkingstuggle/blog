@@ -6,6 +6,7 @@ description: 写一个能发 Range 请求的下载 Demo 很容易，但天天拿
 kicker: MACOS NATIVE · SWIFT 6 & CHROME MV3
 kind: project
 presentation: article
+listed: false
 tags:
   - macOS
   - Swift

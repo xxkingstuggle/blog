@@ -6,6 +6,7 @@ description: 很多网页装成桌面独立窗口后因为没写 theme-color，�
 kicker: CHROME MV3 · DESKTOP PWA THEME ENGINE
 kind: project
 presentation: article
+listed: false
 tags:
   - Chrome MV3
   - PWA

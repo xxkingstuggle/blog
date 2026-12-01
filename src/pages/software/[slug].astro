@@ -77,6 +77,7 @@ const versionStatusText = product.statusBadge.includes(product.latestVersion) ||
 	title={`${product.name} — ${product.category}`}
 	description={`${product.tagline}。${product.availabilitySummary}`}
 	image={product.screenshot}
+	noindex={!product.listed}
 	layoutVariant="launch"
 >
 	<div class="launch-page">

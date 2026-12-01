@@ -5,7 +5,7 @@ updatedDate: 2026-11-24
 description: 我不想把随手记的项目便笺和迭代计划分散到一堆第三方 SaaS 里，也不想单独养一台 Linux 服务器。于是我在 myzjx.com 同一个域名下，用 Astro 纯静态层和 Cloudflare Worker 搭了一座带 CAS 防覆盖的私人应用中心。
 kicker: "ARCHITECTURE · DIGITAL SPACE"
 draft: false
-listed: true
+listed: false
 kind: project
 presentation: article
 tags:

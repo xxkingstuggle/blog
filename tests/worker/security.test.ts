@@ -14,6 +14,7 @@ test('slug and source paths stay inside the blog collection', () => {
 test('aliases are normalized and reserved routes are rejected', () => {
 	assert.deepEqual(testHelpers.normalizeAliases(['/release/', '/notes']), ['/release', '/notes']);
 	assert.equal(testHelpers.normalizeAliases(['/admin']), null);
+	assert.equal(testHelpers.normalizeAliases(['/workbench/']), null);
 	assert.equal(testHelpers.normalizeAliases(['/admin/settings']), null);
 	assert.equal(testHelpers.normalizeAliases(['https://example.com']), null);
 });
