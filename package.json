@@ -11,6 +11,7 @@
     "check": "node scripts/generate-content-catalog.mjs && astro check && tsc --noEmit",
     "test": "node scripts/generate-content-catalog.mjs && tsx --test tests/**/*.test.ts",
     "verify:media": "node scripts/verify-media-budget.mjs",
+    "export:ecom": "node --import tsx scripts/export-ecom-snapshot.mjs",
     "worker:dev": "npm run build && wrangler dev",
     "preview": "astro preview",
     "astro": "astro"

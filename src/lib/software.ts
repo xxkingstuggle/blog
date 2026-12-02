@@ -809,6 +809,7 @@ export const SOFTWARE_PRODUCTS:SoftwareProduct[] = [
   }];
 export const PUBLIC_SOFTWARE_PRODUCTS = SOFTWARE_PRODUCTS.filter((product) => product.listed === true);
 export const PUBLIC_WORKBENCH_PROJECTS = [
+  {name:'ShopOps Guard',status:'本地评测回放 · 合成案例',summary:'对比售后分流两版的引用、缺证与安全拦截，查看固定集失败原因。',href:'/workbench/ecom-rag-triage/'},
   {name:'CPA Plugin (WorkBuddy / QoderWork)',status:'开源源码 · Go 动态库插件',summary:'用 Go c-shared 和 C ABI 把模型渠道拆成热挂载插件，减少网关升级时反复合并代码的成本。',href:'/posts/cpa-go-abi-provider-plugins/'},
   {name:'Local Governance Skill',status:'v1.0.0 公开发布 · 目录与交接规约',summary:'约定 Agent 的目录和写入边界，用三个纯文本状态文件保留进度，供新会话接手。',href:'/posts/local-governance-agent-workspace/'},
   {name:'ChatGPT Supervisor',status:'v0.1.0 公开发布 · 跨窗口状态机',summary:'用带乐观锁的 Python 状态机在 ChatGPT 和 Codex 之间交接任务，避免串轮次和覆盖状态。',href:'/posts/chatgpt-supervisor-state-machine/'}

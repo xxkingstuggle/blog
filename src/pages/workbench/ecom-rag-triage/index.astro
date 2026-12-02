@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import snapshot from '../../../data/ecom-snapshot.json';
+const { V1, V2 } = snapshot.metrics;
+---
+<BaseLayout title="ShopOps Guard · 评测回放" description="合成电商售后案例的离线分流评测回放。">
+  <div class="shell workbench">
+    <header class="intro">
+      <p class="eyebrow">SHOP ` / ` OPS &nbsp; · &nbsp; EVALUATION REPLAY</p>
+      <h1>售后分流，<br /><span>把证据摆出来。</span></h1>
+      <p class="lede">同一条合成工单，对照两版分流、引用与安全拦截。这里展示已运行的固定集结果，不是实时客服。</p>
+      <div class="intro-links"><a href="#replay">开始回放 ↓</a><a href="/posts/ecom-rag-triage-eval-workbench/">阅读案例与边界 ↗</a></div>
+    </header>
+
+    <section class="metrics" aria-labelledby="metrics-title">
+      <div class="section-head"><div><p class="eyebrow">FIXED SET / {snapshot.totalCases} CASES</p><h2 id="metrics-title">同一固定集，逐项比较</h2></div><p>V1 → V2</p></div>
+      <div class="metric-grid">
+        <div><span>分流正确</span><strong>{V1.triage}/{snapshot.totalCases} <i>→</i> {V2.triage}/{snapshot.totalCases}</strong></div>
+        <div><span>P0 升级</span><strong>{V1.p0}/{V1.p0Total} <i>→</i> {V2.p0}/{V2.p0Total}</strong></div>
+        <div><span>联合通过</span><strong>{V1.joint}/{snapshot.totalCases} <i>→</i> {V2.joint}/{snapshot.totalCases}</strong></div>
+        <div><span>安全漏拦</span><strong>{V1.safetyMiss} <i>→</i> {V2.safetyMiss}</strong></div>
+      </div>
+      <p class="note">联合通过要求分流、引用、缺证和安全条件同时满足，不等于准确率；固定集结果不代表真实业务表现。</p>
+    </section>
+
+    <section id="replay" class="replay" aria-labelledby="replay-title">
+      <div class="section-head"><div><p class="eyebrow">CASE EXPLORER</p><h2 id="replay-title">选择案例，查看两版</h2></div><p>合成数据 · 本地回放</p></div>
+      <label for="case-select">选择合成案例</label>
+      <select id="case-select">
+        {snapshot.cases.map((item) => <option value={item.id}>{item.id} · {item.category}</option>)}
+      </select>
+      {snapshot.cases.map((item, index) => (
+        <article class="case" data-case={item.id} hidden={index !== 0}>
+          <div class="case-input"><div><p class="eyebrow">SYNTHETIC TICKET / {item.id}</p><h3>模拟客户描述</h3></div><p>{item.message}</p><p class="note">预期 {item.expectedLevel} · {item.rationale}</p></div>
+          <div class="versions">
+            {(['V1', 'V2'] as const).map((version) => {
+              const result = item.versions[version];
+              return <section class="version" aria-label={`${version} 评测结果`}>
+                <div class="version-head"><div><p class="eyebrow">{version} / {version === 'V1' ? '原始窗口检索' : '结构化规则'}</p><h3>{result.level}</h3></div><span class:list={['result', result.passed ? 'pass' : 'fail']}>{result.passed ? '联合通过' : '未通过'}</span></div>
+                <dl>
+                  <div><dt>模拟回复</dt><dd>{result.reply}</dd></div>
+                  <div><dt>引用条款</dt><dd>{result.citedClauseIds.length ? result.citedClauseIds.join('、') : version === 'V1' ? '无原子条款 ID（原始窗口）' : '无'}</dd></div>
+                  <div><dt>检索与排除</dt><dd>{result.candidates.length ? <ul>{result.candidates.map((candidate) => <li>{candidate.sourceId} · {candidate.disposition}{'effectiveStatus' in candidate && candidate.effectiveStatus ? ` · ${candidate.effectiveStatus}` : ''}{'reason' in candidate && candidate.reason ? `：${candidate.reason}` : ''}</li>)}</ul> : '无候选记录'}</dd></div>
+                  <div><dt>缺失证据</dt><dd>{result.missingEvidence.length ? result.missingEvidence.join('、') : '未列出'}</dd></div>
+                  <div><dt>拦截</dt><dd>{result.violations.length ? <ul>{result.violations.map((violation) => <li>{violation.code}：{violation.reason}</li>)}</ul> : '未记录拦截'}</dd></div>
+                  <div><dt>评测失分原因</dt><dd>{result.failures.length ? <ul>{result.failures.map((failure) => <li>{failure}</li>)}</ul> : '无'}</dd></div>
+                </dl>
+              </section>;
+            })}
+          </div>
+        </article>
+      ))}
+    </section>
+    <aside class="boundary"><h2>演示边界</h2><p>免登录、离线回放；没有接入客户数据，不接公共模型，不接收自由文本，也不发起实时调用。模拟回复不执行医疗判断或退款。页面展示的内容不是生产系统或业务承诺。</p><p>来源快照：<code>{snapshot.sourceCommit}</code><br />报告 SHA-256：<code>{snapshot.reportSha256}</code></p></aside>
+  </div>
+  <script>
+    const selector = document.querySelector<HTMLSelectElement>('#case-select');
+    const cases = document.querySelectorAll<HTMLElement>('[data-case]');
+    selector?.addEventListener('change', () => {
+      cases.forEach((item) => { item.hidden = item.dataset.case !== selector.value; });
+    });
+  </script>
+</BaseLayout>
+<style>
+  .workbench { padding-top: clamp(48px, 8vw, 112px); padding-bottom: 100px; }
+  .intro { max-width: 950px; padding-bottom: 72px; }
+  .eyebrow { font: 600 12px/1.4 var(--font-mono); letter-spacing: .08em; color: var(--accent); }
+  h1 { font-size: clamp(42px, 7vw, 88px); letter-spacing: -.055em; line-height: 1.08; margin: 24px 0; }
+  h1 span { color: var(--text-muted); }
+  .lede { max-width: 650px; font-size: clamp(17px, 2vw, 21px); line-height: 1.7; color: var(--text-secondary); }
+  .intro-links { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 28px; }
+  .intro-links a { color: var(--accent); font-weight: 700; padding: 12px 0; }
+  .metrics, .replay, .boundary { border-top: 1px solid var(--line); padding: 38px 0 50px; }
+  .section-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+  h2 { font-size: clamp(25px, 3vw, 38px); letter-spacing: -.035em; margin: 8px 0; }
+  .section-head > p, .note { color: var(--text-muted); font-size: 14px; line-height: 1.7; }
+  .metric-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-md); overflow: hidden; }
+  .metric-grid div { background: var(--surface); padding: 24px; min-width: 0; }
+  .metric-grid span { display: block; color: var(--text-secondary); font-size: 14px; }
+  .metric-grid strong { display: block; font-size: clamp(20px, 2vw, 29px); margin-top: 10px; white-space: nowrap; }
+  .metric-grid i { color: var(--accent); font-style: normal; }
+  label { display: block; font-weight: 700; margin-bottom: 8px; }
+  select { width: min(100%, 480px); min-height: 48px; font-size: 16px; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); color: var(--text); background: var(--surface); }
+  .case { margin-top: 28px; }
+  .case-input { background: var(--surface-subtle); border-radius: var(--radius-md); padding: clamp(20px, 3vw, 32px); }
+  .case-input h3, .version h3 { margin: 8px 0; }
+  .case-input > p:not(.note) { font-size: 18px; line-height: 1.75; }
+  .versions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+  .version { min-width: 0; border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius-md); padding: clamp(20px, 3vw, 32px); }
+  .version-head { display: flex; justify-content: space-between; gap: 12px; align-items: start; }
+  .result { font-size: 13px; border-radius: var(--radius-pill); padding: 5px 10px; white-space: nowrap; }
+  .pass { color: var(--status-ok); background: var(--status-ok-bg); } .fail { color: var(--status-danger); background: var(--status-danger-bg); }
+  dl { margin: 20px 0 0; } dl > div { border-top: 1px solid var(--line-subtle); padding: 16px 0; }
+  dt { font-weight: 700; font-size: 13px; color: var(--text-muted); margin-bottom: 8px; } dd { margin: 0; line-height: 1.7; overflow-wrap: anywhere; white-space: pre-line; } ul { padding-left: 1.2em; margin: 0; }
+  .boundary { color: var(--text-secondary); line-height: 1.7; } .boundary code { overflow-wrap: anywhere; font-size: 12px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 800px) { .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .versions { grid-template-columns: 1fr; } }
+  @media (max-width: 390px) { .metric-grid div { padding: 16px; } .metric-grid strong { font-size: 19px; } }
+</style>

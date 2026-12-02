@@ -11,6 +11,7 @@ import { webkit } from 'playwright';
 const origin='http://127.0.0.1:4373';
 const publicSoftwarePaths = ['/software/route-lens/', '/software/thought-navigator/'];
 const publicWorkbenchPaths = [
+  '/workbench/ecom-rag-triage/',
   '/posts/cpa-go-abi-provider-plugins/',
   '/posts/local-governance-agent-workspace/',
   '/posts/chatgpt-supervisor-state-machine/'

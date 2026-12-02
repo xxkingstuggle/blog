@@ -27,6 +27,7 @@ pnpm-debug.log*
 
 # local task evidence (never public)
 /output/
+/artifacts/
 /PROGRESS.md
 /BLOCKED.md
 
