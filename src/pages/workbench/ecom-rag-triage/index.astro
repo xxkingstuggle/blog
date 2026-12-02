@@ -26,9 +26,15 @@ const { V1, V2 } = snapshot.metrics;
     <section id="replay" class="replay" aria-labelledby="replay-title">
       <div class="section-head"><div><p class="eyebrow">CASE EXPLORER</p><h2 id="replay-title">选择案例，查看两版</h2></div><p>合成数据 · 本地回放</p></div>
       <label for="case-select">选择合成案例</label>
-      <select id="case-select">
+      <select id="case-select" disabled>
         {snapshot.cases.map((item) => <option value={item.id}>{item.id} · {item.category}</option>)}
       </select>
+      <div class="case-controls" hidden>
+        <button type="button" id="case-previous">上一条</button>
+        <button type="button" id="case-next">下一条</button>
+        <span id="case-status" role="status" aria-live="polite" aria-atomic="true"></span>
+      </div>
+      <noscript><p class="note">启用 JavaScript 后可切换案例；当前展示第一条。</p></noscript>
       {snapshot.cases.map((item, index) => (
         <article class="case" data-case={item.id} hidden={index !== 0}>
           <div class="case-input"><div><p class="eyebrow">SYNTHETIC TICKET / {item.id}</p><h3>模拟客户描述</h3></div><p>{item.message}</p><p class="note">预期 {item.expectedLevel} · {item.rationale}</p></div>
@@ -56,9 +62,24 @@ const { V1, V2 } = snapshot.metrics;
   <script>
     const selector = document.querySelector<HTMLSelectElement>('#case-select');
     const cases = document.querySelectorAll<HTMLElement>('[data-case]');
-    selector?.addEventListener('change', () => {
-      cases.forEach((item) => { item.hidden = item.dataset.case !== selector.value; });
-    });
+    const controls = document.querySelector<HTMLElement>('.case-controls');
+    const previous = document.querySelector<HTMLButtonElement>('#case-previous');
+    const next = document.querySelector<HTMLButtonElement>('#case-next');
+    const status = document.querySelector<HTMLElement>('#case-status');
+    if (selector && controls && previous && next && status) {
+      const updateCase = (announce: boolean) => {
+        cases.forEach((item) => { item.hidden = item.dataset.case !== selector.value; });
+        previous.disabled = selector.selectedIndex === 0;
+        next.disabled = selector.selectedIndex === selector.options.length - 1;
+        if (announce) status.textContent = `已切换：${selector.selectedOptions[0].textContent}`;
+      };
+      selector.addEventListener('change', () => updateCase(true));
+      previous.addEventListener('click', () => { selector.selectedIndex -= 1; updateCase(true); });
+      next.addEventListener('click', () => { selector.selectedIndex += 1; updateCase(true); });
+      updateCase(false);
+      selector.disabled = false;
+      controls.hidden = false;
+    }
   </script>
 </BaseLayout>
 <style>
@@ -81,6 +102,11 @@ const { V1, V2 } = snapshot.metrics;
   .metric-grid i { color: var(--accent); font-style: normal; }
   label { display: block; font-weight: 700; margin-bottom: 8px; }
   select { width: min(100%, 480px); min-height: 48px; font-size: 16px; padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); color: var(--text); background: var(--surface); }
+  .case-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+  .case-controls button { min-height: 44px; padding: 10px 16px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); color: var(--text); background: var(--surface); font: inherit; cursor: pointer; }
+  .case-controls button:disabled { opacity: .5; cursor: not-allowed; }
+  .case-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #case-status { color: var(--text-secondary); font-size: 14px; }
   .case { margin-top: 28px; }
   .case-input { background: var(--surface-subtle); border-radius: var(--radius-md); padding: clamp(20px, 3vw, 32px); }
   .case-input h3, .version h3 { margin: 8px 0; }
