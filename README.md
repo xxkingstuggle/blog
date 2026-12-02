@@ -44,6 +44,8 @@ npm test
 npm run build
 ```
 
+本地访问 `/workbench/ecom-rag-triage/` 查看 ShopOps Guard 评测回放；网站构建只使用仓库内的快照。需要重导出时，先在评测源码仓库运行 `npm run eval`，再从本站执行 `npm run export:ecom -- <source> <verified-sha>`。提供已复验的完整提交 SHA；脚本核对评测源码并对照重新计算的报告字节，不修改源码仓库。加 `--check` 可核验已保存的快照而不写入。
+
 ## 部署
 
 Vercel 自动部署 `main` 的静态页面，通过 `vercel.json` 将 API、登录、后台与媒体请求代理到独立的 production Worker。影响页面或 Worker 的 `main` 提交会触发 production 工作流，构建并部署同一提交的 Worker 静态资源，并等待 Vercel 与 Worker 的构建 SHA 一致后通过。测试环境 `cms-staging` 使用独立资源。
