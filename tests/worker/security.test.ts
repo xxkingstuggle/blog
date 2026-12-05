@@ -1032,9 +1032,10 @@ VALUES ('draft-race', 'post-race', 'Race', 'Body v1', 'deploying', 'src/content/
 test('public catalog is blocked while an authenticated admin can list and edit repository articles and drafts', async () => {
 	const { db, env, ctx, authedRequest } = await createTestEnv();
 	const repoCatalog = await testHelpers.loadRepoCatalog(env as any);
-	const publishedEntry = repoCatalog.articles.find((entry) => entry.slug === 'habitbloom-habit-tracker');
+	const publishedEntry = repoCatalog.articles.find((entry) => entry.slug === 'route-lens-chatgpt-routing-inspector');
 	const repoDraftEntry = repoCatalog.articles.find((entry) => entry.draft);
 	assert.ok(publishedEntry, '真实仓库文章应编入 Worker 管理清单');
+	assert.equal(publishedEntry.cover, '../../assets/projects/route-lens-cover.png');
 	assert.equal(fs.existsSync(path.resolve('public/__content.json')), false, '完整文章目录不能生成到公开静态目录');
 
 	let publicCatalogAssetReads = 0;
@@ -1081,7 +1082,7 @@ test('public catalog is blocked while an authenticated admin can list and edit r
 	const publishedItem = list.find((item: any) => item.slug === publishedEntry.slug);
 	assert.equal(publishedItem.id, `repo:${publishedEntry.slug}`);
 	assert.equal(publishedItem.status, 'published');
-	assert.equal(publishedItem.has_mdx, true);
+	assert.equal(publishedItem.has_mdx, false);
 	assert.equal(publishedItem.cover, publishedEntry.cover);
 	if (repoDraftEntry) {
 		const repoDraftItem = list.find((item: any) => item.slug === repoDraftEntry.slug);
@@ -1190,7 +1191,7 @@ test('public catalog is blocked while an authenticated admin can list and edit r
 	const publishedRow = db.prepare('SELECT * FROM drafts WHERE id=?').get(savedPublished.id) as any;
 	const serialized = testHelpers.markdownFileFromDraft(publishedRow);
 	assert.match(serialized, /updatedDate: "2026-10-23"/);
-	assert.match(serialized, /cover: "\.\.\/\.\.\/assets\/projects\/habitbloom-cover\.png"/);
+	assert.match(serialized, /cover: "\.\.\/\.\.\/assets\/projects\/route-lens-cover\.png"/);
 	assert.match(serialized, /<figure class="case-study-figure">/);
 	const extraFrontmatterProbe = testHelpers.markdownFileFromDraft({
 		title: 'frontmatter probe',

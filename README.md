@@ -4,9 +4,9 @@ Xin 的个人网站：作品、文章与技术实践。正式域名为 https://m
 
 ## 界面
 
-首页采用作品网格，集中展示 USBLinkMic、HabitBloom、工程文章与工作台项目；`/software/` 展示作品状态，`/software/<slug>/` 展示功能、素材来源、下载与限制。文章索引支持本地搜索与分类筛选，全站支持日间/夜间主题、移动端 Dock 和兼容的浏览器上的页面转场。
+首页展示 ShopOps Guard、Route Lens、思路导航 3 个代表项目和 5 篇实践手记；`/software/` 展示项目状态，`/software/<slug>/` 展示功能、素材来源、下载与限制。文章索引列出全部手记，全站支持日间/夜间主题、移动端 Dock 和兼容的浏览器上的页面转场。
 
-产品资料以 `src/lib/software.ts` 为准；公开下载版本、开发版截图和未完成设备验收分别说明。首页与作品索引目前按前两项产品组织，增加或调整产品顺序时须同时检查这两个页面，不能只追加数据。
+产品资料以 `src/lib/software.ts` 为准；公开下载版本、开发版截图和未完成设备验收分别说明。
 
 ## 私人 Web 应用
 
@@ -20,7 +20,7 @@ Xin 的个人网站：作品、文章与技术实践。正式域名为 https://m
 - `src/pages/software/`：作品索引与详情；资料来自 `src/lib/software.ts`。
 - `src/pages/posts/`：文章索引与文章路由。
 - `src/content/blog/`：Markdown / MDX 原文。
-- `src/components/article/`：正文、目录、留言、媒体和下一篇。
+- `src/components/article/`：正文、目录、媒体和下一篇。
 - `src/styles/global.css`：公共样式入口；`godly.css` 为网格及导航，`admin-studio.css` 为私人空间，`iteration-gallery.css` 为迭代应用统一风格。
 - `src/components/GalleryCard.astro` / `GalleryHero.astro`：首页卡片与详情封面的共享元素。
 - `src/pages/admin-shell/apps/`：受 Worker 认证保护的私人应用静态 shell。

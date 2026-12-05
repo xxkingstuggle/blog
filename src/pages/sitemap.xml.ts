@@ -1,4 +1,4 @@
-import { getAllTags, getListedPosts } from '../lib/posts';
+import { getListedPosts } from '../lib/posts';
 import { PUBLIC_SOFTWARE_PRODUCTS } from '../lib/software';
 import { siteConfig } from '../config';
 
@@ -31,9 +31,6 @@ export async function GET() {
 		{ path: '/workbench/ecom-rag-triage/', lastmod: latestPostDate },
 		{ path: '/posts/', lastmod: latestPostDate },
 		{ path: '/about/', lastmod: latestPostDate },
-		{ path: '/archive/', lastmod: latestPostDate },
-		{ path: '/tags/', lastmod: latestPostDate },
-		{ path: '/links/', lastmod: latestPostDate },
 		...PUBLIC_SOFTWARE_PRODUCTS.map((product) => ({
 			path: `/software/${product.slug}/`,
 			lastmod: extractIsoDate(product.verifiedAt || product.releaseDate, latestPostDate),
@@ -42,16 +39,6 @@ export async function GET() {
 			path: `/posts/${post.id}/`,
 			lastmod: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
 		})),
-		...getAllTags(posts).map((tag) => {
-			const tagPosts = posts.filter((post) => post.data.tags.includes(tag));
-			const tagLastmod = tagPosts[0]
-				? (tagPosts[0].data.updatedDate ?? tagPosts[0].data.pubDate).toISOString()
-				: latestPostDate;
-			return {
-				path: `/tags/${encodeURIComponent(tag)}/`,
-				lastmod: tagLastmod,
-			};
-		}),
 	];
 
 	const urls = entries

@@ -11,10 +11,14 @@ import { webkit } from 'playwright';
 const origin='http://127.0.0.1:4373';
 const publicSoftwarePaths = ['/software/route-lens/', '/software/thought-navigator/'];
 const publicWorkbenchPaths = [
-  '/workbench/ecom-rag-triage/',
-  '/posts/cpa-go-abi-provider-plugins/',
-  '/posts/local-governance-agent-workspace/',
-  '/posts/chatgpt-supervisor-state-machine/'
+  '/workbench/ecom-rag-triage/'
+];
+const publicArticlePaths = [
+  '/posts/b2b2c-ai-edtech-product-practice/',
+  '/posts/ecom-rag-triage-eval-workbench/',
+  '/posts/multi-model-gateway-agent-ops/',
+  '/posts/route-lens-chatgpt-routing-inspector/',
+  '/posts/thought-navigator-v3/'
 ];
 const server=spawn('npm',['run','preview','--','--host','127.0.0.1','--port','4373'],
   {stdio:['ignore','pipe','pipe'],detached:true,env:{...process.env,ASTRO_PREVIEW_BACKGROUND:'1'}});
@@ -41,26 +45,31 @@ async function run(){
 
   const desktop=await browser.newPage({viewport:{width:1440,height:900}});
   await desktop.goto(origin+'/',{waitUntil:'networkidle'});
-  const gallery = desktop.locator('#home-gallery');
+  const gallery = desktop.locator('main');
   await gallery.locator('.gallery-card').first().waitFor();
-  const totalItems = await gallery.locator('[data-gallery-kind]').count();
-  const writingCards = gallery.locator('[data-gallery-kind="writing"] .gallery-card');
+  const projectCards = desktop.locator('section[aria-labelledby="projects-title"] .gallery-card');
+  const writingCards = desktop.locator('section[aria-labelledby="notes-title"] .gallery-card');
   const writingCount = await writingCards.count();
-  assert.ok(writingCount >= 9, 'home lists at least nine engineering articles');
-  assert.deepEqual(await gallery.locator('[data-gallery-kind="work"] .gallery-card')
+  assert.equal(writingCount, 5, 'home lists five practice articles');
+  assert.deepEqual(await projectCards
     .evaluateAll(cards => cards.map(card => card.getAttribute('href'))),
-  [...publicSoftwarePaths, ...publicWorkbenchPaths], 'home shows only curated projects');
+  [...publicWorkbenchPaths, ...publicSoftwarePaths], 'home shows only curated projects');
+  const articleHrefs = await writingCards.evaluateAll(cards => cards.map(card => card.getAttribute('href')));
+  assert.deepEqual([...articleHrefs].sort(), [...publicArticlePaths].sort());
+  const homeHrefs = await gallery.locator('.gallery-card').evaluateAll(cards => cards.map(card => card.getAttribute('href')));
+  assert.equal(new Set(homeHrefs).size, 8, 'home card links are unique');
+  const forbiddenPaths = ['/archive/', '/tags/', '/links/', '/admin/apps/', '/login/'];
+  for (const navigation of [desktop.locator('.studio-side-rail'), desktop.locator('.studio-mobile-dock'), desktop.locator('.site-footer')]) {
+    const hrefs = await navigation.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href')));
+    assert.ok(hrefs.every(href => !forbiddenPaths.some(path => href?.startsWith(path))),
+      'public navigation and footer must not link removed or private routes');
+  }
   assert.equal(await gallery.locator('.gallery-card-visual--icon-stage').count(), publicSoftwarePaths.length,
     'both listed products render in optical stage frames');
   assert.equal(await gallery.locator('.gallery-visual-category').count(), 0,
     'icon stages must not add a floating category pill');
   assert.equal(await gallery.locator('.gallery-card-app-icon').count(), publicSoftwarePaths.length,
     'each optical stage displays a product icon');
-  await desktop.locator('[data-gallery-filter="writing"]').click();
-  assert.equal(await gallery.locator('[data-gallery-kind]:not([hidden])').count(), writingCount,
-    'writing filter shows only listed articles');
-  await desktop.locator('[data-gallery-filter="all"]').click();
-  assert.equal(await gallery.locator('[data-gallery-kind]:not([hidden])').count(),totalItems);
   assert.equal(await desktop.locator('.studio-side-rail').evaluate(el=>getComputedStyle(el).position),'fixed');
   assert.equal(await desktop.locator('.gallery-grid').first().evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),3);
   await ensureWithinViewport(desktop,'desktop homepage');
@@ -249,7 +258,7 @@ async function run(){
   });
   assert.match(darkStageBg, /rgb\(23,\s*26,\s*33\)|#171a21/i,
     'icon showcase stage must switch to matte dark slate surface in dark mode: ' + darkStageBg);
-  assert.equal(await gallery.locator('[data-gallery-kind="writing"] .gallery-card--editorial').count(), writingCount,
+  assert.equal(await desktop.locator('section[aria-labelledby="notes-title"] .gallery-card--editorial').count(), writingCount,
     'all listed article cards use clean paper editorial surfaces');
 
   await desktop.evaluate(()=>window.scrollTo(0,0));
@@ -293,16 +302,18 @@ async function run(){
   assert.equal(subnavAnchorLock.current, 'page', 'in-page hash link must acquire aria-current="page" on click');
   assert.ok(subnavAnchorLock.driftX <= 2, 'subnav pill must stay docked on clicked #capabilities section');
 
-  const unlistedSoftware = await desktop.goto(origin+'/software/usblinkmic/',{waitUntil:'networkidle'});
-  assert.equal(unlistedSoftware?.status(), 200, 'USBLinkMic deep link still resolves');
-  assert.equal(await desktop.locator('meta[name="robots"]').getAttribute('content'), 'noindex, follow');
-  assert.equal(await desktop.locator('[data-stage-tab]').count(), 4, 'USBLinkMic retains its gallery');
+  for (const path of ['/software/usblinkmic/', '/archive/']) {
+    const removed = await desktop.goto(origin+path,{waitUntil:'networkidle'});
+    assert.equal(removed?.status(), 404, `removed route returns 404: ${path}`);
+  }
 
   await desktop.goto(origin+'/posts/',{waitUntil:'networkidle'});
   await desktop.locator('.gallery-card').first().click();
   await desktop.waitForURL('**/posts/*/');
   await desktop.locator('.article-prose').waitFor();
   assert.equal(await desktop.locator('h1').count()>=1,true);
+  assert.equal(await desktop.locator('.article-prose a[href^="/tags/"]').count(), 0);
+  assert.equal(await desktop.locator('[class*="comment"], [id*="comment"]').count(), 0);
   await desktop.waitForTimeout(380);
   await desktop.screenshot({path:'artifacts/studio-article-desktop.png',fullPage:true});
 
@@ -372,8 +383,7 @@ async function run(){
   await mobile.screenshot({path:'artifacts/studio-home-mobile-dark.png',fullPage:false});
   await mobile.emulateMedia({colorScheme:'light'});
 
-  // Verify mobile /posts/ search input >= 16px (prevents iPhone Safari auto-zoom)
-  // and verify all newly added/updated articles for zero horizontal overflow, mobile TOC, code copy, and dual nav.
+  // Verify retained articles for zero horizontal overflow, mobile TOC, and dual nav.
   const runtimeErrors = [];
   const onPageError = (err) => runtimeErrors.push(String(err));
   mobile.on('pageerror', onPageError);
@@ -381,18 +391,16 @@ async function run(){
 
   await mobile.goto(origin+'/posts/',{waitUntil:'networkidle'});
   await ensureWithinViewport(mobile,'mobile /posts/ index');
-  const postSearchSize = await mobile.locator('#post-search').evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
-  assert.ok(postSearchSize >= 16, 'iPhone /posts/ search input must be >= 16px to prevent focus auto-zoom, got ' + postSearchSize);
+  assert.equal(await mobile.locator('#posts-list .gallery-card').count(), 5);
 
   for (const slug of [
-    'single-domain-private-digital-space',
-    'webkit-assertions-over-visual-guessing',
-    'b2b2c-ai-edtech-product-practice'
+    ...publicArticlePaths.map(path => path.split('/')[2])
   ]) {
     const article = await mobile.goto(`${origin}/posts/${slug}/`, { waitUntil: 'networkidle' });
     assert.equal(article?.status(), 200, `article deep link still resolves: ${slug}`);
-    assert.equal(await mobile.locator('meta[name="robots"][content*="noindex"]').count(),
-      slug === 'b2b2c-ai-edtech-product-practice' ? 0 : 1, `indexing matches article visibility: ${slug}`);
+    assert.equal(await mobile.locator('meta[name="robots"][content*="noindex"]').count(), 0);
+    assert.equal(await mobile.locator('a[href^="/tags/"]').count(), 0);
+    assert.equal(await mobile.locator('[data-comments-panel]').count(), 0);
     await ensureWithinViewport(mobile, `mobile /posts/${slug}/`);
     const headingCount = await mobile.locator('.article-prose :is(h2, h3)').count();
     if (headingCount > 0) {
@@ -406,9 +414,8 @@ async function run(){
     }
   }
 
-  await desktop.goto(origin+'/posts/single-domain-private-digital-space/',{waitUntil:'networkidle'});
-  await ensureWithinViewport(desktop,'desktop /posts/single-domain-private-digital-space/');
-  assert.ok(await desktop.locator('.code-copy-btn').count() >= 1, 'code blocks must have progressive copy buttons');
+  await desktop.goto(origin+'/posts/route-lens-chatgpt-routing-inspector/',{waitUntil:'networkidle'});
+  await ensureWithinViewport(desktop,'desktop article');
   assert.ok(await desktop.locator('.next-article-card').count() >= 1, 'article must render prev/next navigation');
   assert.equal(runtimeErrors.length, 0, 'unexpected pageerror during article verification: ' + runtimeErrors.join('; '));
   mobile.off('pageerror', onPageError);
