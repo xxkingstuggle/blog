@@ -33,34 +33,7 @@ const baseGallery: SoftwareGalleryItem[] =
 				},
 			];
 
-const stageViews: SoftwareGalleryItem[] =
-	product.slug === 'habitbloom'
-		? [
-				...baseGallery,
-				{
-					src: '/media/habitbloom/habitbloom-engineering-scope.svg',
-					width: 1200,
-					height: 675,
-					alt: 'HabitBloom 的 SwiftUI 本地记录、WidgetKit 交互和 Cloudflare 远程能力组成结构图',
-					kicker: '03 · MODULE BOUNDARIES',
-					title: '本地 SwiftData 优先，远端快照按需插拔',
-					caption:
-						'主应用基于 SwiftUI 与 SwiftData 构建本地持久层，无需注册账号或部署云端即可独立完成日常习惯打卡、连续天数统计与本地通知提醒；Cloudflare Worker 与 Durable Objects 作为可选远端层按需启用。',
-					mechanism: 'SwiftUI · SwiftData · WidgetKit · Cloudflare Durable Objects',
-				},
-				{
-					src: '/media/habitbloom/habitbloom-data-path.svg',
-					width: 1200,
-					height: 675,
-					alt: 'SwiftData 数据保存和 Widget 快照、App Group 及 Cloudflare 同步路径示意图',
-					kicker: '04 · CROSS-PROCESS SNAPSHOT PATH',
-					title: '主应用与桌面小组件的双通道数据同步',
-					caption:
-						'标准环境下通过 App Group 共享容器读写小组件快照；免费个人证书侧载遇到容器受限时，可退回轻量 HTTP 远端快照，并在打开主应用时合并打卡记录。',
-					mechanism: 'App Intents 交互打卡 · App Group 共享容器 · HTTP 快照同步',
-				},
-			]
-		: baseGallery;
+const stageViews = baseGallery;
 
 function shortTabLabel(item: SoftwareGalleryItem): string {
 	const clean = item.title.replace(/[，。：、·].*$/, '').trim();

@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteConfig } from '../config';
-import { PUBLIC_SOFTWARE_PRODUCTS } from '../lib/software';
+import { PUBLIC_SOFTWARE_PRODUCTS, PUBLIC_WORKBENCH_PROJECTS } from '../lib/software';
 ---
 
 <BaseLayout title="关于 Xin" description="Xin 的 B2B2C AI 应用交付、多模型网关与 Agent 工程实践。">
@@ -21,17 +21,12 @@ import { PUBLIC_SOFTWARE_PRODUCTS } from '../lib/software';
 			<p>
 				我在一个服务 100 多家合作校区、约 2000 名学生的 AI 自习平台跟进过产品与研发协作：拆解学币核账后台、画 Figma 原型，并排查 300 多条一线反馈。<a href="/posts/b2b2c-ai-edtech-product-practice/">交付复盘</a>记录了怎么把反馈变成研发能复现、能处理的问题。
 			</p>
-			<h2>多模型网关与路由观测</h2>
+			<h2>AI 应用评测与工程工具</h2>
 			<p>
-				我给 CLIProxyAPI 写过 <a href="/posts/cpa-go-abi-provider-plugins/">WorkBuddy 与 QoderWork 渠道插件</a>，把渠道接入和网关本体分开；也给<a href="/posts/multi-model-gateway-agent-ops/">本地多模型网关</a>加了升级探针和回滚。<a href="/software/route-lens/">Route Lens</a> 则把 ChatGPT 请求和响应里的模型字段摆到一起，方便核对路由。
-			</p>
-
-			<h2>Agent 工作流</h2>
-			<p>
-				<a href="/software/thought-navigator/">思路导航 V3</a> 先判断问题是否值得用框架；<a href="/posts/local-governance-agent-workspace/">Local Governance Skill</a> 约定 Agent 的写入边界；<a href="/posts/chatgpt-supervisor-state-machine/">ChatGPT Supervisor</a> 用状态机记录跨会话交接，避免改错轮次。
+				<a href="/workbench/ecom-rag-triage/">ShopOps Guard</a> 是一个售后分流离线评测项目，可以查看评测回放。我也记录了<a href="/posts/multi-model-gateway-agent-ops/">本地多模型网关和独立渠道插件</a>的接入与维护。
 			</p>
 			<p>
-				我会把实现和验收分开，不让同一个 Agent 写完代码就宣布通过。<a href="/posts/lightweight-multi-agent-coding-loop/">多 Agent 编码记录</a>里写了角色怎么分、结果怎么核对。
+				<a href="/software/route-lens/">Route Lens</a> 帮助核对 ChatGPT 请求和响应中的模型路由；<a href="/software/thought-navigator/">思路导航 V3</a> 根据问题按需选择思考方法。
 			</p>
 
 			<h2 id="contact">联系与订阅</h2>
@@ -48,9 +43,17 @@ import { PUBLIC_SOFTWARE_PRODUCTS } from '../lib/software';
 			<div class="about-card">
 				<div class="section-kicker" style="margin-bottom: 10px;">
 					<span class="kicker-dot" aria-hidden="true"></span>
-					<span>公开工具</span>
+					<span>代表项目</span>
 				</div>
 				<div style="display: grid; gap: 14px;">
+					{PUBLIC_WORKBENCH_PROJECTS.map((project) => (
+						<a class="workbench-product-card" href={project.href}>
+							<div>
+								<strong style="display: block; font-size: 14.5px; color: var(--text);">{project.name}</strong>
+								<span style="display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px;">{project.status}</span>
+							</div>
+						</a>
+					))}
 					{PUBLIC_SOFTWARE_PRODUCTS.map((product) => (
 						<a class="workbench-product-card" href={`/software/${product.slug}/`} style="padding: 12px;">
 							<div class="workbench-app-icon" style="width: 44px; height: 44px;">
@@ -63,17 +66,6 @@ import { PUBLIC_SOFTWARE_PRODUCTS } from '../lib/software';
 						</a>
 					))}
 				</div>
-			</div>
-
-			<div class="about-card">
-				<strong style="display: block; font-size: 14px; margin-bottom: 10px;">站点栏目导航</strong>
-				<nav class="about-quick-links" aria-label="快捷入口">
-					<a href="/software/"><span>全部 AI 项目</span><span>→</span></a>
-					<a href="/posts/"><span>全部文章与手记</span><span>→</span></a>
-					<a href="/archive/"><span>时间归档</span><span>→</span></a>
-					<a href="/tags/"><span>标签索引</span><span>→</span></a>
-					<a href="https://github.com/xxkingstuggle/blog" target="_blank" rel="noopener noreferrer"><span>本站开源仓库</span><span>↗</span></a>
-				</nav>
 			</div>
 		</aside>
 	</section>

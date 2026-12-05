@@ -437,31 +437,6 @@ function initLiquidMotion(): void {
 		{ passive: true }
 	);
 
-	// Homepage gallery category filter ([data-gallery-filter])
-	const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-gallery-filter]');
-	const galleryItems = document.querySelectorAll<HTMLElement>('#home-gallery [data-gallery-kind]');
-	const liveCount = document.getElementById('gallery-live-count');
-
-	if (filterButtons.length > 0 && galleryItems.length > 0) {
-		filterButtons.forEach((btn) => {
-			btn.addEventListener('click', () => {
-				const filter = btn.dataset.galleryFilter ?? 'all';
-				filterButtons.forEach((b) =>
-					b.setAttribute('aria-pressed', String(b === btn))
-				);
-				let count = 0;
-				galleryItems.forEach((item) => {
-					const match = filter === 'all' || item.dataset.galleryKind === filter;
-					item.hidden = !match;
-					if (match) count++;
-				});
-				if (liveCount) {
-					liveCount.textContent = `正在展示 ${count} 项内容`;
-				}
-			});
-		});
-	}
-
 	// Software Launch multi-view optical stage tabs ([data-stage-tab])
 	const stageTabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-stage-tab]'));
 	const stagePanes = Array.from(document.querySelectorAll<HTMLElement>('[data-stage-pane]'));

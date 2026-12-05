@@ -3,13 +3,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import GalleryCard from '../../components/GalleryCard.astro';
 import { PUBLIC_SOFTWARE_PRODUCTS, PUBLIC_WORKBENCH_PROJECTS } from '../../lib/software';
 ---
-<BaseLayout title="AI 项目" description="Xin 的模型路由观测工具、网关插件和 Agent 工作流项目。">
+<BaseLayout title="项目" description="Xin 的售后分流评测、模型路由核对和思考方法插件。">
   <header class="shell gallery-hero">
     <div class="gallery-hero-topline"><span>MYZJX / PROJECTS</span><span class="gallery-status-light">AI 应用 · 工程工具</span></div>
     <h1>AI 应用与工程工具</h1>
-    <p class="gallery-hero-description">从售后分流评测，到模型路由、网关接入与 Agent 交接。</p>
-    <div class="gallery-hero-links"><a href="/workbench/ecom-rag-triage/">体验 ShopOps Guard 评测回放 ↗</a></div>
-    <div class="gallery-hero-bottom"><div class="gallery-hero-links"><a href="#software-gallery">浏览器扩展与 Codex 插件 ({PUBLIC_SOFTWARE_PRODUCTS.length}) ↘</a><a href="#workbench-gallery">网关与 Agent 工程 ({PUBLIC_WORKBENCH_PROJECTS.length}) ↘</a><a href="/posts/">全部工程手记 ↗</a></div></div>
+    <p class="gallery-hero-description">三个项目，分别用于售后分流评测、模型路由核对和按需选择思考方法。</p>
+    <div class="gallery-hero-bottom"><div class="gallery-hero-links"><a href="#workbench-gallery">售后分流评测 ↘</a><a href="#software-gallery">扩展与插件 ↘</a><a href="/posts/">实践手记 ↗</a></div></div>
     <div class="gallery-index-rule"></div>
   </header>
   <section class="shell gallery-section" id="software-gallery">
@@ -27,12 +26,12 @@ import { PUBLIC_SOFTWARE_PRODUCTS, PUBLIC_WORKBENCH_PROJECTS } from '../../lib/s
     </div>
   </section>
   <section class="shell gallery-section" id="workbench-gallery">
-    <div class="gallery-section-heading"><h2>网关与 Agent 工程</h2><small>模型渠道接入、本地工作区规约和跨会话交接</small></div>
+    <div class="gallery-section-heading"><h2>售后分流评测</h2><small>离线评测与回放</small></div>
     <div class="gallery-grid">
       {PUBLIC_WORKBENCH_PROJECTS.map((project,index)=>(
         <div class="gallery-item" data-reveal>
           <GalleryCard href={project.href} title={project.name} description={project.summary}
-            category="网关与 Agent 工程" meta={project.status} tone="project"
+            category="离线评测" meta={project.status} tone="project"
             index={index+PUBLIC_SOFTWARE_PRODUCTS.length} />
         </div>
       ))}

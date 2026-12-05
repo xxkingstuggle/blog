@@ -1,7 +1,7 @@
 export const siteConfig = {
 	name: 'MYZJX',
-	brandTitle: 'Xin · AI 应用交付与工作流',
-	description: 'Xin 的项目与手记：B2B2C AI 应用交付、多模型网关、模型路由观测与 Agent 工作流。',
+	brandTitle: 'Xin · 项目与实践',
+	description: 'Xin 的项目与手记：B2B2C 教育业务产品交付、AI 应用评测和工程工具。',
 	author: 'Xin',
 	url: 'https://myzjx.com',
 	social: {

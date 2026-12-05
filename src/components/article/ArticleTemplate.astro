@@ -6,7 +6,6 @@ import { getSoftwareByArticleSlug } from '../../lib/software';
 import ArticleRail from './ArticleRail.astro';
 import MobileToc from './MobileToc.astro';
 import NextArticle from './NextArticle.astro';
-import CommentsPanel from './CommentsPanel.astro';
 
 interface HeadingItem {
 	depth: number;
@@ -66,7 +65,7 @@ const hasToc = headings.some((h) => h.depth === 2 || h.depth === 3);
         <dt>相关标签</dt>
         <dd class="godly-detail-topics">
           {post.data.tags.length > 0
-            ? post.data.tags.map((tag) => <a href={'/tags/' + encodeURIComponent(tag) + '/'}>{tag}</a>)
+            ? post.data.tags.map((tag) => <span class="article-tag-item">{tag}</span>)
             : <span>手记</span>}
         </dd>
       </div>
@@ -103,12 +102,18 @@ const hasToc = headings.some((h) => h.depth === 2 || h.depth === 3);
 		<div class="article-prose">
 			<slot />
 		</div>
-		<CommentsPanel post={post} />
 		{(prevPost || nextPost) && <NextArticle prevPost={prevPost} post={nextPost} />}
 	</article>
 
 	{hasToc && <ArticleRail headings={headings} />}
 </div>
+
+<style>
+	.article-tag-item {
+		color: var(--text-secondary);
+		font-size: 12.5px;
+	}
+</style>
 
 <script>
 	import '../../scripts/reading-progress';

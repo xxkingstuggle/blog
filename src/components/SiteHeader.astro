@@ -7,26 +7,17 @@ import { getListedPosts } from '../lib/posts';
 const path = Astro.url.pathname;
 const isHome = path === '/';
 const isWork = /^\/(software|workbench)(\/|$)/.test(path);
-const isPosts = path.startsWith('/posts') || path.startsWith('/tags') || path.startsWith('/archive');
+const isPosts = path.startsWith('/posts');
 const isAbout = path.startsWith('/about') || path.startsWith('/now') || path.startsWith('/uses');
-const isArchive = path.startsWith('/archive');
-const isTags = path.startsWith('/tags');
-const isLinks = path.startsWith('/links');
 
 const projectCount = PUBLIC_SOFTWARE_PRODUCTS.length + PUBLIC_WORKBENCH_PROJECTS.length;
 const postCount = (await getListedPosts()).length;
 
 const items = [
   { href: '/', label: '首页', icon: 'home', current: isHome, badge: undefined },
-  { href: '/software/', label: 'AI 项目', icon: 'grid', current: isWork, badge: String(projectCount) },
-  { href: '/posts/', label: '工程手记', icon: 'journal', current: isPosts && !isArchive && !isTags, badge: String(postCount) },
-  { href: '/about/', label: '关于 Xin', icon: 'person', current: isAbout, badge: undefined },
-] as const;
-
-const collections = [
-  { href: '/archive/', label: '时间归档', icon: 'archive', current: isArchive },
-  { href: '/tags/', label: '文章标签', icon: 'tag', current: isTags },
-  { href: '/links/', label: '友链收藏', icon: 'links', current: isLinks },
+  { href: '/software/', label: '项目', icon: 'grid', current: isWork, badge: String(projectCount) },
+  { href: '/posts/', label: '文章', icon: 'journal', current: isPosts, badge: String(postCount) },
+  { href: '/about/', label: '关于', icon: 'person', current: isAbout, badge: undefined },
 ] as const;
 ---
 <header class="site-header studio-side-rail" id="site-header">
@@ -59,34 +50,11 @@ const collections = [
       ))}
     </nav>
 
-    <div class="studio-rail-divider" aria-hidden="true"></div>
-
-    <div class="studio-rail-section-label">
-      <span>INDEX</span>
-      <span>02</span>
-    </div>
-    <nav class="studio-secondary-nav" data-liquid-nav aria-label="内容索引">
-      <span class="liquid-nav-pill" aria-hidden="true"></span>
-      {collections.map((item) => (
-        <a href={item.href} aria-current={item.current ? 'page' : undefined}>
-          <span class="studio-nav-icon"><NavIcon name={item.icon} /></span>
-          <span class="studio-nav-label">{item.label}</span>
-        </a>
-      ))}
-    </nav>
-
     <div class="studio-rail-spacer"></div>
   </div>
 
   <div class="studio-rail-bottom">
     <ThemeSwitcher />
-    <div class="studio-rail-footer-actions">
-      <a href="/admin/apps/" class="studio-admin-access">
-        <NavIcon name="lock" size={15} />
-        <span>私人应用中心</span>
-        <span class="studio-admin-arrow" aria-hidden="true">↗</span>
-      </a>
-    </div>
   </div>
 </header>
 
@@ -94,19 +62,15 @@ const collections = [
   <a class="studio-dock-brand" href="/" aria-label="MYZJX 首页">MYZJX<span>.</span></a>
   <div class="studio-dock-links" data-liquid-nav>
     <span class="liquid-nav-pill" aria-hidden="true"></span>
-    <a href="/" aria-current={isHome ? 'page' : undefined}>精选</a>
-    <a href="/software/" aria-current={isWork ? 'page' : undefined}>作品</a>
+    <a href="/" aria-current={isHome ? 'page' : undefined}>首页</a>
+    <a href="/software/" aria-current={isWork ? 'page' : undefined}>项目</a>
     <a href="/posts/" aria-current={isPosts ? 'page' : undefined}>文章</a>
   </div>
   <details class="studio-dock-menu">
     <summary>菜单 <span aria-hidden="true">⌄</span></summary>
     <div class="studio-dock-panel">
       <nav aria-label="手机端更多导航">
-        <a href="/about/"><NavIcon name="person" /> 关于 Xin</a>
-        <a href="/archive/"><NavIcon name="archive" /> 时间归档</a>
-        <a href="/tags/"><NavIcon name="tag" /> 文章标签</a>
-        <a href="/links/"><NavIcon name="links" /> 友链收藏</a>
-        <a href="/admin/apps/"><NavIcon name="lock" /> 私人应用中心</a>
+        <a href="/about/" aria-current={isAbout ? 'page' : undefined}><NavIcon name="person" /> 关于</a>
       </nav>
       <div class="studio-dock-panel-appearance"><span>主题</span><ThemeSwitcher /></div>
     </div>
