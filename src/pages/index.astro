@@ -31,7 +31,7 @@ const coverPreview = PUBLIC_SOFTWARE_PRODUCTS[0].screenshot;
       {PUBLIC_WORKBENCH_PROJECTS.map((project, index) => (
         <div class="gallery-item" data-reveal>
           <GalleryCard href={project.href} title={project.name} description={project.summary}
-            category="离线评测" meta={project.status} tone="project" index={index} />
+            category="离线评测" meta={project.status} tone="project" index={index} ctaLabel="查看回放" />
         </div>
       ))}
       {PUBLIC_SOFTWARE_PRODUCTS.map((product, index) => (

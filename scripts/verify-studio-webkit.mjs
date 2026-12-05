@@ -54,6 +54,7 @@ async function run(){
   assert.deepEqual(await projectCards
     .evaluateAll(cards => cards.map(card => card.getAttribute('href'))),
   [...publicWorkbenchPaths, ...publicSoftwarePaths], 'home shows only curated projects');
+  assert.equal(await projectCards.locator('.gallery-editorial-read').textContent(), '查看回放 →');
   const articleHrefs = await writingCards.evaluateAll(cards => cards.map(card => card.getAttribute('href')));
   assert.deepEqual([...articleHrefs].sort(), [...publicArticlePaths].sort());
   const homeHrefs = await gallery.locator('.gallery-card').evaluateAll(cards => cards.map(card => card.getAttribute('href')));
@@ -209,6 +210,7 @@ async function run(){
     publicSoftwarePaths.length);
   assert.deepEqual(await desktop.locator('#workbench-gallery .gallery-card')
     .evaluateAll(cards => cards.map(card => card.getAttribute('href'))), publicWorkbenchPaths);
+  assert.equal(await desktop.locator('#workbench-gallery .gallery-editorial-read').textContent(), '查看回放 →');
   await desktop.goto(origin + '/', { waitUntil: 'networkidle' });
 
   // Verify Native App Icon Showcase Stages & Pure Paper Editorial Cards

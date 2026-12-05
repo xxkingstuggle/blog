@@ -18,9 +18,10 @@ interface Props {
   tone?: 'tool' | 'thinking' | 'project' | 'update';
   index?: number;
   transitionKey?: string;
+  ctaLabel?: string;
 }
 
-const { href, title, description, category, meta, image, icon, appSlug, platformTag, badge, video, videoPoster, tone = 'project', index = 0, transitionKey } = Astro.props;
+const { href, title, description, category, meta, image, icon, appSlug, platformTag, badge, video, videoPoster, tone = 'project', index = 0, transitionKey, ctaLabel = '阅读全文' } = Astro.props;
 const isMotion = Boolean(video && videoPoster);
 const isIconStage = Boolean(icon) && !image && !isMotion;
 const hasVisual = Boolean(image) || isMotion || isIconStage;
@@ -155,7 +156,7 @@ const metaLine = [category, meta].filter(Boolean).join(' · ');
       <p class="gallery-editorial-desc">{description}</p>
       <div class="gallery-editorial-foot">
         <span class="gallery-card-meta">{meta || category}</span>
-        <span class="gallery-editorial-read">阅读全文 →</span>
+        <span class="gallery-editorial-read">{ctaLabel} →</span>
       </div>
     </div>
   )}
