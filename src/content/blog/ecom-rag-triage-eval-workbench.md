@@ -4,7 +4,7 @@ pubDate: 2026-12-02
 description: 用 24 条合成工单对比两版检索与安全规则，并保留评测分歧。
 kind: project
 draft: false
-listed: true
+listed: false
 tags: [AI 应用, 评测, 工作流]
 ---
 

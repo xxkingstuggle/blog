@@ -3,36 +3,71 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import GalleryCard from '../../components/GalleryCard.astro';
 import { PUBLIC_SOFTWARE_PRODUCTS, PUBLIC_WORKBENCH_PROJECTS } from '../../lib/software';
 ---
-<BaseLayout title="项目" description="Xin 的售后分流评测、模型路由核对和思考方法插件。">
-  <header class="shell gallery-hero">
-    <div class="gallery-hero-topline"><span>MYZJX / PROJECTS</span><span class="gallery-status-light">AI 应用 · 工程工具</span></div>
-    <h1>AI 应用与工程工具</h1>
-    <p class="gallery-hero-description">三个项目，分别用于售后分流评测、模型路由核对和按需选择思考方法。</p>
-    <div class="gallery-hero-bottom"><div class="gallery-hero-links"><a href="#workbench-gallery">售后分流评测 ↘</a><a href="#software-gallery">扩展与插件 ↘</a><a href="/posts/">实践手记 ↗</a></div></div>
+<BaseLayout title="工程交付与开源软件" description="Xin 的核心业务交付架构、大模型高可用路由网关与跨端系统发行版。">
+  <header class="shell gallery-hero" data-reveal>
+    <div class="gallery-hero-topline">
+      <span>MYZJX / DELIVERY &amp; RELEASES</span>
+      <span class="gallery-status-light">业务系统交付 · AI 网关 · 跨端工具</span>
+    </div>
+    <h1>工程交付与开源软件</h1>
+    <p class="gallery-hero-description">
+      集中呈现百店级教育 SaaS 业务重构、15+ 渠道大模型高可用 API 网关、单域名全栈云端架构，以及已公开发布安装包的跨端系统与工作流工具。
+    </p>
+    <div class="gallery-hero-bottom">
+      <div class="gallery-hero-links">
+        <a href="#workbench-gallery">业务交付与系统架构 ↘</a>
+        <a href="#software-gallery">跨端系统与开源工具 ↘</a>
+        <a href="/posts/">全部实战复盘 ↗</a>
+      </div>
+    </div>
     <div class="gallery-index-rule"></div>
   </header>
-  <section class="shell gallery-section" id="software-gallery">
-    <div class="gallery-section-heading"><h2>浏览器扩展与 Codex 插件</h2><small>模型路由观测与思考方法选择</small></div>
+
+  <section class="shell gallery-section" id="workbench-gallery">
+    <div class="gallery-section-heading">
+      <h2>核心业务交付与系统架构</h2>
+      <small>B2B2C 生产平台交付 · 高可用大模型网关 · 全栈并发状态同步</small>
+    </div>
     <div class="gallery-grid">
-      {PUBLIC_SOFTWARE_PRODUCTS.map((product,index)=>(
+      {PUBLIC_WORKBENCH_PROJECTS.map((project, index) => (
         <div class="gallery-item" data-reveal>
-          <GalleryCard href={'/software/'+product.slug+'/'} title={product.name}
-            description={product.tagline} category={product.category}
-            meta={product.statusBadge} tone="tool" index={index}
-            icon={product.icon} appSlug={product.slug} platformTag={product.platformsLabel} badge={product.latestVersion}
-            transitionKey={'work-'+product.slug} />
+          <GalleryCard
+            href={project.href}
+            title={project.name}
+            description={project.summary}
+            category={project.category}
+            meta={project.status}
+            tone="project"
+            index={index}
+            ctaLabel={project.ctaLabel}
+          />
         </div>
       ))}
     </div>
   </section>
-  <section class="shell gallery-section" id="workbench-gallery">
-    <div class="gallery-section-heading"><h2>售后分流评测</h2><small>离线评测与回放</small></div>
+
+  <section class="shell gallery-section" id="software-gallery">
+    <div class="gallery-section-heading">
+      <h2>跨端系统与开源工具发行版</h2>
+      <small>USB LinkMic 双端系统领衔 · 附带 SHA-256 校验与自动化测试门禁</small>
+    </div>
     <div class="gallery-grid">
-      {PUBLIC_WORKBENCH_PROJECTS.map((project,index)=>(
+      {PUBLIC_SOFTWARE_PRODUCTS.map((product, index) => (
         <div class="gallery-item" data-reveal>
-          <GalleryCard href={project.href} title={project.name} description={project.summary}
-            category="离线评测" meta={project.status} tone="project"
-            index={index+PUBLIC_SOFTWARE_PRODUCTS.length} ctaLabel="查看回放" />
+          <GalleryCard
+            href={'/software/' + product.slug + '/'}
+            title={product.name}
+            description={product.tagline}
+            category={product.category}
+            meta={product.statusBadge}
+            tone="tool"
+            index={index}
+            icon={product.icon}
+            appSlug={product.slug}
+            platformTag={product.platformsLabel}
+            badge={product.latestVersion}
+            transitionKey={'work-' + product.slug}
+          />
         </div>
       ))}
     </div>

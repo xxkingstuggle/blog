@@ -1,22 +1,27 @@
 ---
-import { getListedPosts } from '../../lib/posts';
+import { getPublishedPosts, getAdjacentListedPosts } from '../../lib/posts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArticleTemplate from '../../components/article/ArticleTemplate.astro';
 import FeatureTemplate from '../../components/article/FeatureTemplate.astro';
 import { render } from 'astro:content';
 
 export async function getStaticPaths() {
-	const posts = await getListedPosts();
-	return posts.map((post, index) => {
-		return {
-			params: { slug: post.id },
-			props: {
-				post,
-				prevPost: posts[index - 1] ?? null,
-				nextPost: posts[index + 1] ?? null,
-			},
-		};
-	});
+	const posts = await getPublishedPosts();
+	return Promise.all(
+		posts.map(async (post) => {
+			const { newerPost, olderPost } = post.data.listed === false
+				? { newerPost: null, olderPost: null }
+				: await getAdjacentListedPosts(post);
+			return {
+				params: { slug: post.id },
+				props: {
+					post,
+					prevPost: newerPost,
+					nextPost: olderPost,
+				},
+			};
+		})
+	);
 }
 
 const { post, prevPost, nextPost } = Astro.props;

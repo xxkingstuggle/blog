@@ -28,7 +28,6 @@ export async function GET() {
 	const entries: Array<{ path: string; lastmod: string }> = [
 		{ path: '/', lastmod: latestPostDate },
 		{ path: '/software/', lastmod: latestPostDate },
-		{ path: '/workbench/ecom-rag-triage/', lastmod: latestPostDate },
 		{ path: '/posts/', lastmod: latestPostDate },
 		{ path: '/about/', lastmod: latestPostDate },
 		...PUBLIC_SOFTWARE_PRODUCTS.map((product) => ({

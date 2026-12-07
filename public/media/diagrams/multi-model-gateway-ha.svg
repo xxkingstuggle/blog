@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="15+ 渠道大模型高可用 API 路由网关与自动回滚架构图">
+  <rect width="1280" height="720" rx="20" fill="#F8F5EE"/>
+  <rect x="28" y="28" width="1224" height="664" rx="16" fill="#FFFFFF" stroke="#E2DDD2" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="64" y="78" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" fill="#6B665C" letter-spacing="1.5">MULTI-CHANNEL LLM API GATEWAY · DOCKER / ORBSTACK HA OPS</text>
+  <text x="64" y="118" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#181816">15+ 模型渠道高可用路由网关、协议清洗与冒烟回滚体系</text>
+  <line x1="64" y1="142" x2="1216" y2="142" stroke="#EAE5DB" stroke-width="2"/>
+
+  <!-- Left: Clients -->
+  <rect x="64" y="176" width="236" height="316" rx="14" fill="#FAF8F3" stroke="#DFD9CC" stroke-width="1.5"/>
+  <text x="88" y="212" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#4A463F">CLIENTS · 统一协议入口</text>
+  <rect x="88" y="232" width="188" height="66" rx="10" fill="#1F3A52"/>
+  <text x="182" y="262" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">Agent 研发终端</text>
+  <text x="182" y="284" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" fill="#B8D2E8">Codex / Claude Code</text>
+
+  <rect x="88" y="314" width="188" height="66" rx="10" fill="#2B5B4E"/>
+  <text x="182" y="344" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">OpenAI 协议客户端</text>
+  <text x="182" y="366" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" fill="#BEE5D9">Responses / Chat SSE</text>
+
+  <rect x="88" y="396" width="188" height="66" rx="10" fill="#3C4252"/>
+  <text x="182" y="426" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">自动化巡检脚本</text>
+  <text x="182" y="448" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12" fill="#CBD2E1">Anthropic / REST API</text>
+
+  <!-- Arrow 1 -->
+  <path d="M302 334h48" stroke="#5A554C" stroke-width="3" fill="none"/>
+  <polygon points="358,334 346,327 346,341" fill="#5A554C"/>
+
+  <!-- Center: Gateway Core -->
+  <rect x="364" y="176" width="504" height="316" rx="14" fill="#F4F7FA" stroke="#C5D3E0" stroke-width="2"/>
+  <text x="392" y="212" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#1F3A52">GATEWAY CORE · 路由控制、协议清洗与故障隔离层</text>
+
+  <rect x="392" y="230" width="448" height="72" rx="10" fill="#FFFFFF" stroke="#D0DCE8" stroke-width="1.5"/>
+  <text x="414" y="258" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" fill="#181816">1. 路由分组与 95% 配额水位自动熔断</text>
+  <text x="414" y="284" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13.5" fill="#4A463F">多账号池并发隔离 · 触及 95% 水位提前摘除止损 · 429 冷却切流</text>
+
+  <rect x="392" y="314" width="448" height="72" rx="10" fill="#FFFFFF" stroke="#D0DCE8" stroke-width="1.5"/>
+  <text x="414" y="342" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" fill="#181816">2. 协议参数兼容清洗与错误分类拦截</text>
+  <text x="414" y="368" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13.5" fill="#4A463F">按渠道映射/剥离 reasoning_effort 防 500 死循环重试 · OAuth 续期互斥</text>
+
+  <rect x="392" y="398" width="448" height="72" rx="10" fill="#FFFFFF" stroke="#D0DCE8" stroke-width="1.5"/>
+  <text x="414" y="426" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="16" font-weight="700" fill="#181816">3. SSE 流式保活与「HTTP 200 静默降模」探针拦截</text>
+  <text x="414" y="452" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13.5" fill="#4A463F">监控长连接流式截断 · 真实推理探针核验响应模型特征，隔离降级渠道</text>
+
+  <!-- Arrow 2 -->
+  <path d="M870 334h48" stroke="#5A554C" stroke-width="3" fill="none"/>
+  <polygon points="926,334 914,327 914,341" fill="#5A554C"/>
+
+  <!-- Right: Upstream Pool -->
+  <rect x="932" y="176" width="284" height="316" rx="14" fill="#FAF8F3" stroke="#DFD9CC" stroke-width="1.5"/>
+  <text x="956" y="212" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#4A463F">UPSTREAM · 15+ 渠道池</text>
+  <rect x="956" y="232" width="236" height="66" rx="10" fill="#FFFFFF" stroke="#D6CFC2" stroke-width="1.5"/>
+  <text x="976" y="260" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15.5" font-weight="700" fill="#181816">主力高阶推理渠道组</text>
+  <text x="976" y="284" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#5A554C">OAuth / API Key 负载均衡池</text>
+
+  <rect x="956" y="314" width="236" height="66" rx="10" fill="#FFFFFF" stroke="#D6CFC2" stroke-width="1.5"/>
+  <text x="976" y="342" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15.5" font-weight="700" fill="#181816">异构兼容协议渠道组</text>
+  <text x="976" y="366" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#5A554C">独立适配器隔离协议差异</text>
+
+  <rect x="956" y="396" width="236" height="66" rx="10" fill="#F3EFE6" stroke="#D6CFC2" stroke-width="1.5"/>
+  <text x="976" y="424" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15.5" font-weight="700" fill="#8A4224">热备兜底与冷却恢复池</text>
+  <text x="976" y="448" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="13" fill="#5A554C">异常自动摘除 · 探针绿灯归队</text>
+
+  <!-- Bottom Bar: Zero-Downtime Upgrade & Rollback Pipeline -->
+  <rect x="64" y="520" width="1152" height="140" rx="14" fill="#1B222C"/>
+  <text x="92" y="556" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#8AB8E6">ZERO-DOWNTIME UPGRADE &amp; AUTO-ROLLBACK · 平滑升级与秒级回滚流水线（Python / Shell）</text>
+
+  <rect x="92" y="576" width="246" height="60" rx="10" fill="#283240"/>
+  <text x="215" y="603" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">01 凭据与配置加密备份</text>
+  <text x="215" y="625" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#AAB6C5">快照留档运行态配置与镜像摘要</text>
+
+  <path d="M342 606h24" stroke="#8AB8E6" stroke-width="2.5"/><polygon points="372,606 362,600 362,612" fill="#8AB8E6"/>
+
+  <rect x="378" y="576" width="256" height="60" rx="10" fill="#283240"/>
+  <text x="506" y="603" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">02 SHA-256 校验隔离构建</text>
+  <text x="506" y="625" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#AAB6C5">核验制品哈希与锁死管理面板摘要</text>
+
+  <path d="M638 606h24" stroke="#8AB8E6" stroke-width="2.5"/><polygon points="668,606 658,600 658,612" fill="#8AB8E6"/>
+
+  <rect x="674" y="576" width="268" height="60" rx="10" fill="#283240"/>
+  <text x="808" y="603" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">03 /v1/models 与流式冒烟探针</text>
+  <text x="808" y="625" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#AAB6C5">验证模型枚举与真实推理首包流</text>
+
+  <path d="M946 606h24" stroke="#8AB8E6" stroke-width="2.5"/><polygon points="976,606 966,600 966,612" fill="#8AB8E6"/>
+
+  <rect x="982" y="576" width="206" height="60" rx="10" fill="#2B5B4E"/>
+  <text x="1085" y="603" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">04 切流生效 / 异常回滚</text>
+  <text x="1085" y="625" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="12.5" fill="#CDECE2">探针失败自动切回上一稳定版</text>
+</svg>

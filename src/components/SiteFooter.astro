@@ -1,24 +1,38 @@
 ---
-import { PUBLIC_SOFTWARE_PRODUCTS, PUBLIC_WORKBENCH_PROJECTS } from '../lib/software';
+import { PUBLIC_SOFTWARE_PRODUCTS } from '../lib/software';
 import { siteConfig } from '../config';
+
+const footerCases = [
+  { label: '百店级教育 SaaS 交付', href: '/posts/b2b2c-ai-edtech-product-practice/' },
+  { label: '15+ 渠道大模型路由网关', href: '/posts/multi-model-gateway-agent-ops/' },
+  { label: '单域名全栈云端架构', href: '/posts/single-domain-private-digital-space/' },
+];
 ---
 <footer class="site-footer studio-footer">
   <div class="shell studio-footer-top">
     <div class="studio-footer-intro">
       <span class="studio-footer-kicker">XIN · MYZJX.COM</span>
-      <h2>从实际业务出发，把 AI 应用交付跑通。</h2>
-      <p>做过 B2B2C 教育产品交付，也写多模型网关和 Agent 工作流的工程笔记。</p>
-      <a href="/about/#contact" class="studio-footer-contact">关于与联系 <span aria-hidden="true">↗</span></a>
+      <h2>把复杂业务规则与多模型 AI，落地成稳定可验收的交付闭环。</h2>
+      <p>覆盖 100+ 合作校区 B2B2C SaaS 项目交付、15+ 渠道大模型高可用 API 网关运维与跨端系统工程。</p>
+      <a href="/about/#contact" class="studio-footer-contact">履历与联系 <span aria-hidden="true">↗</span></a>
     </div>
     <div class="studio-footer-link-groups">
-      <nav aria-label="作品导航">
-        <h3>PROJECTS</h3>
-        <a href="/software/">全部项目</a>
-        {PUBLIC_SOFTWARE_PRODUCTS.map((product) => <a href={`/software/${product.slug}/`}>{product.name}</a>)}
-        {PUBLIC_WORKBENCH_PROJECTS.map((project) => <a href={project.href}>{project.name}</a>)}
+      <nav aria-label="核心交付导航">
+        <h3>DELIVERY</h3>
+        <a href="/software/">全部项目总览</a>
+        {footerCases.map((item) => <a href={item.href}>{item.label}</a>)}
       </nav>
-      <nav aria-label="文章导航"><h3>NOTES</h3><a href="/posts/">全部手记</a><a href="/rss.xml">RSS</a></nav>
-      <nav aria-label="网站导航"><h3>CONNECT</h3><a href="/about/">关于 Xin</a><a href={siteConfig.social.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+      <nav aria-label="开源软件与复盘">
+        <h3>RELEASES</h3>
+        {PUBLIC_SOFTWARE_PRODUCTS.map((product) => <a href={`/software/${product.slug}/`}>{product.name}</a>)}
+        <a href="/posts/">全部实战复盘</a>
+        <a href="/rss.xml">RSS 订阅</a>
+      </nav>
+      <nav aria-label="网站导航">
+        <h3>PROFILE</h3>
+        <a href="/about/">关于 Xin</a>
+        <a href={siteConfig.social.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
     </div>
   </div>
   <div class="shell studio-footer-wordmark" aria-hidden="true">MYZJX<span>.</span></div>

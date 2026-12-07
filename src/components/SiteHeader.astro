@@ -16,7 +16,7 @@ const postCount = (await getListedPosts()).length;
 const items = [
   { href: '/', label: '首页', icon: 'home', current: isHome, badge: undefined },
   { href: '/software/', label: '项目', icon: 'grid', current: isWork, badge: String(projectCount) },
-  { href: '/posts/', label: '文章', icon: 'journal', current: isPosts, badge: String(postCount) },
+  { href: '/posts/', label: '复盘', icon: 'journal', current: isPosts, badge: String(postCount) },
   { href: '/about/', label: '关于', icon: 'person', current: isAbout, badge: undefined },
 ] as const;
 ---
@@ -28,7 +28,7 @@ const items = [
         <span class="studio-brand-wordmark">MYZJX<span>.</span></span>
         <span class="studio-brand-status">
           <span class="studio-status-dot" aria-hidden="true"></span>
-          <span>AI 应用交付与工作流</span>
+          <span>SaaS 交付 · AI 网关工程</span>
         </span>
       </span>
     </a>
@@ -36,7 +36,7 @@ const items = [
 
   <div class="studio-rail-content">
     <div class="studio-rail-section-label">
-      <span>WORKSPACE</span>
+      <span>PORTFOLIO</span>
       <span>01</span>
     </div>
     <nav class="studio-primary-nav" data-liquid-nav aria-label="主导航">
@@ -64,7 +64,7 @@ const items = [
     <span class="liquid-nav-pill" aria-hidden="true"></span>
     <a href="/" aria-current={isHome ? 'page' : undefined}>首页</a>
     <a href="/software/" aria-current={isWork ? 'page' : undefined}>项目</a>
-    <a href="/posts/" aria-current={isPosts ? 'page' : undefined}>文章</a>
+    <a href="/posts/" aria-current={isPosts ? 'page' : undefined}>复盘</a>
   </div>
   <details class="studio-dock-menu">
     <summary>菜单 <span aria-hidden="true">⌄</span></summary>

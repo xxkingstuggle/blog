@@ -5,55 +5,108 @@ import { siteConfig } from '../config';
 import { PUBLIC_SOFTWARE_PRODUCTS, PUBLIC_WORKBENCH_PROJECTS } from '../lib/software';
 ---
 
-<BaseLayout title="关于 Xin" description="Xin 的 B2B2C AI 应用交付、多模型网关与 Agent 工程实践。">
+<BaseLayout
+	title="关于 Xin"
+	description="Xin 的 B2B2C SaaS 项目交付、15+ 渠道大模型高可用 API 网关运维与跨端工程履历。"
+>
 	<header class="shell page-heading" data-reveal>
 		<div class="section-kicker">
 			<span class="kicker-dot" aria-hidden="true"></span>
-			<span>ABOUT XIN / 关于我</span>
+			<span>PROFILE &amp; CAPABILITIES / 关于与能力</span>
 		</div>
 		<h1>你好，我是 Xin</h1>
-		<p>做过面向多校区的 AI 教育平台产品与研发协作，也自己搭过多模型网关和 Agent 工作流。</p>
+		<p>
+			全日制计算机科学与技术本科。专注 B2B2C SaaS 业务交付与技术支持、多渠道大模型高可用 API 网关运维，以及规范驱动的 AI 协同工程落地。
+		</p>
 	</header>
 
 	<section class="shell about-layout">
 		<div class="article-prose about-prose">
-			<h2>B2B2C AI 应用交付</h2>
+			<h2>一、B2B2C 教育 SaaS 项目交付与技术支持</h2>
 			<p>
-				我在一个服务 100 多家合作校区、约 2000 名学生的 AI 自习平台跟进过产品与研发协作：拆解学币核账后台、画 Figma 原型，并排查约 300 条一线反馈。<a href="/posts/b2b2c-ai-edtech-product-practice/">交付复盘</a>记录了怎么把反馈变成研发能复现、能处理的问题。
+				在覆盖 <strong>100+ 合作校区、2,000+ 在读学员</strong>的多校区 AI 自习 B2B2C SaaS 平台中，负责一线技术支持、后台需求交付与运营数据核验：
 			</p>
-			<h2>AI 应用评测与工程工具</h2>
+			<ul>
+				<li>
+					<strong>故障分诊与抓包联调</strong>：统筹 100+ 校区交付群与内部运营支持，建立 P0–P2 分级响应台账，累计闭环 <strong>300+ 起</strong>线上异常与咨询；熟练使用 <code>Chrome DevTools (F12)</code> 抓取接口载荷、HTTP 状态码与业务报错日志，输出标准化复现报告推进研发修复并主导上线回归验收。
+				</li>
+				<li>
+					<strong>后台落地与交叉核账</strong>：拆解总部运营与校区教务双角色权限矩阵（后端 <code>campus_id</code> 强校验）及快照/流水分离口径，输出 Figma 交互原型与 UAT 清单推动<a href="/posts/b2b2c-ai-edtech-product-practice/">学币管理后台上线</a>；搭建网页批量数据采集与 Excel（<code>XLOOKUP</code> / <code>SUMIFS</code> / 透视表）交叉核账模板，核平跨期与套餐抵扣差额。
+				</li>
+				<li>
+					<strong>实施标准与培训赋能</strong>：编制 <strong>10+ 份</strong>系统初始化手册、高频故障自查 SOP 及教师实操培训视频，缩短新校区上线周期并压降重复人工咨询。
+				</li>
+			</ul>
+
+			<h2>二、大模型高可用 API 网关与自动化运维</h2>
 			<p>
-				<a href="/workbench/ecom-rag-triage/">ShopOps Guard</a> 是一个售后分流离线评测项目，可以查看评测回放。我也记录了<a href="/posts/multi-model-gateway-agent-ops/">本地多模型网关和独立渠道插件</a>的接入与维护。
+				基于 Docker / OrbStack 独立构建运维<a href="/posts/multi-model-gateway-agent-ops/">多渠道大模型统一路由网关</a>，聚合 OpenAI（<code>Responses</code> / <code>Chat</code>）与 Anthropic 兼容协议，集中纳管 <strong>15+ 模型渠道与多账号池</strong>：
 			</p>
+			<ul>
+				<li>
+					<strong>高可用路由治理</strong>：配置多凭证池并发隔离、<strong>95% 配额水位自动熔断止损</strong>与异常节点指数退避冷却切流。
+				</li>
+				<li>
+					<strong>深度协议排障</strong>：通过抓包与结构化日志攻克 OAuth 并发续期竞争（<code>401</code>）、限流风暴（<code>429</code>）、扩展参数（<code>reasoning_effort</code>）不兼容引发 <code>HTTP 500</code> 死循环重试及长连接 SSE 流截断，并设计真实推理探针拦截上游「<code>HTTP 200</code> 静默降级低阶模型」异常。
+				</li>
+				<li>
+					<strong>平滑升级与自动回滚</strong>：编写 Python / Shell 脚本串联「加密备份 → SHA-256 制品校验构建 → <code>/v1/models</code> 与流式推理冒烟验证 → 异常秒级自动回滚」，实现零中断升级。
+				</li>
+			</ul>
+
+			<h2>三、跨端工具工程与全栈系统交付</h2>
+			<ul>
+				<li>
+					<strong><a href="/software/usblinkmic/">USB LinkMic</a>（macOS × Android 跨端系统）</strong>：协同打通 Android 低延迟 PCM 音频流、ADB 转发、USB NCM 虚拟网卡与无 Root VPN 流量中继，交付内置运行时的双端安装包与脱敏日志台，针对热插拔重枚举、Doze 休眠等现场环境实测闭环 <strong>24 项异常恢复验收矩阵</strong>（宿主侧 115 项 Swift 单测全绿）。
+				</li>
+				<li>
+					<strong><a href="/posts/single-domain-private-digital-space/">myzjx.com 单域名全栈工作台</a></strong>：基于 Astro、Vercel 边缘代理与 Cloudflare Workers / D1 构建，落地 GitHub OAuth / CSRF 鉴权隔离、<code>expectedRevision</code> CAS 乐观锁并发冲突拦截及双端构建 SHA 一致性门禁。
+				</li>
+				<li>
+					<strong>效率插件与模块化工作流</strong>：设计发布 <a href="/software/thought-navigator/">思路导航 V3</a>（封装 25 类按需挂载 Agent Skill 防上下文污染）与 <a href="/software/route-lens/">Route Lens</a>（Chrome MV3 流式模型路由核验扩展，含 32 项自动化单测）。
+				</li>
+			</ul>
+
+			<h2>四、科班工程底座</h2>
 			<p>
-				<a href="/software/route-lens/">Route Lens</a> 帮助核对 ChatGPT 请求和响应中的模型路由；<a href="/software/thought-navigator/">思路导航 V3</a> 根据问题按需选择思考方法。
+				<strong>计算机科学与技术（全日制本科）</strong>。在校期间获院级 Java 程序设计竞赛二等奖、校级奖学金，毕业设计独立完成基于 Spring Boot + Vue + MySQL 的 B/S 业务管理系统。
 			</p>
 
-			<h2 id="contact">联系与订阅</h2>
+			<h2 id="contact">联系与开源主页</h2>
 			<p>
-				想讨论 AI 应用交付、模型接入或 Agent 工程，可以在 GitHub 联系我；新文章也会发布到 RSS。
+				欢迎交流 SaaS 实施交付、软件技术支持或企业 AI 应用落地实践，可通过 GitHub 查看各项目源码、发行产物与校验记录。
 			</p>
 			<div class="brand-hero-actions" style="margin-top: 20px;">
 				<a class="btn-primary" href={siteConfig.social.github} target="_blank" rel="noopener noreferrer">GitHub (@xxkingstuggle)</a>
+				<a class="btn-secondary" href="/software/">浏览全部交付项目</a>
 				<a class="btn-secondary" href="/rss.xml">RSS 订阅源</a>
 			</div>
 		</div>
 
-		<aside class="about-sidebar" aria-label="公开工具与快捷导航">
+		<aside class="about-sidebar" aria-label="核心交付与软件导航">
 			<div class="about-card">
-				<div class="section-kicker" style="margin-bottom: 10px;">
+				<div class="section-kicker" style="margin-bottom: 12px;">
 					<span class="kicker-dot" aria-hidden="true"></span>
-					<span>代表项目</span>
+					<span>核心业务交付与架构</span>
 				</div>
-				<div style="display: grid; gap: 14px;">
+				<div style="display: grid; gap: 12px;">
 					{PUBLIC_WORKBENCH_PROJECTS.map((project) => (
 						<a class="workbench-product-card" href={project.href}>
 							<div>
-								<strong style="display: block; font-size: 14.5px; color: var(--text);">{project.name}</strong>
-								<span style="display: block; font-size: 12px; color: var(--text-muted); margin-top: 2px;">{project.status}</span>
+								<strong style="display: block; font-size: 14px; line-height: 1.4; color: var(--text);">{project.name}</strong>
+								<span style="display: block; font-size: 12px; color: var(--text-muted); margin-top: 4px;">{project.status}</span>
 							</div>
 						</a>
 					))}
+				</div>
+			</div>
+
+			<div class="about-card">
+				<div class="section-kicker" style="margin-bottom: 12px;">
+					<span class="kicker-dot" aria-hidden="true"></span>
+					<span>开源软件发行版</span>
+				</div>
+				<div style="display: grid; gap: 12px;">
 					{PUBLIC_SOFTWARE_PRODUCTS.map((product) => (
 						<a class="workbench-product-card" href={`/software/${product.slug}/`} style="padding: 12px;">
 							<div class="workbench-app-icon" style="width: 44px; height: 44px;">
@@ -99,29 +152,11 @@ import { PUBLIC_SOFTWARE_PRODUCTS, PUBLIC_WORKBENCH_PROJECTS } from '../lib/soft
 		background: var(--surface);
 		border: 1px solid var(--line);
 	}
-	.about-quick-links {
-		display: grid;
-		gap: 8px;
-	}
-	.about-quick-links a {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		padding: 8px 10px;
-		border-radius: var(--radius-xs);
-		font-size: 13.5px;
-		color: var(--text-secondary);
-		background: var(--bg);
-	}
-	.about-quick-links a:hover {
-		color: var(--text);
-		background: var(--surface-subtle);
-	}
 	.workbench-product-card {
 		display: flex;
 		align-items: center;
 		gap: 12px;
-		padding: 12px;
+		padding: 12px 14px;
 		border-radius: 14px;
 		background: var(--bg);
 		border: 1px solid var(--line);

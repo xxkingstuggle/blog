@@ -587,6 +587,8 @@
 	font-size: 12px;
 	font-weight: 640;
 	color: var(--accent-contrast);
+	white-space: nowrap;
+	flex-shrink: 0;
 }
 
 @media (hover: hover) and (pointer: fine) {

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="myzjx.com 单域名边缘代理、Worker 鉴权与 D1 乐观锁架构图">
+  <rect width="1280" height="720" rx="20" fill="#F8F5EE"/>
+  <rect x="28" y="28" width="1224" height="664" rx="16" fill="#FFFFFF" stroke="#E2DDD2" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="64" y="78" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" fill="#6B665C" letter-spacing="1.5">SINGLE-DOMAIN FULL-STACK ARCHITECTURE · ASTRO + VERCEL + CLOUDFLARE WORKER / D1</text>
+  <text x="64" y="118" font-family="PingFang SC, Noto Sans CJK SC, Microsoft YaHei, sans-serif" font-size="28" font-weight="700" fill="#181816">单域名同源双空间隔离、D1 CAS 乐观锁并发控制与双端发布门禁</text>
+  <line x1="64" y1="142" x2="1216" y2="142" stroke="#EAE5DB" stroke-width="2"/>
+
+  <!-- Left Entry -->
+  <rect x="64" y="180" width="250" height="310" rx="14" fill="#1F3A52"/>
+  <text x="90" y="220" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13" font-weight="700" fill="#9AC2E4">EDGE ROUTER</text>
+  <text x="90" y="254" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" fill="#FFFFFF">https://myzjx.com</text>
+  <text x="90" y="286" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" fill="#D5E3F0">Vercel 边缘网关统一承载 HTTPS</text>
+  <rect x="90" y="312" width="198" height="72" rx="10" fill="#2B4B68"/>
+  <text x="106" y="340" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">公开路径直出 CDN</text>
+  <text x="106" y="366" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5" fill="#B8D2E8">/ · /software/* · /posts/*</text>
+  <rect x="90" y="398" width="198" height="72" rx="10" fill="#2B5B4E"/>
+  <text x="106" y="426" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">受控路径边缘重写</text>
+  <text x="106" y="452" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5" fill="#CBECE0">/admin/* · /api/admin/*</text>
+
+  <!-- Upper Branch: Static Public Shell -->
+  <path d="M316 266h64" stroke="#1F3A52" stroke-width="3"/>
+  <polygon points="388,266 376,259 376,273" fill="#1F3A52"/>
+  <rect x="394" y="180" width="822" height="122" rx="14" fill="#FAF8F3" stroke="#DFD9CC" stroke-width="1.5"/>
+  <text x="422" y="216" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" fill="#181816">公开静态内容层（Astro 零客户端冗余构建 + 静态 Shell 零私密数据边界）</text>
+  <text x="422" y="248" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14.5" fill="#4A463F">• 公开案例、软件发行页与媒体资源经边缘 CDN 高速分发；构建期强校验 JS 体积预算与重定向完整性</text>
+  <text x="422" y="276" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14.5" fill="#4A463F">• /admin-shell/* 仅含纯静态 UI 骨架，绝不打包任何私有草稿目录（__content.json 严格隔离于 Worker 侧）</text>
+
+  <!-- Lower Branch: Authenticated Worker + D1 -->
+  <path d="M316 420h64" stroke="#2B5B4E" stroke-width="3"/>
+  <polygon points="388,420 376,413 376,427" fill="#2B5B4E"/>
+  <rect x="394" y="324" width="390" height="166" rx="14" fill="#F2F7F5" stroke="#BDD6CD" stroke-width="2"/>
+  <text x="420" y="360" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17.5" font-weight="700" fill="#181816">Cloudflare Worker 安全网关</text>
+  <text x="420" y="390" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" fill="#374842">• GitHub OAuth 登录态 + HttpOnly 会话校验</text>
+  <text x="420" y="416" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" fill="#374842">• 写操作强制核验 Origin + X-CSRF-Token</text>
+  <text x="420" y="442" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" fill="#374842">• 128 KiB JSON 载荷上限 + 禁运行外部 HTML</text>
+  <text x="420" y="468" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5" font-weight="700" fill="#2B5B4E">requireAdmin() 前置拦截全部私有读写</text>
+
+  <path d="M786 407h42" stroke="#2B5B4E" stroke-width="3"/>
+  <polygon points="836,407 824,400 824,414" fill="#2B5B4E"/>
+
+  <rect x="842" y="324" width="374" height="166" rx="14" fill="#FAF8F3" stroke="#D6CFC2" stroke-width="2"/>
+  <text x="868" y="360" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="17.5" font-weight="700" fill="#181816">Cloudflare D1 乐观锁状态机</text>
+  <text x="868" y="390" font-family="ui-monospace, SFMono-Regular, monospace" font-size="12.5" fill="#8A4224">WHERE owner=? AND revision=?</text>
+  <text x="868" y="418" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" fill="#4A463F">• 版本失配返回 HTTP 409 防跨端静默覆盖</text>
+  <text x="868" y="444" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" fill="#4A463F">• D1.batch 原子写入主表 + 不可变历史快照</text>
+  <text x="868" y="470" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14" fill="#4A463F">• 前端自动落盘未同步草稿并支持历史回滚</text>
+
+  <!-- Bottom Release Gate -->
+  <rect x="64" y="520" width="1152" height="140" rx="14" fill="#1B222C"/>
+  <text x="92" y="556" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#8AB8E6">CI / CD RELEASE CONSISTENCY GATE · 双端构建 SHA 对齐发布门禁</text>
+  <text x="92" y="592" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="15.5" font-weight="600" fill="#FFFFFF">GitHub Actions 自动串联：npm run check → Worker 安全与路由单测 → Astro 生产构建 → D1 远端迁移 → Worker 部署</text>
+  <text x="92" y="626" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="14.5" fill="#AAB6C5">发布闭环硬门禁：verify-release.mjs 分别轮询核对 Vercel 与 Worker 的 /__build.json 提交 SHA 完全一致后才判定发布成功</text>
+</svg>

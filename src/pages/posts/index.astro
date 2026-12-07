@@ -6,40 +6,38 @@ import { getListedPosts, KIND_LABELS, formatDate, getReadingTime } from '../../l
 const posts = await getListedPosts();
 ---
 
-<BaseLayout title="开发手记" description="Xin 写软件时撞上的真问题、绕过的弯路，以及日常折腾工具的记录。">
+<BaseLayout title="实战架构与交付复盘" description="Xin 在 B2B2C SaaS 交付、多模型 API 高可用网关、跨端系统联调与全栈架构中的工程复盘。">
 	<header class="shell page-heading gallery-journal-heading" data-reveal>
 		<div class="section-kicker">
 			<span class="kicker-dot" aria-hidden="true"></span>
-			<span>NOTES &amp; JOURNAL / 开发手记</span>
+			<span>CASE STUDIES &amp; ENGINEERING / 实战复盘</span>
 		</div>
-		<h1>开发手记与踩坑记录</h1>
-		<p>记一下写软件时撞上的真问题、绕过的弯路，还有平时和 AI 搭档干活的一点体会。</p>
+		<h1>实战架构与交付复盘</h1>
+		<p>聚焦真实业务约束下的权限与账务重构、多渠道大模型网关排障、跨端硬件重枚举自愈及全栈并发状态控制。</p>
 	</header>
 
 	<section class="shell posts-section" aria-label="文章索引">
 		<p class="index-count">
-			共 {posts.length} 篇已发布文章
+			共 {posts.length} 篇深度实战复盘
 		</p>
 
 		<div id="posts-list" class="gallery-grid">
 			{posts.map((post, index) => (
-				<div
-					class="post-index-item gallery-item"
-				>
+				<div class="post-index-item gallery-item">
 					<GalleryCard
 						href={'/posts/' + post.id + '/'}
 						title={post.data.title}
 						description={post.data.description}
-						category={KIND_LABELS[post.data.kind]}
+						category={post.data.kicker ? post.data.kicker.split('·')[1]?.trim() ?? KIND_LABELS[post.data.kind] : KIND_LABELS[post.data.kind]}
 						tone={post.data.kind === 'thought' ? 'thinking' : post.data.kind}
 						meta={formatDate(post.data.pubDate) + ' · ' + getReadingTime(post.body)}
 						index={index}
 						transitionKey={'article-' + post.id}
+						ctaLabel="阅读完整复盘"
 					/>
 				</div>
 			))}
 		</div>
-
 	</section>
 </BaseLayout>
 

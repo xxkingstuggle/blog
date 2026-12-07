@@ -9,16 +9,23 @@ import { mkdirSync } from 'node:fs';
 import { webkit } from 'playwright';
 
 const origin='http://127.0.0.1:4373';
-const publicSoftwarePaths = ['/software/route-lens/', '/software/thought-navigator/'];
+const publicSoftwarePaths = [
+  '/software/usblinkmic/',
+  '/software/thought-navigator/',
+  '/software/route-lens/',
+];
 const publicWorkbenchPaths = [
-  '/workbench/ecom-rag-triage/'
+  '/posts/b2b2c-ai-edtech-product-practice/',
+  '/posts/multi-model-gateway-agent-ops/',
+  '/posts/single-domain-private-digital-space/',
 ];
 const publicArticlePaths = [
   '/posts/b2b2c-ai-edtech-product-practice/',
-  '/posts/ecom-rag-triage-eval-workbench/',
   '/posts/multi-model-gateway-agent-ops/',
+  '/posts/usblinkmic-v4-evolution/',
+  '/posts/single-domain-private-digital-space/',
+  '/posts/thought-navigator-v3/',
   '/posts/route-lens-chatgpt-routing-inspector/',
-  '/posts/thought-navigator-v3/'
 ];
 const server=spawn('npm',['run','preview','--','--host','127.0.0.1','--port','4373'],
   {stdio:['ignore','pipe','pipe'],detached:true,env:{...process.env,ASTRO_PREVIEW_BACKGROUND:'1'}});
@@ -48,18 +55,16 @@ async function run(){
   const gallery = desktop.locator('main');
   await gallery.locator('.gallery-card').first().waitFor();
   const projectCards = desktop.locator('section[aria-labelledby="projects-title"] .gallery-card');
-  const writingCards = desktop.locator('section[aria-labelledby="notes-title"] .gallery-card');
-  const writingCount = await writingCards.count();
-  assert.equal(writingCount, 5, 'home lists five practice articles');
+  const softwareCards = desktop.locator('section[aria-labelledby="software-title"] .gallery-card');
   assert.deepEqual(await projectCards
     .evaluateAll(cards => cards.map(card => card.getAttribute('href'))),
-  [...publicWorkbenchPaths, ...publicSoftwarePaths], 'home shows only curated projects');
-  assert.equal(await projectCards.locator('.gallery-editorial-read').textContent(), '查看回放 →');
-  const articleHrefs = await writingCards.evaluateAll(cards => cards.map(card => card.getAttribute('href')));
-  assert.deepEqual([...articleHrefs].sort(), [...publicArticlePaths].sort());
+  publicWorkbenchPaths, 'home flagship row shows the three enterprise/architecture case studies');
+  assert.deepEqual(await softwareCards
+    .evaluateAll(cards => cards.map(card => card.getAttribute('href'))),
+  publicSoftwarePaths, 'home software row leads with USB LinkMic followed by utility releases');
   const homeHrefs = await gallery.locator('.gallery-card').evaluateAll(cards => cards.map(card => card.getAttribute('href')));
-  assert.equal(new Set(homeHrefs).size, 8, 'home card links are unique');
-  const forbiddenPaths = ['/archive/', '/tags/', '/links/', '/admin/apps/', '/login/'];
+  assert.equal(new Set(homeHrefs).size, 6, 'home card links are unique with zero padding');
+  const forbiddenPaths = ['/archive/', '/tags/', '/links/', '/admin/apps/', '/login/', '/workbench/ecom-rag-triage/'];
   for (const navigation of [desktop.locator('.studio-side-rail'), desktop.locator('.studio-mobile-dock'), desktop.locator('.site-footer')]) {
     const hrefs = await navigation.locator('a').evaluateAll(links => links.map(link => link.getAttribute('href')));
     assert.ok(hrefs.every(href => !forbiddenPaths.some(path => href?.startsWith(path))),
@@ -210,7 +215,7 @@ async function run(){
     publicSoftwarePaths.length);
   assert.deepEqual(await desktop.locator('#workbench-gallery .gallery-card')
     .evaluateAll(cards => cards.map(card => card.getAttribute('href'))), publicWorkbenchPaths);
-  assert.equal(await desktop.locator('#workbench-gallery .gallery-editorial-read').textContent(), '查看回放 →');
+  assert.equal(await desktop.locator('#workbench-gallery .gallery-editorial-read').first().textContent(), '查看交付方案 →');
   await desktop.goto(origin + '/', { waitUntil: 'networkidle' });
 
   // Verify Native App Icon Showcase Stages & Pure Paper Editorial Cards
@@ -260,12 +265,13 @@ async function run(){
   });
   assert.match(darkStageBg, /rgb\(23,\s*26,\s*33\)|#171a21/i,
     'icon showcase stage must switch to matte dark slate surface in dark mode: ' + darkStageBg);
-  assert.equal(await desktop.locator('section[aria-labelledby="notes-title"] .gallery-card--editorial').count(), writingCount,
-    'all listed article cards use clean paper editorial surfaces');
+  assert.equal(await desktop.locator('section[aria-labelledby="projects-title"] .gallery-card--editorial').count(),
+    publicWorkbenchPaths.length,
+    'all flagship case cards use clean paper editorial surfaces');
 
   await desktop.evaluate(()=>window.scrollTo(0,0));
-  await desktop.locator('.gallery-card[href="/software/route-lens/"]').click();
-  await desktop.waitForURL('**/software/route-lens/');
+  await desktop.locator('.gallery-card[href="/software/usblinkmic/"]').click();
+  await desktop.waitForURL('**/software/usblinkmic/');
   assert.ok(await desktop.locator('h1').first().isVisible());
   assert.equal(await desktop.locator('meta[name="robots"][content*="noindex"]').count(), 0);
   const launchInfo = await desktop.evaluate(() => {
@@ -283,7 +289,7 @@ async function run(){
   });
   assert.ok(launchInfo.stageRadius >= 20, 'software launch stage must use a 24px rounded optical frame');
   assert.match(launchInfo.subnavBlur, /blur\(/, 'software sub-topbar must use liquid glass blur');
-  assert.equal(launchInfo.tabs, 3, 'Route Lens offers three gallery stages');
+  assert.equal(launchInfo.tabs, 4, 'USB LinkMic offers four workspace stages');
   assert.equal(launchInfo.legacyPanels, 0, 'legacy acceptance-checklist panels must remain removed');
   assert.ok(launchInfo.overflowX <= 1, 'software launch page must not overflow horizontally');
   await desktop.locator('[data-stage-tab="1"]').click();
@@ -304,7 +310,7 @@ async function run(){
   assert.equal(subnavAnchorLock.current, 'page', 'in-page hash link must acquire aria-current="page" on click');
   assert.ok(subnavAnchorLock.driftX <= 2, 'subnav pill must stay docked on clicked #capabilities section');
 
-  for (const path of ['/software/usblinkmic/', '/archive/']) {
+  for (const path of ['/software/dim-wallpaper/', '/archive/']) {
     const removed = await desktop.goto(origin+path,{waitUntil:'networkidle'});
     assert.equal(removed?.status(), 404, `removed route returns 404: ${path}`);
   }
@@ -393,7 +399,7 @@ async function run(){
 
   await mobile.goto(origin+'/posts/',{waitUntil:'networkidle'});
   await ensureWithinViewport(mobile,'mobile /posts/ index');
-  assert.equal(await mobile.locator('#posts-list .gallery-card').count(), 5);
+  assert.equal(await mobile.locator('#posts-list .gallery-card').count(), publicArticlePaths.length);
 
   for (const slug of [
     ...publicArticlePaths.map(path => path.split('/')[2])
