@@ -1033,9 +1033,12 @@ test('public catalog is blocked while an authenticated admin can list and edit r
 	const { db, env, ctx, authedRequest } = await createTestEnv();
 	const repoCatalog = await testHelpers.loadRepoCatalog(env as any);
 	const publishedEntry = repoCatalog.articles.find((entry) => entry.slug === 'route-lens-chatgpt-routing-inspector');
+	const coverlessEntry = repoCatalog.articles.find((entry) => entry.slug === 'ecom-rag-triage-eval-workbench');
 	const repoDraftEntry = repoCatalog.articles.find((entry) => entry.draft);
 	assert.ok(publishedEntry, '真实仓库文章应编入 Worker 管理清单');
-	assert.equal(publishedEntry.cover, null, '正文改为无封面文章，管理清单应保留这个选择');
+	assert.equal(publishedEntry.cover, '../../assets/projects/route-lens-cover.png', '带封面文章的管理清单应保留封面路径');
+	assert.ok(coverlessEntry, '未列出文章也应编入 Worker 管理清单');
+	assert.equal(coverlessEntry.cover, null, '无封面文章的管理清单应保留空封面选择');
 	assert.equal(fs.existsSync(path.resolve('public/__content.json')), false, '完整文章目录不能生成到公开静态目录');
 
 	let publicCatalogAssetReads = 0;
@@ -1191,7 +1194,12 @@ test('public catalog is blocked while an authenticated admin can list and edit r
 	const publishedRow = db.prepare('SELECT * FROM drafts WHERE id=?').get(savedPublished.id) as any;
 	const serialized = testHelpers.markdownFileFromDraft(publishedRow);
 	assert.match(serialized, /updatedDate: "2026-10-23"/);
-	assert.doesNotMatch(serialized, /^cover:/m);
+	assert.match(serialized, /^cover: "\.\.\/\.\.\/assets\/projects\/route-lens-cover\.png"$/m);
+	assert.doesNotMatch(
+		testHelpers.markdownFileFromDraft({ ...publishedRow, cover: null }),
+		/^cover:/m,
+		'清空封面后序列化不应输出 cover 字段',
+	);
 	assert.ok(serialized.includes(editedBody.trim()), '保存后完整保留当前文章和追加正文');
 	const extraFrontmatterProbe = testHelpers.markdownFileFromDraft({
 		title: 'frontmatter probe',

@@ -1,24 +1,49 @@
 ---
+import { Image } from 'astro:assets';
 import type { BlogPost } from '../lib/posts';
 import { formatDate, getReadingTime } from '../lib/posts';
 
 interface Props {
 	post: BlogPost;
+	variant?: 'lead' | 'wire';
+	eager?: boolean;
 }
 
-const { post } = Astro.props;
+const { post, variant = 'wire', eager = false } = Astro.props;
+const cover = post.data.cover;
+const isLead = variant === 'lead';
+const coverAlt = post.data.coverAlt ?? `${post.data.title} 配图`;
+const primaryTag = post.data.tags[0];
 ---
 
-<a class="article-row" href={`/posts/${post.id}/`}>
-	<div class="article-row-meta-left">
-		<time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-	</div>
+<a class:list={['article-row', isLead ? 'article-row--lead' : 'article-row--wire', cover && 'article-row--has-cover']} href={`/posts/${post.id}/`}>
 	<div class="article-row-content">
+		<div class="article-row-kicker">
+			{primaryTag && <span class="article-row-tag">{primaryTag}</span>}
+			<time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+		</div>
 		<h2 class="article-row-title">{post.data.title}</h2>
 		<p class="article-row-desc">{post.data.description}</p>
 		<div class="article-row-meta">
-			<span>{post.data.tags.slice(0, 2).join(' · ')}</span>
+			<span>{post.data.tags.slice(0, 3).join(' · ')}</span>
 			<span>{getReadingTime(post.body)}</span>
+			{isLead && <span class="article-row-readmore">阅读全文 →</span>}
 		</div>
 	</div>
+	{cover && (
+		<div class="article-row-media">
+			<Image
+				src={cover}
+				alt={coverAlt}
+				widths={isLead ? [480, 760, 1080] : [260, 440]}
+				sizes={isLead ? '(max-width: 768px) 92vw, 520px' : '(max-width: 600px) 116px, 232px'}
+				format="webp"
+				quality={84}
+				class="article-row-thumb"
+				loading={isLead || eager ? 'eager' : 'lazy'}
+				fetchpriority={isLead ? 'high' : undefined}
+				decoding="async"
+			/>
+		</div>
+	)}
 </a>

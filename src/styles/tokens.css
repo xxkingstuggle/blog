@@ -54,6 +54,7 @@
   --shadow-card: 0 8px 24px -12px rgb(22 22 20 / 0.1), 0 1px 3px rgb(22 22 20 / 0.04);
   --shadow-stage: 0 20px 48px -18px rgb(22 22 20 / 0.16), 0 2px 8px rgb(22 22 20 / 0.05);
   --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-display: 'Songti SC', 'STSong', 'Source Han Serif SC', 'Noto Serif SC', 'Iowan Old Style', Georgia, serif;
   --font-serif: var(--font-sans);
   --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

@@ -6,6 +6,9 @@ description: 把思考方法拆成独立 Skill，叫到的时候再用。真正�
 kind: project
 presentation: article
 tags: [思考方法, Codex, Skill]
+cover: ../../assets/covers/navigator-papercut.webp
+coverAlt: 鼠尾草绿与深蓝卡纸收纳盒中单独抽出一张朱红索引卡片的手工剪纸微缩模型
+coverCaption: 题图插画：把方法装进分槽卡盒，遇到问题时只抽出需要的那一张。
 ---
 
 让 AI 帮忙想一件事，有时会收到一套很完整的流程。

@@ -6,6 +6,9 @@ description: 手机和电脑各开着同一份便笺，后保存的内容未必�
 kind: project
 presentation: article
 tags: [个人网站, Cloudflare Workers, 数据同步]
+cover: ../../assets/covers/notes-sync-photo.webp
+coverAlt: 胡桃木桌面上大小两本亚麻笔记之间放着铜质印章与朱红印泥的胶片风静物图
+coverCaption: 题图插画：两台设备各执一份便笺，用版本号印记拦住旧页面覆盖新内容。
 ---
 
 网站里的便笺，手机和电脑都能打开。

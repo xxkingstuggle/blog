@@ -6,6 +6,9 @@ description: 写下载器时，进度条能跑只是开始。暂停、重启和�
 kind: project
 presentation: article
 tags: [macOS, Swift, HTTP]
+cover: ../../assets/covers/download-pause-screenprint.webp
+coverAlt: 深靛蓝丝网版画风格的双卷盘分段磁带与居中红色暂停锁闸
+coverCaption: 题图插画：暂停之后，分段数据能否完整保留并接上，决定断点续传是否可靠。
 ---
 
 一个下载器最容易展示的，是进度条。

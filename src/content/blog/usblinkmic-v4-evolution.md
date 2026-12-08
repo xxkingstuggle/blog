@@ -6,6 +6,9 @@ description: USB LinkMic 把手机麦克风和网络接到 Mac。比第一次连
 kind: project
 presentation: article
 tags: [macOS, Android, 网络编程]
+cover: ../../assets/projects/usblinkmic-mac.png
+coverAlt: USB LinkMic 的 Mac 麦克风与连接状态界面
+coverCaption: USB LinkMic 开发期 Mac 界面图，不代表本次重新做过真机验收。
 ---
 
 [USB LinkMic](/software/usblinkmic/) 做的事情不难描述。

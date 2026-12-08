@@ -6,6 +6,9 @@ description: 一张学币表里，当前余额和某段时间的充值、消耗�
 kind: project
 presentation: article
 tags: [产品设计, SaaS, 数据核对]
+cover: ../../assets/covers/balance-ledger.webp
+coverAlt: 摊开的刻度账页与红色书签切面、静止水位玻璃杯的手绘插画
+coverCaption: 题图插画：连续刻度代表区间流水，静止水位代表某一时点的当前余额。
 ---
 
 后台加一个日期筛选，听起来是件很小的事。

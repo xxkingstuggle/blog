@@ -6,6 +6,9 @@ description: 把聊天请求和响应里的模型字段搬到侧栏，少翻几�
 kind: project
 presentation: article
 tags: [浏览器扩展, 网络请求, AI 工具]
+cover: ../../assets/projects/route-lens-cover.png
+coverAlt: Route Lens 在网页右侧对照请求模型与服务器报告字段的侧栏界面
+coverCaption: Route Lens 历史界面图：侧栏只对照页面可见字段，不作为底层模型身份证明。
 ---
 
 聊天页面上选了一个模型，发出去的请求写了什么，返回的信息里又写了什么？

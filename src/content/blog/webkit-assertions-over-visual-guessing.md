@@ -6,6 +6,9 @@ description: 这个博客把窄屏溢出、触摸区域和主题菜单写进浏�
 kind: thought
 presentation: article
 tags: [WebKit, 前端, AI 协作]
+cover: ../../assets/covers/webkit-caliper-studio.webp
+coverAlt: 深灰网格切割垫上用不锈钢游标卡尺测量极简手机边框宽度的工业设计静物图
+coverCaption: 题图插画：编译通过之外，窄屏边界、尺寸与交互还得靠真实测量断言守住。
 ---
 
 改完一个页面，类型检查通过，构建也通过。

@@ -6,6 +6,9 @@ description: 网页已经是深色，独立窗口的标题栏却还是亮的。T
 kind: project
 presentation: article
 tags: [浏览器扩展, PWA, JavaScript]
+cover: ../../assets/projects/tintpane-cover.png
+coverAlt: Tintpane 为深色独立网页应用窗口设置标题栏配色的示意图
+coverCaption: Tintpane 配色示意图，用于说明独立 PWA 窗口标题栏与面板选项，并非实机运行截图。
 ---
 
 把常用网站安装成独立窗口以后，它就很像一个桌面软件。

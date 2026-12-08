@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import type { BlogPost } from '../../lib/posts';
 
 interface Props {
@@ -8,29 +9,41 @@ interface Props {
 
 const { prevPost, post } = Astro.props;
 const hasBoth = Boolean(prevPost && post);
+const slots = [
+	prevPost ? { label: '更新一篇', entry: prevPost } : null,
+	post ? { label: '更早一篇', entry: post } : null,
+].filter((item): item is { label: string; entry: BlogPost } => Boolean(item));
 ---
 
-{(prevPost || post) && (
+{slots.length > 0 && (
 	<section class="next-article-section" aria-label="上下篇阅读导航">
 		<div class:list={['next-article-grid', { 'next-article-grid--dual': hasBoth }]}>
-			{prevPost && (
+			{slots.map(({ label, entry }) => (
 				<div class="next-article-slot">
-					<div class="next-article-label">更新一篇</div>
-					<a class="next-article-card" href={`/posts/${prevPost.id}/`}>
-						<h4>{prevPost.data.title}</h4>
-						<p>{prevPost.data.description}</p>
+					<div class="next-article-label">{label}</div>
+					<a class="next-article-card" href={`/posts/${entry.id}/`}>
+						{entry.data.cover && (
+							<div class="next-article-thumb-wrap">
+								<Image
+									src={entry.data.cover}
+									alt={entry.data.coverAlt ?? `${entry.data.title} 配图`}
+									widths={[240, 420]}
+									sizes="(max-width: 720px) 90vw, 320px"
+									format="webp"
+									quality={80}
+									class="next-article-thumb"
+									loading="lazy"
+									decoding="async"
+								/>
+							</div>
+						)}
+						<div class="next-article-copy">
+							<h4>{entry.data.title}</h4>
+							<p>{entry.data.description}</p>
+						</div>
 					</a>
 				</div>
-			)}
-			{post && (
-				<div class="next-article-slot">
-					<div class="next-article-label">更早一篇</div>
-					<a class="next-article-card" href={`/posts/${post.id}/`}>
-						<h4>{post.data.title}</h4>
-						<p>{post.data.description}</p>
-					</a>
-				</div>
-			)}
+			))}
 		</div>
 	</section>
 )}

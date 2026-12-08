@@ -6,6 +6,9 @@ description: 整理个人模型网关时，遇到过一种不该继续重试的�
 kind: project
 presentation: article
 tags: [API, 排障, AI 工具]
+cover: ../../assets/covers/api-retry-switch.webp
+coverAlt: 循环钢轨上的方块卡在圆孔前、由红色道岔杆分流的手绘插画
+coverCaption: 题图插画：不兼容参数不会靠重复循环变正确，需要单独分流处理。
 ---
 
 请求失败，再试一次。

@@ -5,27 +5,27 @@ import type { BlogPost } from '../lib/posts';
 interface Props { post: BlogPost; }
 const { post } = Astro.props;
 const image = post.data.cover;
-const transitionStyle = 'view-transition-name: article-' + post.id.replace(/[^a-zA-Z0-9_-]/g, '-');
-const ratio = image?.width && image?.height ? image.width / image.height : 1.72;
-
-const HERO_MEDIA_META: Record<string, { alt: string; caption: string }> = {
-  'habitbloom-habit-tracker': {
-    alt: 'HabitBloom 项目品牌与习惯卡片定位示意图',
-    caption: 'HabitBloom 习惯卡片与跨组件架构视觉概览（v1.0.0 开源工程已发布）。',
-  },
-};
-
-const mediaMeta = HERO_MEDIA_META[post.id];
-const altText = mediaMeta?.alt ?? (post.data.title + ' 的文章封面');
-const captionText = mediaMeta?.caption;
+const altText = post.data.coverAlt ?? `${post.data.title} 配图`;
+const captionText = post.data.coverCaption;
 ---
 {image && (
-  <figure class:list={["shell gallery-detail-figure", { "gallery-detail-figure--compact": post.id === "thought-navigator-v3" }]}>
-    <div class="gallery-detail-cover gallery-detail-cover--image" style={transitionStyle + '; --detail-ratio: ' + ratio.toFixed(3)}>
-      {image.src.endsWith('.svg') ? (
+  <figure class="shell gallery-detail-figure">
+    <div class="gallery-detail-cover">
+      {image.format === 'svg' ? (
         <img src={image.src} alt={altText} width={image.width} height={image.height} class="gallery-detail-image" loading="eager" fetchpriority="high" decoding="async" />
       ) : (
-        <Image src={image} alt={altText} widths={[760, 1200, 1800]} sizes="(max-width: 780px) 95vw, 1000px" format="webp" class="gallery-detail-image" loading="eager" fetchpriority="high" decoding="async" />
+        <Image
+          src={image}
+          alt={altText}
+          widths={[640, 1000, 1440]}
+          sizes="(max-width: 780px) 94vw, 900px"
+          format="webp"
+          quality={85}
+          class="gallery-detail-image"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
       )}
     </div>
     {captionText && <figcaption class="gallery-detail-caption">{captionText}</figcaption>}

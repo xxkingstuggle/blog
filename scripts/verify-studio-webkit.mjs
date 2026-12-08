@@ -67,6 +67,29 @@ async function visit(page, path) {
 	await page.evaluate(() => document.fonts.ready);
 }
 
+async function captureFullPage(page, path) {
+	const broken = await page.evaluate(async () => {
+		const step = Math.max(300, Math.floor(window.innerHeight * 0.75));
+		for (let y = 0; y <= document.documentElement.scrollHeight; y += step) {
+			window.scrollTo(0, y);
+			await new Promise((resolve) => setTimeout(resolve, 45));
+		}
+		window.scrollTo(0, 0);
+		const imgs = [...document.querySelectorAll('img')].filter((img) => img.offsetParent !== null);
+		await Promise.all(
+			imgs.map((img) =>
+				img.complete ? img.decode?.().catch(() => {}) : new Promise((resolve) => {
+					img.addEventListener('load', resolve, { once: true });
+					img.addEventListener('error', resolve, { once: true });
+				}),
+			),
+		);
+		return imgs.filter((img) => img.naturalWidth === 0).map((img) => img.src);
+	});
+	assert.deepEqual(broken, [], `${path}: broken images`);
+	await page.screenshot({ path, fullPage: true });
+}
+
 async function assertViewport(page, label) {
 	const geometry = await page.evaluate(() => ({
 		width: innerWidth,
@@ -269,17 +292,17 @@ async function run() {
 	await desktop.setViewportSize({ width: 1440, height: 900 });
 	await desktop.context().addCookies([{ name: 'xingx-color-mode', value: 'light', url: origin }]);
 	await visit(desktop, '/');
-	await desktop.screenshot({ path: 'artifacts/blog-home-desktop.png', fullPage: true });
+	await captureFullPage(desktop, 'artifacts/blog-home-desktop.png');
 	await desktop.locator('.site-header [data-theme-value="dark"]').click();
 	await desktop.waitForFunction(() => document.documentElement.dataset.colorMode === 'dark');
 	await desktop.reload();
 	assert.equal(await desktop.locator('html').getAttribute('data-color-mode'), 'dark');
-	await desktop.screenshot({ path: 'artifacts/blog-home-dark.png', fullPage: true });
+	await captureFullPage(desktop, 'artifacts/blog-home-dark.png');
 	await desktop.locator('.site-header [data-theme-value="light"]').click();
 	await visit(desktop, '/software/');
-	await desktop.screenshot({ path: 'artifacts/blog-software-desktop.png', fullPage: true });
+	await captureFullPage(desktop, 'artifacts/blog-software-desktop.png');
 	await visit(desktop, '/posts/single-domain-private-digital-space/');
-	await desktop.screenshot({ path: 'artifacts/blog-article-desktop.png', fullPage: true });
+	await captureFullPage(desktop, 'artifacts/blog-article-desktop.png');
 
 	await visit(desktop, '/software/usblinkmic/');
 	const tabs = desktop.locator('[data-stage-tab]');
@@ -294,25 +317,25 @@ async function run() {
 		assert.equal(await desktop.locator('[data-stage-pane]:not([hidden])').count(), 1);
 	}
 	await tabs.first().click();
-	await desktop.screenshot({ path: 'artifacts/blog-usblinkmic-desktop.png', fullPage: true });
+	await captureFullPage(desktop, 'artifacts/blog-usblinkmic-desktop.png');
 
 	await mobile.setViewportSize({ width: 390, height: 844 });
 	await mobile.context().addCookies([{ name: 'xingx-color-mode', value: 'light', url: origin }]);
 	await visit(mobile, '/');
-	await mobile.screenshot({ path: 'artifacts/blog-home-mobile.png', fullPage: true });
+	await captureFullPage(mobile, 'artifacts/blog-home-mobile.png');
 	await mobile.locator('.studio-dock-menu > summary').click();
 	await mobile.locator('.studio-dock-panel-appearance [data-theme-value="dark"]').click();
 	await mobile.waitForFunction(() => document.documentElement.dataset.colorMode === 'dark');
 	await mobile.locator('.studio-dock-menu > summary').click();
-	await mobile.screenshot({ path: 'artifacts/blog-home-mobile-dark.png', fullPage: true });
+	await captureFullPage(mobile, 'artifacts/blog-home-mobile-dark.png');
 	await mobile.locator('.studio-dock-links a[href="/software/"]').click();
 	await mobile.waitForURL(`${origin}/software/`);
 	await assertNavigation(mobile, '/software/');
-	await mobile.screenshot({ path: 'artifacts/blog-software-mobile.png', fullPage: true });
+	await captureFullPage(mobile, 'artifacts/blog-software-mobile.png');
 	await visit(mobile, '/software/usblinkmic/');
-	await mobile.screenshot({ path: 'artifacts/blog-usblinkmic-mobile.png', fullPage: true });
+	await captureFullPage(mobile, 'artifacts/blog-usblinkmic-mobile.png');
 	await visit(mobile, '/posts/single-domain-private-digital-space/');
-	await mobile.screenshot({ path: 'artifacts/blog-article-mobile.png', fullPage: true });
+	await captureFullPage(mobile, 'artifacts/blog-article-mobile.png');
 	await verifyPrivateApps(desktop, mobile);
 
 	assert.deepEqual(runtimeErrors, []);

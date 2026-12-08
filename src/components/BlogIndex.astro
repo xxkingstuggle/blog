@@ -9,18 +9,21 @@ interface Props {
 const { limit } = Astro.props;
 const posts = await getListedPosts();
 const visiblePosts = limit ? posts.slice(0, limit) : posts;
+const isHome = Boolean(limit);
 ---
 
 <div class="shell blog-index">
   <header class="blog-index-heading">
     <div>
-      <span class="blog-index-label">MYZJX / BLOG</span>
-      <h1>{limit ? '文章' : '全部文章'}</h1>
+      <span class="blog-index-label">MYZJX / JOURNAL</span>
+      <h1>{isHome ? '文章' : '全部文章'}</h1>
     </div>
     <a class="blog-rss" href="/rss.xml">RSS 订阅 <span aria-hidden="true">↗</span></a>
   </header>
   <section id="posts-list" aria-label="按发布时间排列的文章">
-    {visiblePosts.map((post) => <ArticleRow post={post} />)}
+    {visiblePosts.map((post, index) => (
+      <ArticleRow post={post} variant={isHome && index === 0 ? 'lead' : 'wire'} eager={index < 2} />
+    ))}
   </section>
   {visiblePosts.length < posts.length && (
     <a class="blog-more" href="/posts/">全部 {posts.length} 篇文章 <span aria-hidden="true">→</span></a>
@@ -28,23 +31,27 @@ const visiblePosts = limit ? posts.slice(0, limit) : posts;
 </div>
 
 <style>
-  .blog-index { max-width: 820px; padding-top: clamp(36px, 5vw, 64px); }
+  .blog-index { max-width: 980px; padding-top: clamp(32px, 4.5vw, 56px); }
   .blog-index-heading {
     display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
-    padding-bottom: 24px; border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 18px; border-bottom: 2px solid var(--text);
+    box-shadow: 0 4px 0 -3px var(--bg), 0 5px 0 -3px var(--line-strong);
   }
-  .blog-index-label { font: 600 11px/1 var(--font-mono); letter-spacing: 0.1em; color: var(--text-muted); }
-  h1 { font-size: clamp(30px, 4vw, 40px); font-weight: 760; letter-spacing: -0.035em; margin: 10px 0 0; }
+  .blog-index-label { font: 600 11px/1 var(--font-mono); letter-spacing: 0.12em; color: var(--accent-contrast); }
+  h1 {
+    font-family: var(--font-display); font-size: clamp(32px, 4.2vw, 44px); font-weight: 700;
+    letter-spacing: -0.02em; margin: 10px 0 0; line-height: 1.15;
+  }
   .blog-rss, .blog-more {
     display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
     font-size: 13.5px; color: var(--text-secondary);
   }
   .blog-more {
-    margin-top: 24px; padding: 0 16px; border-radius: var(--radius-sm);
+    margin-top: 28px; padding: 0 18px; border-radius: var(--radius-sm);
     border: 1px solid var(--line); background: var(--surface); color: var(--text); font-weight: 600;
   }
   .blog-more:hover { border-color: var(--line-strong); color: var(--accent-contrast); }
   @media (max-width: 480px) {
-    .blog-index-heading { padding-bottom: 18px; }
+    .blog-index-heading { padding-bottom: 14px; }
   }
 </style>

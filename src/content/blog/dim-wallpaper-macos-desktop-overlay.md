@@ -6,6 +6,9 @@ description: DimWallpaper 不改原图，而是在壁纸上面叠一层窗口。
 kind: project
 presentation: article
 tags: [macOS, AppKit, 桌面工具]
+cover: ../../assets/projects/dim-wallpaper-cover.png
+coverAlt: DimWallpaper 菜单栏调暗与专注模式控制面板
+coverCaption: DimWallpaper 历史界面图，展示壁纸调暗与专注设置，不作为所有系统版本的实测证明。
 ---
 
 系统切到深色模式，壁纸不一定跟着暗下来。
