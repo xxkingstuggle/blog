@@ -80,9 +80,14 @@
     switchers.forEach(sw => {
       sw.dataset.activeMode = mode;
       sw.style.setProperty('--theme-idx', String(idx));
+      const pill = sw.querySelector<HTMLElement>('[data-theme-pill]');
+      if (pill) pill.style.transform = `translate3d(${idx * 100}%, 0, 0)`;
     });
-    options.forEach(option =>
-      option.setAttribute('aria-checked', String(option.dataset.themeValue === mode)));
+    options.forEach(option => {
+      const active = option.dataset.themeValue === mode;
+      option.setAttribute('aria-checked', String(active));
+      option.classList.toggle('is-active', active);
+    });
   }
 
   setMode(readCachedMode());

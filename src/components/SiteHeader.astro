@@ -16,57 +16,46 @@ const items = [
   { href: '/software/', label: '软件', icon: 'grid', current: isWork, badge: String(projectCount) },
 ] as const;
 ---
-<header class="site-header studio-side-rail" id="site-header">
-  <div class="studio-rail-top">
-    <a class="studio-rail-brand" href="/" aria-label="MYZJX 首页">
-      <span class="studio-brand-symbol" aria-hidden="true">X<span>.</span></span>
-      <span class="studio-brand-meta">
-        <span class="studio-brand-wordmark">MYZJX<span>.</span></span>
-        <span class="studio-brand-status">
-          <span class="studio-status-dot" aria-hidden="true"></span>
-          <span>博客与软件</span>
-        </span>
-      </span>
-    </a>
-  </div>
 
-  <div class="studio-rail-content">
-    <div class="studio-rail-section-label">
-      <span>MYZJX.COM</span>
+<header class="site-header" id="site-header">
+  <div class="shell site-header-inner">
+    <div class="site-header-left">
+      <a class="site-brand" href="/" aria-label="MYZJX 首页">
+        <span>MYZJX<span class="site-brand-dot">.</span></span>
+      </a>
+      <nav class="studio-primary-nav" aria-label="主导航">
+        {items.map((item) => (
+          <a href={item.href} aria-current={item.current ? 'page' : undefined}>
+            <span class="studio-nav-label">{item.label}</span>
+            <span class="studio-nav-badge">{item.badge}</span>
+          </a>
+        ))}
+      </nav>
     </div>
-    <nav class="studio-primary-nav" data-liquid-nav aria-label="主导航">
-      <span class="liquid-nav-pill" aria-hidden="true"></span>
-      {items.map((item) => (
-        <a href={item.href} aria-current={item.current ? 'page' : undefined}>
-          <span class="studio-nav-icon"><NavIcon name={item.icon} /></span>
-          <span class="studio-nav-label">{item.label}</span>
-          {item.badge && <span class="studio-nav-badge">{item.badge}</span>}
-        </a>
-      ))}
-    </nav>
-
-    <div class="studio-rail-spacer"></div>
-  </div>
-
-  <div class="studio-rail-bottom">
-    <ThemeSwitcher />
+    <div class="site-header-right">
+      <ThemeSwitcher />
+    </div>
   </div>
 </header>
 
 <nav class="studio-mobile-dock" aria-label="手机端主导航">
-  <a class="studio-dock-brand" href="/" aria-label="MYZJX 首页">MYZJX<span>.</span></a>
-  <div class="studio-dock-links" data-liquid-nav>
-    <span class="liquid-nav-pill" aria-hidden="true"></span>
-    <a href="/" aria-current={isPosts ? 'page' : undefined}>文章</a>
-    <a href="/software/" aria-current={isWork ? 'page' : undefined}>软件</a>
-  </div>
-  <details class="studio-dock-menu">
-    <summary>菜单 <span aria-hidden="true">⌄</span></summary>
-    <div class="studio-dock-panel">
-      <nav aria-label="手机端更多导航">
-        <a href="/rss.xml"><NavIcon name="journal" /> RSS 订阅</a>
-      </nav>
-      <div class="studio-dock-panel-appearance"><span>主题</span><ThemeSwitcher /></div>
+  <div class="studio-mobile-dock-inner">
+    <a class="studio-dock-brand" href="/" aria-label="MYZJX 首页">MYZJX<span>.</span></a>
+    <div class="studio-dock-links">
+      <a href="/" aria-current={isPosts ? 'page' : undefined}>文章</a>
+      <a href="/software/" aria-current={isWork ? 'page' : undefined}>软件</a>
     </div>
-  </details>
+    <details class="studio-dock-menu">
+      <summary>菜单 <span aria-hidden="true">⌄</span></summary>
+      <div class="studio-dock-panel">
+        <nav aria-label="手机端更多导航">
+          <a href="/rss.xml"><NavIcon name="journal" /> RSS 订阅</a>
+        </nav>
+        <div class="studio-dock-panel-appearance">
+          <span>主题</span>
+          <ThemeSwitcher />
+        </div>
+      </div>
+    </details>
+  </div>
 </nav>

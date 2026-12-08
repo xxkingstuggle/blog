@@ -1,9 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import usblinkmicIcon from '../assets/projects/usblinkmic-icon.png';
-import usblinkmicShot from '../assets/projects/usblinkmic-mac.png';
 import thoughtNavigatorIcon from '../assets/projects/thought-navigator-icon.png';
 import routeLensIcon from '../assets/projects/route-lens-icon.png';
-import routeLensShot from '../assets/projects/route-lens-cover.png';
 import dimWallpaperIcon from '../assets/projects/dim-wallpaper-icon.png';
 import dimWallpaperShot from '../assets/projects/dim-wallpaper-cover.png';
 import tintpaneIcon from '../assets/projects/tintpane-icon.png';
@@ -89,8 +87,6 @@ export const SOFTWARE_PRODUCTS: SoftwareProduct[] = [
 		checksumsUrl: `${usbRelease}/download/v4.0.18/SHA256SUMS.txt`,
 		articleSlug: 'usblinkmic-v4-evolution',
 		icon: usblinkmicIcon,
-		screenshot: usblinkmicShot,
-		screenshotAlt: 'USB LinkMic 的 Mac 工作区',
 		gallery: [
 			{
 				src: '/media/usblinkmic/workspace-microphone-dark.webp', width: 1600, height: 1028,
@@ -310,8 +306,6 @@ export const SOFTWARE_PRODUCTS: SoftwareProduct[] = [
 		checksumsUrl: `${routeRelease}/download/v1.3.2/SHA256SUMS.txt`,
 		articleSlug: 'route-lens-chatgpt-routing-inspector',
 		icon: routeLensIcon,
-		screenshot: routeLensShot,
-		screenshotAlt: 'Route Lens 的路由字段侧栏',
 		gallery: [
 			{ src: '/media/route-lens/rail-default-light.webp', width: 1600, height: 1040, alt: 'Route Lens 浅色侧栏', title: '字段侧栏', caption: '历史界面预览。字段来自网页可见信息，不是独立的模型身份证明。' },
 			{ src: '/media/route-lens/rail-system-dark.webp', width: 1600, height: 1040, alt: 'Route Lens 深色侧栏', title: '深色外观', caption: '同一组路由字段在深色页面中的显示方式。' },

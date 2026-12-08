@@ -8,156 +8,81 @@ interface Props {
   description: string;
   category: string;
   meta?: string;
-  image?: ImageMetadata;
-  icon?: ImageMetadata;
-  appSlug?: string;
-  platformTag?: string;
-  badge?: string;
-  video?: string;
-  videoPoster?: string;
-  tone?: 'tool' | 'thinking' | 'project' | 'update';
+  preview?: string | ImageMetadata;
+  previewAlt?: string;
+  icon: ImageMetadata;
+  appSlug: string;
+  platformTag: string;
+  badge: string;
   index?: number;
-  transitionKey?: string;
-  ctaLabel?: string;
 }
 
-const { href, title, description, category, meta, image, icon, appSlug, platformTag, badge, video, videoPoster, tone = 'project', index = 0, transitionKey, ctaLabel = '阅读全文' } = Astro.props;
-const isMotion = Boolean(video && videoPoster);
-const isIconStage = Boolean(icon) && !image && !isMotion;
-const hasVisual = Boolean(image) || isMotion || isIconStage;
-const imageAspect = isMotion ? 16 / 10 : image?.width && image?.height ? image.width / image.height : null;
-const stageAspect = imageAspect ?? 16 / 10;
-const aspectStyle = '--visual-aspect: ' + stageAspect.toFixed(3);
-const sharedName = transitionKey ? 'view-transition-name: ' + transitionKey.replace(/[^a-zA-Z0-9_-]/g, '-') : '';
-const visualStyle = [aspectStyle, sharedName].filter(Boolean).join('; ');
-const iconStageStyle = sharedName || undefined;
-const resolvedAppSlug = appSlug ?? (href.startsWith('/software/') ? href.replace(/^\/software\/|\/$/g, '') : undefined);
-const isEager = index === 0;
-const indexBadge = String(index + 1).padStart(2, '0');
+const {
+  href, title, description, category, meta, preview, previewAlt,
+  icon, appSlug, platformTag, badge, index = 0,
+} = Astro.props;
+const isEager = index < 2;
 const metaLine = [category, meta].filter(Boolean).join(' · ');
 ---
-<a
-  href={href}
-  class:list={[
-    'gallery-card',
-    hasVisual ? 'gallery-card--image' : 'gallery-card--editorial',
-    isIconStage && 'gallery-card--icon',
-    isMotion && 'gallery-card--motion',
-    (image || isIconStage) && tone === 'tool' && 'gallery-card--software',
-    'gallery-card--tone-' + tone,
-  ]}
-  data-gallery-card
-  aria-label={title}
->
-  {hasVisual ? (
-    <>
-      {isIconStage ? (
-        <div
-          class:list={['gallery-card-visual', 'gallery-card-visual--' + tone, 'gallery-card-visual--icon-stage']}
-          data-app-slug={resolvedAppSlug}
-          style={iconStageStyle}
-        >
-          <span class="gallery-icon-pedestal">
-            <Image
-              src={icon!}
-              alt={title + ' 应用图标'}
-              width={76}
-              height={76}
-              format="webp"
-              densities={[1, 2]}
-              class="gallery-card-app-icon"
-              loading={isEager ? 'eager' : 'lazy'}
-              fetchpriority={isEager ? 'high' : undefined}
-              decoding="async"
-            />
-          </span>
-          {platformTag && <span class="gallery-icon-stage-tag">{platformTag}</span>}
-        </div>
+
+<a href={href} class="gallery-card" data-app-slug={appSlug} aria-label={title}>
+  <div class:list={['gallery-card-stage', preview ? 'gallery-card-stage--preview' : 'gallery-card-stage--icon']}>
+    {preview ? (
+      typeof preview === 'string' ? (
+        <img
+          src={preview}
+          alt={previewAlt ?? `${title} 界面预览`}
+          width="800"
+          height="514"
+          class="gallery-card-shot"
+          loading={isEager ? 'eager' : 'lazy'}
+          fetchpriority={index === 0 ? 'high' : undefined}
+          decoding="async"
+        />
       ) : (
-        <div
-          class:list={['gallery-card-visual', 'gallery-card-visual--' + tone, 'gallery-card-visual--has-image']}
-          style={visualStyle}
-          data-aspect={imageAspect && imageAspect > 1.2 ? 'landscape' : imageAspect && imageAspect < 0.88 ? 'portrait' : 'square'}
-        >
-          {isMotion ? (
-            <>
-              <img
-                src={videoPoster}
-                alt={title + ' 的视频封面'}
-                width="480"
-                height="270"
-                loading="lazy"
-                decoding="async"
-                class="gallery-card-image"
-              />
-              <span class="gallery-motion-chip" aria-hidden="true">MOTION / 04 SEC</span>
-            </>
-          ) : image!.format === 'svg' ? (
-            <img
-              src={image!.src}
-              alt={title + ' 的作品预览'}
-              width={image!.width}
-              height={image!.height}
-              class="gallery-card-image"
-              loading={isEager ? 'eager' : 'lazy'}
-              fetchpriority={isEager ? 'high' : undefined}
-              decoding="async"
-            />
-          ) : (
-            <Image
-              src={image!}
-              alt={title + ' 的作品预览'}
-              widths={[440, 720, 1080]}
-              sizes="(max-width: 720px) calc(100vw - 36px), (max-width: 1280px) 45vw, 32vw"
-              format="webp"
-              class="gallery-card-image"
-              loading={isEager ? 'eager' : 'lazy'}
-              fetchpriority={isEager ? 'high' : undefined}
-              decoding="async"
-            />
-          )}
-        </div>
-      )}
-      <div class="gallery-card-info">
-        <div class="gallery-card-caption">
-          <div class="gallery-card-title-group">
-            {icon && !isIconStage && (
-              <Image
-                src={icon}
-                alt=""
-                width={22}
-                height={22}
-                format="webp"
-                densities={[1, 2]}
-                class="gallery-card-app-icon"
-                loading={isEager ? 'eager' : 'lazy'}
-                decoding="async"
-              />
-            )}
-            <h3>{title}</h3>
-            {badge && <span class="gallery-card-version-pill">{badge}</span>}
-          </div>
-          <span class="gallery-card-arrow" aria-hidden="true">↗</span>
-        </div>
-        <p>{description}</p>
-        {metaLine && <span class="gallery-card-meta">{metaLine}</span>}
+        <Image
+          src={preview}
+          alt={previewAlt ?? `${title} 界面预览`}
+          widths={[440, 720]}
+          sizes="(max-width: 768px) calc(100vw - 36px), 480px"
+          format="webp"
+          quality={82}
+          class="gallery-card-shot"
+          loading={isEager ? 'eager' : 'lazy'}
+          fetchpriority={index === 0 ? 'high' : undefined}
+          decoding="async"
+        />
+      )
+    ) : (
+      <div class="gallery-icon-plate">
+        <span class="gallery-icon-pedestal">
+          <Image
+            src={icon}
+            alt={`${title} 应用图标`}
+            width={72}
+            height={72}
+            format="webp"
+            densities={[1, 2]}
+            loading={isEager ? 'eager' : 'lazy'}
+            decoding="async"
+          />
+        </span>
+        <span class="gallery-icon-caption">{category}</span>
       </div>
-    </>
-  ) : (
-    <div class="gallery-editorial-surface" style={sharedName || undefined}>
-      <div class="gallery-editorial-top">
-        <span class="gallery-editorial-pill">{category}</span>
-        <span class="gallery-editorial-index">NO.{indexBadge}</span>
+    )}
+    <span class="gallery-stage-platform">{platformTag}</span>
+  </div>
+
+  <div class="gallery-card-body">
+    <div class="gallery-card-head">
+      <div class="gallery-card-title-group">
+        <Image src={icon} alt="" width={24} height={24} format="webp" densities={[1, 2]} class="gallery-card-mini-icon" loading="eager" decoding="async" />
+        <h2>{title}</h2>
+        <span class="gallery-card-version">{badge}</span>
       </div>
-      <div class="gallery-card-caption">
-        <h3>{title}</h3>
-        <span class="gallery-card-arrow" aria-hidden="true">↗</span>
-      </div>
-      <p class="gallery-editorial-desc">{description}</p>
-      <div class="gallery-editorial-foot">
-        <span class="gallery-card-meta">{meta || category}</span>
-        <span class="gallery-editorial-read">{ctaLabel} →</span>
-      </div>
+      <span class="gallery-card-arrow" aria-hidden="true">↗</span>
     </div>
-  )}
+    <p>{description}</p>
+    <span class="gallery-card-meta">{metaLine}</span>
+  </div>
 </a>

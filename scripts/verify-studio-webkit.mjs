@@ -115,14 +115,12 @@ async function assertMobileControls(page) {
 		.evaluateAll((elements) => elements.filter((element) => element.getClientRects().length)
 			.map((element) => ({ text: element.textContent?.trim(), height: element.getBoundingClientRect().height })));
 	assert.ok(targets.every((target) => target.height >= 43.5), `small touch target: ${JSON.stringify(targets)}`);
-	const clearance = await page.locator('.site-footer').evaluate((footer) => {
-		const dock = document.querySelector('.studio-mobile-dock');
-		return {
-			padding: parseFloat(getComputedStyle(footer).paddingBottom),
-			required: dock.getBoundingClientRect().height + parseFloat(getComputedStyle(dock).bottom) + 16,
-		};
+	const navPlacement = await page.locator('.studio-mobile-dock').evaluate((dock) => {
+		const dockRect = dock.getBoundingClientRect();
+		const mainRect = document.querySelector('main')?.getBoundingClientRect();
+		return { dockBottom: dockRect.bottom, mainTop: mainRect?.top ?? 0 };
 	});
-	assert.ok(clearance.padding >= clearance.required, `footer hidden by dock: ${JSON.stringify(clearance)}`);
+	assert.ok(navPlacement.dockBottom <= navPlacement.mainTop + 2, `mobile header overlaps content: ${JSON.stringify(navPlacement)}`);
 }
 
 async function verifyPrivateApps(desktop, mobile) {
@@ -272,12 +270,12 @@ async function run() {
 	await desktop.context().addCookies([{ name: 'xingx-color-mode', value: 'light', url: origin }]);
 	await visit(desktop, '/');
 	await desktop.screenshot({ path: 'artifacts/blog-home-desktop.png', fullPage: true });
-	await desktop.locator('.studio-side-rail [data-theme-value="dark"]').click();
+	await desktop.locator('.site-header [data-theme-value="dark"]').click();
 	await desktop.waitForFunction(() => document.documentElement.dataset.colorMode === 'dark');
 	await desktop.reload();
 	assert.equal(await desktop.locator('html').getAttribute('data-color-mode'), 'dark');
 	await desktop.screenshot({ path: 'artifacts/blog-home-dark.png', fullPage: true });
-	await desktop.locator('.studio-side-rail [data-theme-value="light"]').click();
+	await desktop.locator('.site-header [data-theme-value="light"]').click();
 	await visit(desktop, '/software/');
 	await desktop.screenshot({ path: 'artifacts/blog-software-desktop.png', fullPage: true });
 	await visit(desktop, '/posts/single-domain-private-digital-space/');

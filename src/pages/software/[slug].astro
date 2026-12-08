@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { SOFTWARE_PRODUCTS, type SoftwareProduct } from '../../lib/software';
+import '../../styles/software-launch.css';
 
 export function getStaticPaths() {
 	return SOFTWARE_PRODUCTS.map((product) => ({
@@ -16,12 +17,15 @@ interface Props {
 
 const { product } = Astro.props;
 const hasGallery = product.gallery.length > 0;
+const socialImage = typeof product.gallery[0]?.src === 'string'
+	? product.gallery[0].src
+	: (product.screenshot ?? product.icon);
 const fileSize = (bytes: number) => bytes >= 1024 * 1024
 	? `${(bytes / (1024 * 1024)).toFixed(1)} MiB`
 	: `${(bytes / 1024).toFixed(1)} KiB`;
 ---
 
-<BaseLayout title={product.name} description={product.tagline} image={product.screenshot ?? product.icon} noindex={!product.listed} layoutVariant="launch">
+<BaseLayout title={product.name} description={product.tagline} image={socialImage} noindex={!product.listed} layoutVariant="launch">
 	<div class="launch-page">
 		<div class="launch-subnav-wrap">
 			<div class="shell">
@@ -63,10 +67,9 @@ const fileSize = (bytes: number) => bytes >= 1024 * 1024
 				{hasGallery && (
 					<div class="launch-stage-wrapper" id="stage">
 						<div class="launch-stage-controls">
-							<div class="launch-view-tabs" data-liquid-nav role="tablist" aria-label={`${product.name} 界面预览`}>
-								<span class="liquid-nav-pill" aria-hidden="true"></span>
+							<div class="launch-view-tabs" role="tablist" aria-label={`${product.name} 界面预览`}>
 								{product.gallery.map((view, index) => (
-									<button type="button" class="launch-view-tab" role="tab" id={`stage-tab-${index}`}
+									<button type="button" class:list={['launch-view-tab', index === 0 && 'is-active']} role="tab" id={`stage-tab-${index}`}
 										aria-controls={`stage-pane-${index}`} aria-selected={index === 0 ? 'true' : 'false'}
 										tabindex={index === 0 ? 0 : -1} data-stage-tab={String(index)}>
 										{view.title}
@@ -81,12 +84,13 @@ const fileSize = (bytes: number) => bytes >= 1024 * 1024
 									<div class:list={['launch-stage-media', view.narrow && 'launch-stage-media--narrow']}>
 										{typeof view.src === 'string' ? (
 											<img src={view.src} width={view.width} height={view.height} alt={view.alt}
-												loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+												loading={index === 0 ? 'eager' : 'lazy'} fetchpriority={index === 0 ? 'high' : undefined} decoding="async" />
 										) : (
 											<Image src={view.src} width={view.width} height={view.height} alt={view.alt}
-												widths={[320, 480, 800, 1200, 1600].filter((width) => width <= view.width)}
-												sizes="(max-width: 720px) 94vw, 1100px"
-												format="webp" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+												widths={[480, 800, 1200].filter((width) => width <= view.width)}
+												sizes="(max-width: 720px) 94vw, 1020px"
+												format="webp" quality={82} loading={index === 0 ? 'eager' : 'lazy'}
+												fetchpriority={index === 0 ? 'high' : undefined} decoding="async" />
 										)}
 									</div>
 									<div class="launch-stage-caption-bar">
@@ -162,7 +166,7 @@ const fileSize = (bytes: number) => bytes >= 1024 * 1024
 				<div>
 					<h2>这个版本</h2>
 					{product.releaseNotes.map((note) => <p>{note}</p>)}
-					<a href={`/posts/${product.articleSlug}/`}>读一读开发记录 →</a>
+					<a class="installation-notes-link" href={`/posts/${product.articleSlug}/`}>读一读开发记录 →</a>
 				</div>
 			</div>
 		</section>
@@ -181,27 +185,29 @@ const fileSize = (bytes: number) => bytes >= 1024 * 1024
 			</div>
 		</section>
 	</div>
+	{hasGallery && (
+		<script>
+			const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-stage-tab]')];
+			const panes = [...document.querySelectorAll<HTMLElement>('[data-stage-pane]')];
+			const activate = (target: string, focus = false) => {
+				tabs.forEach((tab) => {
+					const active = tab.dataset.stageTab === target;
+					tab.setAttribute('aria-selected', String(active));
+					tab.classList.toggle('is-active', active);
+					tab.tabIndex = active ? 0 : -1;
+					if (active && focus) tab.focus();
+				});
+				panes.forEach((pane) => { pane.hidden = pane.dataset.stagePane !== target; });
+			};
+			tabs.forEach((tab, idx) => {
+				tab.addEventListener('click', () => activate(tab.dataset.stageTab ?? '0'));
+				tab.addEventListener('keydown', (event) => {
+					if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+					event.preventDefault();
+					const next = (idx + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+					activate(tabs[next]?.dataset.stageTab ?? String(next), true);
+				});
+			});
+		</script>
+	)}
 </BaseLayout>
-
-<style>
-	.launch-hero { padding-top: 36px; }
-	.launch-title { font-size: clamp(36px, 5vw, 64px); margin: 18px 0 0; }
-	.product-tagline { font-size: clamp(19px, 2.5vw, 27px); line-height: 1.6; margin: 16px 0; color: var(--text); }
-	.launch-summary { max-width: 680px; font-size: 16px; }
-	.launch-subnav-back, .launch-subnav-links a, .launch-subnav-cta { min-height: 44px; }
-	.launch-subnav-back { min-width: 44px; }
-	.launch-subnav-links a { display: inline-flex; align-items: center; }
-	.launch-view-tab { min-height: 44px; }
-	.launch-stage-wrapper { margin-top: 48px; }
-	.launch-section { padding-top: 48px; padding-bottom: 24px; }
-	.launch-section-head h2, .installation-layout h2 { font-size: clamp(24px, 3vw, 32px); }
-	.download-notice { line-height: 1.8; color: var(--text-secondary); }
-	.release-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 18px; }
-	.release-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
-	.installation-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
-	.installation-layout p, .installation-steps { color: var(--text-secondary); line-height: 1.9; font-size: 15px; }
-	.installation-steps { padding-left: 24px; }
-	.installation-steps li { padding: 8px 0 8px 8px; }
-	@media (max-width: 960px) { .installation-layout { grid-template-columns: 1fr; gap: 24px; } }
-	@media (max-width: 380px) { .launch-subnav-version { display: none; } }
-</style>

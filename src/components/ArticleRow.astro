@@ -22,14 +22,3 @@ const { post } = Astro.props;
 		</div>
 	</div>
 </a>
-
-<style>
-	.article-row { grid-template-columns: 116px minmax(0, 1fr); padding: 30px 0; gap: 12px 28px; }
-	.article-row-meta-left { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-	.article-row-title { font-size: clamp(20px, 2.1vw, 25px); line-height: 1.45; margin-bottom: 10px; text-wrap: pretty; }
-	.article-row-desc { line-height: 1.85; font-size: 15px; }
-	.article-row-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; white-space: normal; font-family: var(--font-sans); }
-	@media (max-width: 960px) {
-		.article-row { grid-template-columns: 1fr; padding: 26px 0; }
-	}
-</style>
