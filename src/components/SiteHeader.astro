@@ -1,23 +1,19 @@
 ---
 import ThemeSwitcher from './ThemeSwitcher.astro';
 import NavIcon from './NavIcon.astro';
-import { PUBLIC_SOFTWARE_PRODUCTS, PUBLIC_WORKBENCH_PROJECTS } from '../lib/software';
+import { PUBLIC_SOFTWARE_PRODUCTS } from '../lib/software';
 import { getListedPosts } from '../lib/posts';
 
 const path = Astro.url.pathname;
-const isHome = path === '/';
 const isWork = /^\/(software|workbench)(\/|$)/.test(path);
-const isPosts = path.startsWith('/posts');
-const isAbout = path.startsWith('/about') || path.startsWith('/now') || path.startsWith('/uses');
+const isPosts = path === '/' || path.startsWith('/posts');
 
-const projectCount = PUBLIC_SOFTWARE_PRODUCTS.length + PUBLIC_WORKBENCH_PROJECTS.length;
+const projectCount = PUBLIC_SOFTWARE_PRODUCTS.length;
 const postCount = (await getListedPosts()).length;
 
 const items = [
-  { href: '/', label: '首页', icon: 'home', current: isHome, badge: undefined },
-  { href: '/software/', label: '项目', icon: 'grid', current: isWork, badge: String(projectCount) },
-  { href: '/posts/', label: '复盘', icon: 'journal', current: isPosts, badge: String(postCount) },
-  { href: '/about/', label: '关于', icon: 'person', current: isAbout, badge: undefined },
+  { href: '/', label: '文章', icon: 'journal', current: isPosts, badge: String(postCount) },
+  { href: '/software/', label: '软件', icon: 'grid', current: isWork, badge: String(projectCount) },
 ] as const;
 ---
 <header class="site-header studio-side-rail" id="site-header">
@@ -28,7 +24,7 @@ const items = [
         <span class="studio-brand-wordmark">MYZJX<span>.</span></span>
         <span class="studio-brand-status">
           <span class="studio-status-dot" aria-hidden="true"></span>
-          <span>SaaS 交付 · AI 网关工程</span>
+          <span>博客与软件</span>
         </span>
       </span>
     </a>
@@ -36,8 +32,7 @@ const items = [
 
   <div class="studio-rail-content">
     <div class="studio-rail-section-label">
-      <span>PORTFOLIO</span>
-      <span>01</span>
+      <span>MYZJX.COM</span>
     </div>
     <nav class="studio-primary-nav" data-liquid-nav aria-label="主导航">
       <span class="liquid-nav-pill" aria-hidden="true"></span>
@@ -62,15 +57,14 @@ const items = [
   <a class="studio-dock-brand" href="/" aria-label="MYZJX 首页">MYZJX<span>.</span></a>
   <div class="studio-dock-links" data-liquid-nav>
     <span class="liquid-nav-pill" aria-hidden="true"></span>
-    <a href="/" aria-current={isHome ? 'page' : undefined}>首页</a>
-    <a href="/software/" aria-current={isWork ? 'page' : undefined}>项目</a>
-    <a href="/posts/" aria-current={isPosts ? 'page' : undefined}>复盘</a>
+    <a href="/" aria-current={isPosts ? 'page' : undefined}>文章</a>
+    <a href="/software/" aria-current={isWork ? 'page' : undefined}>软件</a>
   </div>
   <details class="studio-dock-menu">
     <summary>菜单 <span aria-hidden="true">⌄</span></summary>
     <div class="studio-dock-panel">
       <nav aria-label="手机端更多导航">
-        <a href="/about/" aria-current={isAbout ? 'page' : undefined}><NavIcon name="person" /> 关于</a>
+        <a href="/rss.xml"><NavIcon name="journal" /> RSS 订阅</a>
       </nav>
       <div class="studio-dock-panel-appearance"><span>主题</span><ThemeSwitcher /></div>
     </div>

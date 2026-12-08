@@ -1,12 +1,12 @@
 # myzjx.com
 
-Xin 的工程与交付作品集网站：聚焦 B2B2C SaaS 项目交付、多渠道大模型高可用 API 网关运维、跨端系统工程与全栈云端架构。正式域名为 https://myzjx.com。
+Xin 的个人博客和软件发布页。写软件开发、工具使用，也可以写日常想法。正式域名为 https://myzjx.com。
 
 ## 公开展示结构
 
-首页分层展示 **3 项核心业务交付与基础设施架构代表作**（100+ 校区 AI 教育 SaaS 交付、15+ 渠道大模型高可用 API 网关、myzjx.com 单域名全栈云端工作台）与 **3 项已公开发布安装包的软件及工作流工具**（`USB LinkMic v4.0.18` 领衔，配套 `思路导航 V3` 与 `Route Lens`）；`/posts/` 索引全部 6 篇深度实战复盘，`/about/` 展示完整履历与能力矩阵。全站支持日间/夜间主题、移动端 Dock 和兼容浏览器上的页面转场。
+首页直接列出最近 8 篇文章，`/posts/` 是全部文章；`/software/` 收录有公开发行包的软件和插件，详情页提供用途、安装要求、下载和开发记录。主导航只有「文章 / 软件」，不放自我介绍或履历；旧 `/about/` 地址跳转首页。保留日间/夜间主题和移动端 Dock。
 
-产品资料与发行校验以 `src/lib/software.ts` 为准。
+软件资料以 `src/lib/software.ts` 为准；`verifiedAt` 只表示核对公开发行信息的日期，不表示运行过软件或完成设备验收。内容取舍和校正依据见 [内容约定](docs/blog-content.md)。
 
 ## 私人 Web 应用
 
@@ -16,11 +16,10 @@ Xin 的工程与交付作品集网站：聚焦 B2B2C SaaS 项目交付、多渠�
 
 ## 目录结构
 
-- `src/pages/index.astro`：首页核心业务架构与跨端软件分层门面。
-- `src/pages/software/`：工程交付与开源软件总览及产品发行详情；资料来自 `src/lib/software.ts`。
-- `src/pages/posts/`：实战架构复盘索引与文章详情路由。
-- `src/content/blog/`：Markdown / MDX 实战案例原文。
-- `public/media/diagrams/`：业务分诊、高可用网关与全栈架构矢量图解。
+- `src/components/BlogIndex.astro`：首页和归档共用的时间倒序文章列表。
+- `src/pages/software/`：软件列表和发行详情；资料来自 `src/lib/software.ts`。
+- `src/pages/posts/`：文章索引与详情路由。
+- `src/content/blog/`：Markdown / MDX 文章。
 - `src/components/article/`：正文、目录、媒体和上下篇导航。
 - `src/pages/admin-shell/apps/`：受 Worker 认证保护的私人应用静态 shell。
 - `worker/app-state.ts` / `migrations/0004_private_app_documents.sql`：跨设备文档 CAS 乐观锁和版本历史。
@@ -37,9 +36,14 @@ npm exec astro dev -- status
 npm exec astro dev -- logs
 npm exec astro dev -- stop
 npm run check
+npm run lint
 npm test
 npm run build
+npm exec playwright install webkit
+npm run verify:ui
 ```
+
+`lint` 使用 Astro 的诊断检查，并将 warning 设为失败条件；项目没有另配 ESLint。`verify:ui` 使用本地构建和 Playwright WebKit，自动启动并关闭预览服务器，截图、日志留在忽略的 `artifacts/` 中。私人应用测试使用模拟 API，不访问生产数据，也不代替 iPhone 真机验收。
 
 ## 部署与接手
 

@@ -21,6 +21,15 @@ on:
       - 'scripts/verify-media-budget.mjs'
       - 'src/styles/admin-glass.css'
       - 'src/components/SiteHeader.astro'
+      - 'src/components/SiteFooter.astro'
+      - 'src/components/BlogIndex.astro'
+      - 'src/components/ArticleRow.astro'
+      - 'src/lib/software.ts'
+      - 'src/lib/posts.ts'
+      - 'src/config.ts'
+      - 'src/content/blog/**'
+      - 'package.json'
+      - 'package-lock.json'
       - 'src/components/GalleryCard.astro'
       - 'src/components/GalleryHero.astro'
       - 'src/components/admin/AppPreview.astro'
@@ -60,13 +69,11 @@ jobs:
       - run: npm run build
       - run: node scripts/verify-media-budget.mjs
       - name: Install WebKit browser test dependencies
-        run: |
-          npm install --no-save playwright@1.57.0
-          npx playwright install --with-deps webkit
+        run: npm exec playwright install --with-deps webkit
       - name: Exercise iteration UI in WebKit
         run: node scripts/verify-iteration-webkit.mjs
-      - name: Exercise public gallery and private applications in WebKit
-        run: node scripts/verify-studio-webkit.mjs
+      - name: Exercise blog and private applications in WebKit
+        run: npm run verify:ui
       - name: Capture Godly reference pages (best effort)
         run: node scripts/capture-godly-reference.mjs
         continue-on-error: true
@@ -75,6 +82,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: studio-and-iteration-webkit-snapshots
-          path: artifacts/*.png
+          path: |
+            artifacts/*.png
+            artifacts/*.txt
+            artifacts/*.log
           if-no-files-found: ignore
           retention-days: 3

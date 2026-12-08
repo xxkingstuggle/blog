@@ -4,7 +4,7 @@
 
 ## 1. 一个域名，两个空间
 
-- 公开网站：\`/\`、\`/software/\`、\`/posts/\`、\`/about/\` 等。Astro 构建为静态页面，Vercel 公开访问。
+- 公开网站：\`/\`、\`/software/\`、\`/posts/\` 等。Astro 构建为静态页面，Vercel 公开访问；旧 \`/about/\` 地址跳转首页。
 - 私人应用中心：\`/admin/apps/\`。Cloudflare Worker 在 \`/admin/*\` 入口验证管理员身份，成功后转发 \`/admin-shell/*\` 构建页面。**Shell 是静态的，不包含私有数据。**
 - 私人现有工作台：\`/admin/\`（内容与发布）、\`/admin/iteration/\`（独立 GitHub 私有迭代资料）、\`/admin/apps/studio-notes/\`（D1 云端便笺）。
 - 服务器：Cloudflare Workers 负责 API；D1 存放草稿、评论、友链和个人应用状态。源代码和部分文档由 GitHub 管理。

@@ -29,7 +29,6 @@ export async function GET() {
 		{ path: '/', lastmod: latestPostDate },
 		{ path: '/software/', lastmod: latestPostDate },
 		{ path: '/posts/', lastmod: latestPostDate },
-		{ path: '/about/', lastmod: latestPostDate },
 		...PUBLIC_SOFTWARE_PRODUCTS.map((product) => ({
 			path: `/software/${product.slug}/`,
 			lastmod: extractIsoDate(product.verifiedAt || product.releaseDate, latestPostDate),

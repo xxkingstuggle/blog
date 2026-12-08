@@ -1,10 +1,10 @@
 # 上线前验收清单
 
-以下是发布要求，不代表已逐项验收；最近一次只读核对及未闭合项见 [部署文档](deployment.md#当前只读核对2026-11-01)。
+以下是发布要求，不代表已逐项验收；远端部署的历史核对及未闭合项见 [部署文档](deployment.md#当前只读核对2026-11-01)。本地界面回归不代表已经发布。
 
 ## Staging
 
-- `npm run check`、`npm test`、`npm run build` 和 `git diff --check` 全部通过。
+- `npm run check`、`npm run lint`、`npm test`、`npm run build`、`npm run verify:ui` 和 `git diff --check` 全部通过。
 - 推送 `cms-staging` 后 GitHub Actions 成功；`/__build.json` 的 `commitSha` 等于该次提交 SHA，且 `dirty` 为 `false`。
 - 未登录访问 `/admin/` 由 Worker 返回固定品牌登录页；登录按钮再发起 GitHub OAuth。只允许 `xxkingstuggle`，退出后旧会话失效。
 - Astro 管理界面静态壳位于 `/admin-shell/`，不得恢复 `/admin/index.html`，否则 Vercel 文件优先级会绕过 `/admin/` Worker 重写；所有后台数据和操作仍由 Worker 会话/CSRF 校验。
@@ -24,9 +24,11 @@
 
 ## 当前界面回归
 
-- 首页代表作和作品索引读取 `src/lib/software.ts`，工程文章读取公开内容集合；草稿与隐藏文章不进入公开文章索引。
-- 新增或调整产品顺序时检查首页和作品索引的前两项读取逻辑，以及全部产品详情路由。
-- 文章索引的分类、关键词搜索、空结果与恢复全部条目可用。
-- 桌面和 390px 手机宽度无横向溢出，项目图片、文章正文与页脚可访问。
+- 首页与全部文章页共用 `BlogIndex`，按发布时间倒序；首页只显示最近八篇，草稿与隐藏文章不进入索引。
+- 软件列表和详情读取 `src/lib/software.ts`，用途、下载版本、安装前提与公开发行记录一致；主导航只有文章和软件。
+- `/about` 和 `/about/` 跳转首页；文章原有 slug 保留，RSS、sitemap 和上下篇导航不引入隐藏文章。
+- 1440、768、390、320px 下，浅色和深色均无横向溢出；主要触摸目标至少 44px，移动输入框计算字号至少 16px，页脚避让 Dock。
+- 软件截图标签支持点击和方向键，当前面板与选中状态一致。示意图、历史开发图不写成当前设备实测证明。
 - 日间/夜间主题切换、刷新后的主题持久化可用。
 - 单纯界面改动不得暗改文章事实、素材来源、后台或数据库协议；按本次 diff 核对。
+- `npm run verify:ui` 产生 `artifacts/blog-webkit-results.txt` 和截图。它使用 WebKit 与模拟私人 API，不代替 iPhone 真机或各软件的设备测试。

@@ -7,7 +7,7 @@ export type PostPresentation = 'article' | 'feature';
 
 export const KIND_LABELS: Record<PostKind, string> = {
 	thought: '思考',
-	project: '项目',
+	project: '开发记录',
 	update: '近况',
 };
 

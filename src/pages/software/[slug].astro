@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { SOFTWARE_PRODUCTS, type SoftwareProduct, type SoftwareGalleryItem } from '../../lib/software';
+import { SOFTWARE_PRODUCTS, type SoftwareProduct } from '../../lib/software';
 
 export function getStaticPaths() {
 	return SOFTWARE_PRODUCTS.map((product) => ({
@@ -15,504 +15,193 @@ interface Props {
 }
 
 const { product } = Astro.props;
-const primaryDownload = product.downloads.find((d) => d.primary) ?? product.downloads[0];
-
-const baseGallery: SoftwareGalleryItem[] =
-	product.gallery && product.gallery.length > 0
-		? product.gallery
-		: [
-				{
-					src: product.screenshot.src,
-					width: product.screenshot.width,
-					height: product.screenshot.height,
-					alt: product.screenshotAlt,
-					kicker: '01 · PRIMARY INTERFACE',
-					title: product.interfaceHeading ?? `${product.name} 原生主界面`,
-					caption: product.screenshotCaption,
-					mechanism: product.platforms.join(' · '),
-				},
-			];
-
-const stageViews = baseGallery;
-
-function shortTabLabel(item: SoftwareGalleryItem): string {
-	const clean = item.title.replace(/[，。：、·].*$/, '').trim();
-	if (clean.length <= 20) return clean;
-	return clean.slice(0, 20) + '…';
-}
-
-const versionStatusText = product.statusBadge.includes(product.latestVersion) || product.statusBadge.startsWith('v')
-	? product.statusBadge
-	: `${product.latestVersion} · ${product.statusBadge}`;
+const hasGallery = product.gallery.length > 0;
+const fileSize = (bytes: number) => bytes >= 1024 * 1024
+	? `${(bytes / (1024 * 1024)).toFixed(1)} MiB`
+	: `${(bytes / 1024).toFixed(1)} KiB`;
 ---
 
-<BaseLayout
-	title={`${product.name} — ${product.category}`}
-	description={`${product.tagline}。${product.availabilitySummary}`}
-	image={product.screenshot}
-	noindex={!product.listed}
-	layoutVariant="launch"
->
+<BaseLayout title={product.name} description={product.tagline} image={product.screenshot ?? product.icon} noindex={!product.listed} layoutVariant="launch">
 	<div class="launch-page">
-		<!-- 1. Floating Liquid-Glass Product Sub-Topbar -->
 		<div class="launch-subnav-wrap">
 			<div class="shell">
 				<div class="launch-subnav">
 					<div class="launch-subnav-identity">
-						<a class="launch-subnav-back" href="/software/" aria-label="返回软件与作品集">
-							<span aria-hidden="true">←</span>
-						</a>
-						<Image
-							class="launch-subnav-icon"
-							src={product.icon}
-							alt=""
-							width={26}
-							height={26}
-							format="webp"
-							densities={[1, 2]}
-							decoding="async"
-						/>
+						<a class="launch-subnav-back" href="/software/" aria-label="返回软件列表">←</a>
 						<span class="launch-subnav-name">{product.name}</span>
 						<span class="launch-subnav-version">{product.latestVersion}</span>
 					</div>
-
-					<nav class="launch-subnav-links" data-liquid-nav aria-label="产品页章节导航">
-						<span class="liquid-nav-pill" aria-hidden="true"></span>
-						<a href="#stage" aria-current="page">界面与预览</a>
-						<a href="#capabilities">核心能力</a>
-						<a href="#scenarios">场景与上手</a>
-						<a href="#downloads">{product.downloads.length ? '下载与规格' : '规格与来源'}</a>
+					<nav class="launch-subnav-links" aria-label="软件页章节">
+						{hasGallery && <a href="#stage">界面</a>}
+						<a href="#downloads">下载</a>
+						<a href="#installation">安装</a>
 						<a href="#faq">常见问题</a>
 					</nav>
-
-					<div class="launch-subnav-actions">
-						<a
-							class="launch-subnav-cta"
-							href={product.downloads.length ? '#downloads' : `/posts/${product.articleSlug}/`}
-						>
-							<span>{product.downloads.length ? `获取 ${product.latestVersion}` : '阅读工程手记'}</span>
-							<span aria-hidden="true">{product.downloads.length ? '↘' : '→'}</span>
-						</a>
-					</div>
+					<a class="launch-subnav-cta" href="#downloads">获取软件 ↓</a>
 				</div>
 			</div>
 		</div>
 
-		<!-- 2. Flagship Hero & 4-Column Spec Trust Strip -->
 		<header class="launch-hero">
 			<div class="shell">
-				<div class="launch-hero-center" data-reveal>
-					<div class="launch-icon-pedestal">
-						<Image
-							class="launch-app-icon"
-							src={product.icon}
-							alt={`${product.name} 应用图标`}
-							width={72}
-							height={72}
-							format="webp"
-							densities={[1, 2]}
-							loading="eager"
-							decoding="async"
-						/>
-					</div>
-
+				<div class="launch-hero-center">
+					<Image class="launch-app-icon" src={product.icon} alt="" width={72} height={72} format="webp" densities={[1, 2]} loading="eager" />
 					<div class="launch-badge-row">
-						<span class="status-pill" data-tone={product.statusTone}>{product.statusBadge}</span>
 						<span class="status-pill">{product.platformsLabel}</span>
+						<span class="status-pill" data-tone={product.statusTone}>{product.statusBadge}</span>
 					</div>
-
-					<h1 class="launch-title">
-						<span class="launch-title-name">{product.name} · {product.category}</span>
-						{product.headline}
-					</h1>
-
+					<h1 class="launch-title">{product.name}</h1>
+					<p class="product-tagline">{product.tagline}</p>
 					<p class="launch-summary">{product.summary}</p>
-
 					<div class="launch-cta-row">
-						<a
-							class="btn-primary"
-							href={product.downloads.length ? '#downloads' : `/posts/${product.articleSlug}/`}
-						>
-							<span>
-								{primaryDownload
-									? primaryDownload.label.startsWith('下载')
-										? primaryDownload.label
-										: `下载 ${primaryDownload.label}`
-									: '阅读工程架构手记'}
-							</span>
-							<span class="launch-cta-meta">{product.latestVersion}</span>
-						</a>
-						{product.repoVisibility === 'public' && (
-							<a
-								class="btn-secondary"
-								href={product.repoUrl}
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								<span>GitHub 开源仓库</span>
-								<span aria-hidden="true">↗</span>
-							</a>
-						)}
-						<a class="btn-secondary" href={`/posts/${product.articleSlug}/`}>
-							<span>配套工程手记</span>
-							<span aria-hidden="true">→</span>
-						</a>
+						<a class="btn-primary" href="#downloads">下载 {product.latestVersion} ↓</a>
+						<a class="btn-secondary" href={product.repoUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+						<a class="btn-secondary" href={`/posts/${product.articleSlug}/`}>开发记录 →</a>
 					</div>
 				</div>
 
-				<dl class="launch-trust-strip" aria-label="版本与工程核验摘要" data-reveal>
-					<div class="launch-trust-cell">
-						<dt>VERSION &amp; STATUS</dt>
-						<dd>{versionStatusText}</dd>
-					</div>
-					<div class="launch-trust-cell">
-						<dt>TARGET PLATFORMS</dt>
-						<dd>{product.platforms.join(' / ')}</dd>
-					</div>
-					<div class="launch-trust-cell">
-						<dt>DELIVERY &amp; SOURCE</dt>
-						<dd>
-							{product.repoVisibility === 'public' ? 'GitHub 开源 · ' : ''}
-							{product.downloads.length
-								? `${product.downloads.length} 项构建产物与校验`
-								: '开源工程与架构复盘'}
-						</dd>
-					</div>
-					<div class="launch-trust-cell">
-						<dt>VERIFIED RECORD</dt>
-						<dd>{product.verifiedAt}</dd>
-					</div>
-				</dl>
-
-				<!-- 3. Interactive Multi-View Optical Stage -->
-				<div class="launch-stage-wrapper" id="stage" data-reveal>
-					<div class="launch-stage-controls">
-						<div
-							class="launch-view-tabs"
-							data-liquid-nav
-							role="tablist"
-							aria-label={`${product.name} 界面与架构视图切换`}
-						>
-							<span class="liquid-nav-pill" aria-hidden="true"></span>
-							{stageViews.map((view, idx) => (
-								<button
-									type="button"
-									class="launch-view-tab"
-									role="tab"
-									id={`stage-tab-${idx}`}
-									aria-controls={`stage-pane-${idx}`}
-									aria-selected={idx === 0 ? 'true' : 'false'}
-									tabindex={idx === 0 ? 0 : -1}
-									data-stage-tab={String(idx)}
-								>
-									<span class="launch-view-tab-num">{String(idx + 1).padStart(2, '0')}</span>
-									<span>{shortTabLabel(view)}</span>
-								</button>
+				{hasGallery && (
+					<div class="launch-stage-wrapper" id="stage">
+						<div class="launch-stage-controls">
+							<div class="launch-view-tabs" data-liquid-nav role="tablist" aria-label={`${product.name} 界面预览`}>
+								<span class="liquid-nav-pill" aria-hidden="true"></span>
+								{product.gallery.map((view, index) => (
+									<button type="button" class="launch-view-tab" role="tab" id={`stage-tab-${index}`}
+										aria-controls={`stage-pane-${index}`} aria-selected={index === 0 ? 'true' : 'false'}
+										tabindex={index === 0 ? 0 : -1} data-stage-tab={String(index)}>
+										{view.title}
+									</button>
+								))}
+							</div>
+						</div>
+						<div class="launch-stage-frame">
+							{product.gallery.map((view, index) => (
+								<div class="launch-stage-pane" role="tabpanel" id={`stage-pane-${index}`}
+									aria-labelledby={`stage-tab-${index}`} data-stage-pane={String(index)} hidden={index !== 0}>
+									<div class:list={['launch-stage-media', view.narrow && 'launch-stage-media--narrow']}>
+										{typeof view.src === 'string' ? (
+											<img src={view.src} width={view.width} height={view.height} alt={view.alt}
+												loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+										) : (
+											<Image src={view.src} width={view.width} height={view.height} alt={view.alt}
+												widths={[320, 480, 800, 1200, 1600].filter((width) => width <= view.width)}
+												sizes="(max-width: 720px) 94vw, 1100px"
+												format="webp" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+										)}
+									</div>
+									<div class="launch-stage-caption-bar">
+										<div class="launch-stage-caption-copy">
+											<strong>{view.title}</strong>
+											<p>{view.caption}</p>
+										</div>
+									</div>
+								</div>
 							))}
 						</div>
-						<div class="section-kicker">
-							<span class="kicker-dot" aria-hidden="true"></span>
-							<span>{product.galleryKicker ?? 'OPTICAL STAGE · 零裁切真实界面'}</span>
-						</div>
 					</div>
-
-					<div
-						class="launch-stage-frame"
-						style={`view-transition-name: work-${product.slug};`}
-					>
-						{stageViews.map((view, idx) => (
-							<div
-								class="launch-stage-pane"
-								role="tabpanel"
-								id={`stage-pane-${idx}`}
-								aria-labelledby={`stage-tab-${idx}`}
-								data-stage-pane={String(idx)}
-								hidden={idx !== 0}
-							>
-								<div
-									class:list={[
-										'launch-stage-media',
-										view.narrow && !view.secondary && 'launch-stage-media--narrow',
-									]}
-								>
-									<img
-										src={view.src}
-										width={view.width}
-										height={view.height}
-										alt={view.alt}
-										loading={idx === 0 ? 'eager' : 'lazy'}
-										fetchpriority={idx === 0 ? 'high' : 'auto'}
-										decoding="async"
-									/>
-									{view.secondary && (
-										<img
-											src={view.secondary.src}
-											width={view.secondary.width}
-											height={view.secondary.height}
-											alt={view.secondary.alt}
-											loading="lazy"
-											decoding="async"
-										/>
-									)}
-								</div>
-
-								<div class="launch-stage-caption-bar">
-									<div class="launch-stage-caption-copy">
-										<span class="launch-stage-caption-kicker">
-											{view.kicker ?? `${String(idx + 1).padStart(2, '0')} · WORKSPACE VIEW`}
-										</span>
-										<strong>{view.title}</strong>
-										<p>{view.caption}</p>
-									</div>
-									{view.mechanism && (
-										<span class="launch-stage-mechanism">{view.mechanism}</span>
-									)}
-								</div>
-							</div>
-						))}
-					</div>
-				</div>
+				)}
 			</div>
 		</header>
 
-		<!-- 4. Bento Capabilities Matrix -->
-		<section class="launch-section" id="capabilities" aria-labelledby="capabilities-heading">
+		<section class="launch-section" aria-labelledby="features-heading">
 			<div class="shell">
-				<div class="launch-section-head" data-reveal>
-					<div class="section-kicker">
-						<span class="kicker-dot" aria-hidden="true"></span>
-							<span>HIGHLIGHTS · 主要功能与细节</span>
-					</div>
-					<h2 id="capabilities-heading">{product.galleryHeading ?? product.tagline}</h2>
-						<p>{product.tagline}</p>
-				</div>
-
-				<div class="launch-bento-grid">
-					{product.highlights.map((item, idx) => (
-						<article class="launch-bento-card" data-reveal>
-							<span class="launch-bento-num">
-								{String(idx + 1).padStart(2, '0')} · CAPABILITY
-							</span>
-							<h3>{item.title}</h3>
-							<p>{item.body}</p>
-						</article>
+				<div class="launch-section-head"><h2 id="features-heading">可以做什么</h2></div>
+				<div class="launch-tri-grid">
+					{product.highlights.map((item) => (
+						<article class="launch-bento-card"><h3>{item.title}</h3><p>{item.body}</p></article>
 					))}
 				</div>
 			</div>
 		</section>
 
-		<!-- 5. Scenarios & 3-Step Workflow -->
-		<section class="launch-section" id="scenarios" aria-labelledby="scenarios-heading">
-			<div class="shell">
-				<div class="launch-section-head" data-reveal>
-					<div class="section-kicker">
-						<span class="kicker-dot" aria-hidden="true"></span>
-							<span>SCENARIOS · 平时怎么用</span>
-					</div>
-						<h2 id="scenarios-heading">这几个场景就是我最初动手写它的原因</h2>
-						<p>把平时老得手动折腾的几步操作收进顺手的面板或快捷键里。</p>
-				</div>
-
-				<div class="launch-tri-grid">
-					{product.scenarios.map((item, idx) => (
-						<article class="launch-scenario-card" data-reveal>
-							<span class="launch-bento-num">
-								SCENARIO {String(idx + 1).padStart(2, '0')}
-							</span>
-							<h3>{item.scenario}</h3>
-							<div class="launch-scenario-list">
-								<div>
-									<strong>常见痛点</strong>
-									{item.pain}
-								</div>
-								<div>
-									<strong>实际效果</strong>
-									{item.outcome}
-								</div>
-								<div>
-									<strong>底层机制</strong>
-									{item.mechanism}
-								</div>
-							</div>
-						</article>
-					))}
-				</div>
-
-				<div class="launch-section-head" style="margin-top: 56px;" data-reveal>
-					<div class="section-kicker">
-						<span class="kicker-dot" aria-hidden="true"></span>
-						<span>HOW IT WORKS · 三步上手</span>
-					</div>
-					<h2>从安装到投入使用的最短路径</h2>
-				</div>
-
-				<div class="launch-tri-grid">
-					{product.workflow.map((step) => (
-						<article class="launch-step-card" data-reveal>
-							<span class="launch-step-num">STEP {step.step}</span>
-							<h3>{step.title}</h3>
-							<p>{step.description}</p>
-							<p class="launch-step-detail">{step.detail}</p>
-						</article>
-					))}
-				</div>
-			</div>
-		</section>
-
-		<!-- 6. Download & Technical Specs Split -->
 		<section class="launch-section" id="downloads" aria-labelledby="downloads-heading">
 			<div class="shell">
-				<div class="launch-section-head" data-reveal>
-					<div class="section-kicker">
-						<span class="kicker-dot" aria-hidden="true"></span>
-						<span>RELEASE &amp; SPECIFICATIONS · 获取与技术规格</span>
-					</div>
-					<h2 id="downloads-heading">
-						{product.downloads.length
-							? `下载 ${product.name} ${product.latestVersion}`
-							: `${product.name} 工程获取与技术规格`}
-					</h2>
+				<div class="launch-section-head">
+					<h2 id="downloads-heading">下载与版本</h2>
 					<p>{product.availabilitySummary}</p>
 				</div>
-
 				<div class="launch-specs-layout">
-					<div class="launch-download-panel" data-reveal>
-						<h3>{product.downloads.length ? '发行安装包与校验' : '开源仓库与架构手记'}</h3>
-						<p style="font-size: 13.5px; color: var(--text-secondary); margin: 0;">
-							{product.availabilityNotice}
-						</p>
-
-						{product.downloads.length > 0 && (
-							<div class="launch-download-list">
-								{product.downloads.map((item) => (
-									<a
-										class="launch-download-item"
-										data-primary={item.primary ? 'true' : undefined}
-										href={item.url}
-										target="_blank"
-										rel="noopener noreferrer"
-									>
-										<div class="launch-download-main">
-											<strong>
-												{item.label} · {item.version}
-											</strong>
-											<span>
-												{item.platform}
-												{item.note ? ` · ${item.note}` : ''}
-											</span>
-										</div>
-										<span class="launch-download-badge">
-											{item.format} · {item.size} ↘
-										</span>
-									</a>
-								))}
-							</div>
-						)}
-
-						<div
-							style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line-subtle);"
-						>
-							<a class="btn-secondary" href={`/posts/${product.articleSlug}/`}>
-								<span>阅读：{product.articleTitle}</span>
-								<span aria-hidden="true">→</span>
-							</a>
-							{product.checksumsUrl && (
-								<a
-									class="btn-secondary"
-									href={product.checksumsUrl}
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									<span>SHA-256 校验清单</span>
-									<span aria-hidden="true">↗</span>
-								</a>
-							)}
-							{product.sources.map((source) => (
-								<a
-									class="btn-secondary"
-									href={source.url}
-									target={source.url.startsWith('http') ? '_blank' : undefined}
-									rel={source.url.startsWith('http') ? 'noopener noreferrer' : undefined}
-								>
-									<span>{source.label}</span>
-									<span aria-hidden="true">{source.url.startsWith('http') ? '↗' : '→'}</span>
+					<div class="launch-download-panel">
+						<h3>安装前先看这里</h3>
+						<p class="download-notice">{product.availabilityNotice}</p>
+						<div class="launch-download-list">
+							{product.downloads.map((item) => (
+								<a class="launch-download-item" href={item.url} target="_blank" rel="noopener noreferrer">
+									<div class="launch-download-main">
+										<strong>{item.label} · {item.version}</strong>
+										{item.note && <span>{item.note}</span>}
+									</div>
+									<span class="launch-download-badge">{fileSize(item.sizeBytes)} ↗</span>
 								</a>
 							))}
 						</div>
+						<div class="release-links">
+							<a href={product.releasesUrl} target="_blank" rel="noopener noreferrer">GitHub 发行页 ↗</a>
+							<a href={product.checksumsUrl} target="_blank" rel="noopener noreferrer">SHA-256 校验清单 ↗</a>
+							{product.sources.map((source) => <a href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a>)}
+						</div>
 					</div>
-
-					<div class="launch-spec-panel" data-reveal>
-						<h3>技术规格参数</h3>
-						<p style="font-size: 13.5px; color: var(--text-secondary); margin: 0;">
-							{product.installedVersion}
-						</p>
+					<div class="launch-spec-panel">
+						<h3>系统与要求</h3>
 						<dl class="launch-spec-dl">
-							<div class="launch-spec-row">
-								<dt>当前版本</dt>
-								<dd>{product.latestVersion}（{product.releaseDate}）</dd>
-							</div>
-							<div class="launch-spec-row">
-								<dt>适用平台</dt>
-								<dd>{product.platforms.join(' / ')}</dd>
-							</div>
-							<div class="launch-spec-row">
-								<dt>开发基线</dt>
-								<dd>{product.developmentVersion}</dd>
-							</div>
-							{product.specs.map((spec) => (
-								<div class="launch-spec-row">
-									<dt>{spec.label}</dt>
-									<dd>{spec.value}</dd>
-								</div>
-							))}
+							<div class="launch-spec-row"><dt>公开版本</dt><dd>{product.latestVersion} · {product.releaseDate}</dd></div>
+							{product.specs.map((spec) => <div class="launch-spec-row"><dt>{spec.label}</dt><dd>{spec.value}</dd></div>)}
+							<div class="launch-spec-row"><dt>资料核对</dt><dd>{product.verifiedAt}，核对公开发行信息，不代表重新实测软件。</dd></div>
 						</dl>
 					</div>
 				</div>
 			</div>
 		</section>
 
-		<!-- 7. Accordion FAQ & Engineering Boundaries -->
+		<section class="launch-section" id="installation" aria-labelledby="installation-heading">
+			<div class="shell installation-layout">
+				<div>
+					<h2 id="installation-heading">怎么安装</h2>
+					<ol class="installation-steps">{product.installation.map((step) => <li>{step}</li>)}</ol>
+				</div>
+				<div>
+					<h2>这个版本</h2>
+					{product.releaseNotes.map((note) => <p>{note}</p>)}
+					<a href={`/posts/${product.articleSlug}/`}>读一读开发记录 →</a>
+				</div>
+			</div>
+		</section>
+
 		<section class="launch-section" id="faq" aria-labelledby="faq-heading">
 			<div class="shell">
-				<div class="launch-section-head" data-reveal>
-					<div class="section-kicker">
-						<span class="kicker-dot" aria-hidden="true"></span>
-						<span>FAQ &amp; BOUNDARIES · 常见问题与适用边界</span>
-					</div>
-					<h2 id="faq-heading">使用前值得了解的细节</h2>
-					<p>{product.contribution}</p>
-				</div>
-
+				<div class="launch-section-head"><h2 id="faq-heading">常见问题</h2></div>
 				<div class="launch-faq-grid">
-					{product.faq.map((item, idx) => (
-						<details class="launch-faq-item" open={idx === 0}>
-							<summary>
-								<span>{item.question}</span>
-								<span class="launch-faq-icon" aria-hidden="true">+</span>
-							</summary>
-							<div class="launch-faq-body">
-								<p>{item.answer}</p>
-							</div>
+					{product.faq.map((item) => (
+						<details class="launch-faq-item" open>
+							<summary><span>{item.question}</span><span class="launch-faq-icon" aria-hidden="true">+</span></summary>
+							<div class="launch-faq-body"><p>{item.answer}</p></div>
 						</details>
 					))}
-
-					{product.limitations.length > 0 && (
-						<details class="launch-faq-item">
-							<summary>
-								<span>已知适用边界与环境前提（{product.limitations.length} 项）</span>
-								<span class="launch-faq-icon" aria-hidden="true">+</span>
-							</summary>
-							<div class="launch-faq-body">
-								<ul style="margin: 0; padding-left: 18px; display: grid; gap: 8px;">
-									{product.limitations.map((item) => (
-										<li>{item}</li>
-									))}
-								</ul>
-							</div>
-						</details>
-					)}
 				</div>
 			</div>
 		</section>
 	</div>
 </BaseLayout>
+
+<style>
+	.launch-hero { padding-top: 36px; }
+	.launch-title { font-size: clamp(36px, 5vw, 64px); margin: 18px 0 0; }
+	.product-tagline { font-size: clamp(19px, 2.5vw, 27px); line-height: 1.6; margin: 16px 0; color: var(--text); }
+	.launch-summary { max-width: 680px; font-size: 16px; }
+	.launch-subnav-back, .launch-subnav-links a, .launch-subnav-cta { min-height: 44px; }
+	.launch-subnav-back { min-width: 44px; }
+	.launch-subnav-links a { display: inline-flex; align-items: center; }
+	.launch-view-tab { min-height: 44px; }
+	.launch-stage-wrapper { margin-top: 48px; }
+	.launch-section { padding-top: 48px; padding-bottom: 24px; }
+	.launch-section-head h2, .installation-layout h2 { font-size: clamp(24px, 3vw, 32px); }
+	.download-notice { line-height: 1.8; color: var(--text-secondary); }
+	.release-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 18px; }
+	.release-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+	.installation-layout { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
+	.installation-layout p, .installation-steps { color: var(--text-secondary); line-height: 1.9; font-size: 15px; }
+	.installation-steps { padding-left: 24px; }
+	.installation-steps li { padding: 8px 0 8px 8px; }
+	@media (max-width: 960px) { .installation-layout { grid-template-columns: 1fr; gap: 24px; } }
+	@media (max-width: 380px) { .launch-subnav-version { display: none; } }
+</style>

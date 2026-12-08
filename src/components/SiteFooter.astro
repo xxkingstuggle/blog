@@ -1,39 +1,30 @@
 ---
-import { PUBLIC_SOFTWARE_PRODUCTS } from '../lib/software';
 import { siteConfig } from '../config';
-
-const footerCases = [
-  { label: '百店级教育 SaaS 交付', href: '/posts/b2b2c-ai-edtech-product-practice/' },
-  { label: '15+ 渠道大模型路由网关', href: '/posts/multi-model-gateway-agent-ops/' },
-  { label: '单域名全栈云端架构', href: '/posts/single-domain-private-digital-space/' },
-];
 ---
-<footer class="site-footer studio-footer">
-  <div class="shell studio-footer-top">
-    <div class="studio-footer-intro">
-      <span class="studio-footer-kicker">XIN · MYZJX.COM</span>
-      <h2>把复杂业务规则与多模型 AI，落地成稳定可验收的交付闭环。</h2>
-      <p>覆盖 100+ 合作校区 B2B2C SaaS 项目交付、15+ 渠道大模型高可用 API 网关运维与跨端系统工程。</p>
-      <a href="/about/#contact" class="studio-footer-contact">履历与联系 <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="studio-footer-link-groups">
-      <nav aria-label="核心交付导航">
-        <h3>DELIVERY</h3>
-        <a href="/software/">全部项目总览</a>
-        {footerCases.map((item) => <a href={item.href}>{item.label}</a>)}
-      </nav>
-      <nav aria-label="开源软件与复盘">
-        <h3>RELEASES</h3>
-        {PUBLIC_SOFTWARE_PRODUCTS.map((product) => <a href={`/software/${product.slug}/`}>{product.name}</a>)}
-        <a href="/posts/">全部实战复盘</a>
-        <a href="/rss.xml">RSS 订阅</a>
-      </nav>
-      <nav aria-label="网站导航">
-        <h3>PROFILE</h3>
-        <a href="/about/">关于 Xin</a>
-        <a href={siteConfig.social.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      </nav>
-    </div>
+<footer class="site-footer blog-footer">
+  <div class="shell blog-footer-inner">
+    <a href="/" class="blog-footer-brand">MYZJX<span>.</span></a>
+    <nav aria-label="页脚导航">
+      <a href="/posts/">全部文章</a>
+      <a href="/software/">软件</a>
+      <a href="/rss.xml">RSS</a>
+      <a href={siteConfig.social.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </nav>
+    <small>Xin (@xxkingstuggle)</small>
   </div>
-  <div class="shell studio-footer-wordmark" aria-hidden="true">MYZJX<span>.</span></div>
 </footer>
+
+<style>
+  .blog-footer { margin-top: 64px; padding: 24px 0 32px; border-top: 1px solid var(--line); }
+  .blog-footer-inner { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 28px; }
+  .blog-footer-brand { font-size: 20px; font-weight: 750; color: var(--text); }
+  .blog-footer-brand span { color: var(--accent-contrast); }
+  nav { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+  a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text-secondary); }
+  a:hover { color: var(--accent-contrast); }
+  small { margin-left: auto; color: var(--text-muted); font-size: 12px; }
+  @media (max-width: 720px) {
+    .blog-footer { padding-bottom: 112px; }
+    small { flex-basis: 100%; margin-left: 0; }
+  }
+</style>

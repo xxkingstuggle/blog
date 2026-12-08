@@ -11,7 +11,7 @@ const files = (await readdir(contentRoot, { recursive: true, withFileTypes: true
 	.filter((entry) => entry.isFile() && /\.mdx?$/.test(entry.name))
 	.map((entry) => resolve(entry.parentPath, entry.name));
 const seen = new Map();
-const redirects = [];
+const redirects = ['/about / 301', '/about/ / 301'];
 
 for (const file of files) {
 	const source = await readFile(file, 'utf8');
@@ -31,4 +31,4 @@ for (const file of files) {
 }
 
 await writeFile(output, `# Generated from src/content/blog frontmatter.\n${redirects.join('\n')}${redirects.length ? '\n' : ''}`, 'utf8');
-console.log(`wrote dist/_redirects (${redirects.length} aliases)`);
+console.log(`wrote dist/_redirects (${redirects.length} redirects)`);

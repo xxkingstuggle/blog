@@ -1035,7 +1035,7 @@ test('public catalog is blocked while an authenticated admin can list and edit r
 	const publishedEntry = repoCatalog.articles.find((entry) => entry.slug === 'route-lens-chatgpt-routing-inspector');
 	const repoDraftEntry = repoCatalog.articles.find((entry) => entry.draft);
 	assert.ok(publishedEntry, '真实仓库文章应编入 Worker 管理清单');
-	assert.equal(publishedEntry.cover, '../../assets/projects/route-lens-cover.png');
+	assert.equal(publishedEntry.cover, null, '正文改为无封面文章，管理清单应保留这个选择');
 	assert.equal(fs.existsSync(path.resolve('public/__content.json')), false, '完整文章目录不能生成到公开静态目录');
 
 	let publicCatalogAssetReads = 0;
@@ -1191,17 +1191,20 @@ test('public catalog is blocked while an authenticated admin can list and edit r
 	const publishedRow = db.prepare('SELECT * FROM drafts WHERE id=?').get(savedPublished.id) as any;
 	const serialized = testHelpers.markdownFileFromDraft(publishedRow);
 	assert.match(serialized, /updatedDate: "2026-10-23"/);
-	assert.match(serialized, /cover: "\.\.\/\.\.\/assets\/projects\/route-lens-cover\.png"/);
-	assert.match(serialized, /<figure class="case-study-figure">/);
+	assert.doesNotMatch(serialized, /^cover:/m);
+	assert.ok(serialized.includes(editedBody.trim()), '保存后完整保留当前文章和追加正文');
 	const extraFrontmatterProbe = testHelpers.markdownFileFromDraft({
 		title: 'frontmatter probe',
 		pub_date: '2026-10-23',
-		body: '',
+		body: '<figure class="case-study-figure"><figcaption>fixture</figcaption></figure>',
+		cover: '../../assets/projects/route-lens-cover.png',
 		tags_json: '[]',
 		aliases_json: '[]',
 		extra_frontmatter_json: JSON.stringify({ customBadge: 'v4.0.8' }),
 	});
 	assert.match(extraFrontmatterProbe, /customBadge: "v4\.0\.8"/);
+	assert.match(extraFrontmatterProbe, /cover: "\.\.\/\.\.\/assets\/projects\/route-lens-cover\.png"/);
+	assert.match(extraFrontmatterProbe, /<figure class="case-study-figure">/);
 
 	const dupRes = await worker.fetch(
 		authedRequest('https://test.local/api/admin/drafts', {
